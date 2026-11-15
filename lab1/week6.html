@@ -91,6 +91,12 @@ button,input{font-family:inherit}button{cursor:pointer;border:0}
 .kid .bd{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .kid .bd button{font-size:34px;background:#eee;border-radius:14px;padding:4px 12px;filter:grayscale(1);opacity:.5}
 .kid .bd button.on{background:var(--accL);filter:none;opacity:1;box-shadow:0 0 0 3px var(--acc)}
+.att-cards{display:flex;gap:28px;flex:1;align-items:stretch;min-height:0}
+.att-card{flex:1;border:4px solid var(--ink);border-radius:28px;background:#fff;box-shadow:8px 8px 0 var(--acc);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);filter:grayscale(1);opacity:.62;transition:transform .18s,opacity .18s,background .18s;touch-action:manipulation}
+.att-card .av{font-size:100px;line-height:1.1}.att-card .nm{font-size:48px;font-weight:900}.att-card .gm{font-size:24px;color:var(--mute);font-weight:700}
+.att-card.here{filter:none;opacity:1;background:var(--okbg);border-color:var(--ok);transform:translateY(-5px)}
+.att-card.here .nm::after{content:' 👋'}
+.att-summary{background:var(--accL);border:3px solid var(--acc);border-radius:20px;padding:12px 24px;font-size:28px;font-weight:900;text-align:center}
 #mini{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;display:flex;gap:16px;z-index:6;font-size:24px;font-weight:900}
 #mini span{background:var(--accL);border:3px solid var(--acc);border-radius:30px;padding:3px 16px}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}.rules p{font-size:28px}
@@ -183,7 +189,16 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Hey everyone! Today is Ship Day. Quick question first: who has already shown their game to someone at home? ... Nice. Today it goes live for good, and there is a scoreboard, so you are competing. Winner gets crowned at the end.</p><p class="do">Click Start (full screen) so nobody sees the browser bar. Make sure each kid has their laptop open on their my-arcade repo and VS Code. Check that everyone's Week 5 fixes are uploaded. Tip: press G for a jump-to-slide grid, R to pick a random kid, M to mute sounds.</p></aside>
 </section>
 
-<!-- 2 SCOREBOARD -->
+<!-- 2 ATTENDANCE -->
+<section class="slide" id="attendance" data-t="0:02" data-name="Check-in" data-nofrag>
+  <p class="eyebrow">👋 Check-in · today's plan</p>
+  <h2>Tap your name when you're here!</h2>
+  <div class="att-cards" id="att-cards"></div>
+  <div class="att-summary" id="att-summary" aria-live="polite">0 of 3 here</div>
+  <aside><p class="say">Welcome back! Tap each name as everyone arrives. We will use these names for today's scoreboard.</p><p class="do">Tap a student's card to mark them here. Tap again to undo. The check-in is saved on this device if the deck reloads.</p></aside>
+</section>
+
+<!-- 3 SCOREBOARD -->
 <section class="slide" id="score" data-t="0:02" data-nofrag>
   <p class="eyebrow">Today's competition</p>
   <h2>🏆 Who ships the best arcade?</h2>
@@ -197,7 +212,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Here is the scoreboard. You get points for quizzes, for being first to ship, and for finding real problems. Points for fixing bugs too. Be fair to each other. Winner gets the crown at the end of class.</p><p class="do">Use the plus and minus buttons on the big cards. The small scores stay at the bottom of every slide. Press P anytime to hide them. Try the random picker for choosing who reads or goes first. Give Ian a few easy early points if he falls behind, and keep it fair for everyone.</p></aside>
 </section>
 
-<!-- 3 PLAN -->
+<!-- 4 PLAN -->
 <section class="slide" id="plan" data-t="0:05" data-fragcards>
   <p class="eyebrow">Today's plan</p>
   <h2>Two hours, six missions</h2>
@@ -215,7 +230,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">This is our whole day. Three big missions first, then Bug Battle, where you try to break each other's games, then we open Bumbleton. Three quick quizzes in between. If your Week 5 fixes are not uploaded yet, tell me now and we fix that first.</p><p class="do">Click or press the right arrow to reveal each mission one at a time. Walk to anyone who is not ready. Do not move on until each kid's Week 5 fixes are in the repo. Budget: 5 welcome, 20 polish, 5 quiz, 15 ship, 25 retro, 5 quiz, 5 break, 20 bug battle, 10 Bumbleton, 5 quiz and awards, 5 wrap up.</p></aside>
 </section>
 
-<!-- 4 POLISH TITLE -->
+<!-- 5 POLISH TITLE -->
 <section class="slide acc" id="polish" data-t="0:05" data-nofrag style="justify-content:center">
   <p class="eyebrow">Mission 1 · 20 minutes</p>
   <h1 style="font-size:150px">🧹 Polish Sweep</h1>
@@ -224,7 +239,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Rule number one: no new features. If you get a cool idea, write it in v2-ideas.md and keep going. We have three passes: words, buttons, and fresh eyes. About 7 minutes each.</p><p class="do">Start the 20 minute timer. Say the rule out loud: freeze. Scope creep shows up here, so point every new idea at v2-ideas.md.</p></aside>
 </section>
 
-<!-- 5 WORDS -->
+<!-- 6 WORDS -->
 <section class="slide" id="words" data-t="0:06">
   <div class="row"><div class="grow"><p class="eyebrow">Pass 1 · 7 min</p><h2>📖 The Words Pass</h2></div><div class="timer" data-secs="420"><span class="t">7:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <div class="steps">
@@ -241,7 +256,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Read everything out loud. Your ears catch stuff your eyes skip. Then fix it with one prompt. Look at the prompt: it names the file, and it says change nothing else. That last part matters. If you leave it out, Codex might touch your code.</p><p class="do">Reveal the four steps one at a time with the right arrow. Walk the room. Watch for kids pasting the prompt with the blanks still in it, and for people dropping the 'change nothing else' sentence. Tap each kid's tab to show them what to look for in their own game.</p></aside>
 </section>
 
-<!-- 6 BUTTONS -->
+<!-- 7 BUTTONS -->
 <section class="slide" id="buttons" data-t="0:13">
   <div class="row"><div class="grow"><p class="eyebrow">Pass 2 · 7 min</p><h2>🖱️ The Buttons Pass</h2></div><div class="timer" data-secs="420"><span class="t">7:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <div class="steps">
@@ -258,7 +273,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Now click everything. If a click does nothing, that is a dead end. Dead ends make players quit. Fix each one with one prompt that names the file and the button.</p><p class="do">Give +1 to anyone who finds a dead end the others missed. Remind kids to start from the menu every time. Students who only test their own game miss the menu.</p></aside>
 </section>
 
-<!-- 7 EYES -->
+<!-- 8 EYES -->
 <section class="slide" id="eyes" data-t="0:20" data-fragcards>
   <div class="row"><div class="grow"><p class="eyebrow">Pass 3 · 6 min</p><h2>👀 The Fresh-Eyes Pass</h2></div><div class="timer" data-secs="360"><span class="t">6:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <div class="steps">
@@ -276,11 +291,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">This is the hardest pass. You will want to help. Don't. Just watch their face. If they get stuck, your game needs fixing, not your friend.</p><p class="do">Seat swap: Lucas plays Francis's, Francis plays Ian's, Ian plays Lucas's. Walk around and quietly remind people to stay silent. At the end, ask: whose neighbor found the most useful problem? Give that player +2 on the scoreboard.</p></aside>
 </section>
 
-<!-- 8 QUIZ 1 -->
+<!-- 9 QUIZ 1 -->
 <section class="slide quiz" id="quiz1" data-quiz="1" data-t="0:25" data-nofrag><p class="eyebrow">🧠 Quiz 1 of 3 · Polish Sweep</p><div class="qbody"></div>
   <aside><p class="say">Quiz time! Shout your answer, or put a hand up. I will reveal it, then give the point to whoever got it.</p><p class="do">Click an answer to reveal it. Then click the kid who answered correctly to give them +1. Click Next question. The bar at the top is a 20 second guide, it does not auto-reveal. About 5 minutes in total.</p></aside></section>
 
-<!-- 9 UPLOAD -->
+<!-- 10 UPLOAD -->
 <section class="slide" id="upload" data-t="0:30">
   <div class="row"><div class="grow"><p class="eyebrow">Mission 2 · 15 min · step 1</p><h2>⬆️ Upload v1</h2></div><div class="timer" data-secs="900"><span class="t">15:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <p class="lead mute"><b>v1</b> is the first version you stand behind. After today, you stop changing it.</p>
@@ -300,7 +315,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Time to ship. Go to your repo, Add file, Upload files, drag in everything you changed today. The message is exactly v1 dash shipped. Then wait about two minutes, because GitHub Pages is slow. First one to commit gets two points.</p><p class="do">Start the 15 minute timer. Show the practice mock on the right: click Add file, Upload files, add files, type the message, Commit. Let a kid drive it for the class. Award +2 to the first kid who commits for real. Watch for kids who upload only some files, or never click the green commit button.</p></aside>
 </section>
 
-<!-- 10 JUDGE -->
+<!-- 11 JUDGE -->
 <section class="slide" id="judge" data-t="0:35" data-nofrag>
   <p class="eyebrow">Mission 2 · quick game</p>
   <h2>⚖️ Judge the commit message</h2>
@@ -310,7 +325,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">A commit message is a note to your future self. Good ones say what changed. Bad ones say nothing. Let's judge a few. Shout out: good or bad? Then I click to reveal. Then try writing your own.</p><p class="do">Click each message to flip it to a verdict. Then have a kid type a message into the box and press Enter. It judges by a simple rule, so if it says something silly, laugh and explain why. Give +1 to any kid with a great message. Takes about 3 minutes.</p></aside>
 </section>
 
-<!-- 11 STRANGER -->
+<!-- 12 STRANGER -->
 <section class="slide" id="stranger" data-t="0:38">
   <p class="eyebrow">Mission 2 · step 2</p>
   <h2>🕵️ Check like a stranger</h2>
@@ -332,7 +347,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">A private window opens your game like a brand new visitor sees it. No saved data. So the best score is empty. That is right, not a bug. Play all the way through. If it works, say Shipped out loud and we will clap.</p><p class="do">Flip between the two windows on the right to show why best score is empty in private. Press Play a round to set a score, then Close window to wipe it. Everyone says Shipped and everyone claps. Press the Shipped button for confetti. If the live check fails it is almost always an unfinished upload or Pages still updating. Check the repo page, wait a minute, refresh. Mac kids use Cmd, not Ctrl.</p></aside>
 </section>
 
-<!-- 12 SEND LINK -->
+<!-- 13 SEND LINK -->
 <section class="slide" id="sendlink" data-t="0:42">
   <p class="eyebrow">Mission 2 · step 3</p>
   <h2>📨 Send the final link</h2>
@@ -349,7 +364,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">Copy the address from the private window, not from your own browser, then add the sentence and send it home. Your family can open it right now. That is what shipping means.</p><p class="do">Decide before class how the link goes home (email, message, paper) and tell the kids. Collect every final address for one message to families after class. You can drop a real screenshot into the picture slot.</p></aside>
 </section>
 
-<!-- 13 RETRO -->
+<!-- 14 RETRO -->
 <section class="slide" id="retro" data-t="0:45" data-fragcards>
   <div class="row"><div class="grow"><p class="eyebrow">Mission 3 · 25 min</p><h2>🔍 The Retro</h2></div><div class="timer" data-secs="1500"><span class="t">25:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <p class="lead">A retro is a look back after shipping. Real teams do one after every launch.</p>
@@ -362,7 +377,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <aside><p class="say">A retro means looking back. Three lists. Promised is what you said you would build in your PRD. Delivered is what your game really does. Learned is what you would do differently. No grades, no blame. When Promised and Delivered do not match, that is a discovery, not a failure.</p><p class="do">Start the 25 minute timer. Reveal each list with the right arrow. A student who lost their prd.md or prd2.md can write Promised from memory. Remind kids that extra things like the menu and the best score count as Delivered.</p></aside>
 </section>
 
-<!-- 14 WRITE RETRO -->
+<!-- 15 WRITE RETRO -->
 <section class="slide" id="writeretro" data-t="0:48">
   <p class="eyebrow">Mission 3 · write it</p>
   <h2>📝 Write retro.md</h2>
@@ -383,7 +398,7 @@ Learned:
   <aside><p class="say">Make a new file called retro dot m d. Type the three headings, then fill each list. Promised: each sentence from your PRD in your own words. Delivered: what your game really does, and the menu and best score count. Learned: just two sentences. Save with Ctrl S.</p><p class="do">Click through each kid's tab to show an example. Do not give them the answers. Ask: what is something your game does that you never promised? Use the Copy button for the outline.</p></aside>
 </section>
 
-<!-- 15 SHARE / BOARD -->
+<!-- 16 SHARE / BOARD -->
 <section class="slide" id="share" data-t="1:00" data-nofrag>
   <p class="eyebrow">Mission 3 · share it</p>
   <div class="row"><h2 style="white-space:nowrap">🗣️ Retro board</h2><p class="mute grow" style="font-size:24px;text-align:right">Type what each kid says. Click a note to star the biggest gap. Double-click to delete.</p></div>
@@ -396,11 +411,11 @@ Learned:
   <aside><p class="say">Find your biggest gap between Promised and Delivered and underline it. Now let's put them on the board. Each of you tell me one Promised and one Delivered, and one Learned. Then upload retro dot m d. Look at your repo: your PRDs, your fixes, your retro, your v1. The whole story ships with the product.</p><p class="do">Type each kid's answers into the columns. Click a sticky to star the biggest gap. Let the class vote on the best gap and give that kid +2. Point out the pattern: Week 1 promises were fuzzy, later ones are sharper. Say that out loud, it teaches them why PRDs matter. Do not use the word PRD as a hook for next week.</p></aside>
 </section>
 
-<!-- 16 QUIZ 2 -->
+<!-- 17 QUIZ 2 -->
 <section class="slide quiz" id="quiz2" data-quiz="2" data-t="1:10" data-nofrag><p class="eyebrow">🧠 Quiz 2 of 3 · Shipping and the retro</p><div class="qbody"></div>
   <aside><p class="say">Quiz two. Same rules: shout it out, I reveal it, the right answer earns the point.</p><p class="do">Click an answer to reveal it, then click the kid who got it. About 5 minutes.</p></aside></section>
 
-<!-- 17 BREAK -->
+<!-- 18 BREAK -->
 <section class="slide acc" id="break" data-t="1:15" data-nofrag style="justify-content:center;align-items:flex-start">
   <p class="eyebrow">Take five</p>
   <h1 style="font-size:150px">☕ Break time</h1>
@@ -409,7 +424,7 @@ Learned:
   <aside><p class="say">Five minute break. Drink some water, stretch. When you come back, we are going to try to break each other's games.</p><p class="do">Start the timer. While they are away, open each kid's live link once to check it is up. Fix anything flaky together before the next mission.</p></aside>
 </section>
 
-<!-- 18 BUG RANK -->
+<!-- 19 BUG RANK -->
 <section class="slide" id="bugrank" data-t="1:20" data-nofrag>
   <p class="eyebrow">Mission 4 · warm-up</p>
   <h2>🔥 Rank the pain</h2>
@@ -419,7 +434,7 @@ Learned:
   <aside><p class="say">Before you go hunt bugs, a quick game. Here are four bugs. Which one hurts players the most? Shout the worst one first, then second, and so on. I will click them in your order.</p><p class="do">Click the bugs in the order the kids decide. When all four are picked it checks against the right order: crash first, lost progress second, confusing text third, color last. Give +1 to whoever called the order right. Explain: crashes and lost progress first, looks last. Takes 3 minutes.</p></aside>
 </section>
 
-<!-- 19 BUG BATTLE -->
+<!-- 20 BUG BATTLE -->
 <section class="slide" id="bugs" data-t="1:23">
   <div class="row"><div class="grow"><p class="eyebrow">Mission 4 · 17 min · beyond the minimum</p><h2>🐛 Bug Battle</h2></div><div class="timer" data-secs="1020"><span class="t">17:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <div class="steps">
@@ -435,7 +450,7 @@ Learned:
   <aside><p class="say">Now the fun part. You become a tester. Play your friend's game and try to break it. Write down where you were, what you pressed, and what happened. Then rank them. Crashes come first. Then the owner fixes the worst one. One change per prompt.</p><p class="do">Same seat swap as before. Award +3 for the biggest bug found and +1 for each fix that works. Walk around and read bug reports. Show them one great example: On level 2, pressing Jump twice makes me fall through the floor. Teach them what to ask the AI: Fix only this bug. Change nothing else.</p></aside>
 </section>
 
-<!-- 20 HACK SANDBOX -->
+<!-- 21 HACK SANDBOX -->
 <section class="slide" id="hack" data-t="1:40" data-nofrag>
   <p class="eyebrow">Mission 4 · bonus · be a smart builder</p>
   <h2>🕵️ Could someone cheat in your game?</h2>
@@ -452,7 +467,7 @@ Learned:
   <aside><p class="say">In a browser game, the player is in charge of their own computer. So they can change the score, change the gold, change anything. Not because you did something wrong, but because that is how browsers work. Let's see it. Type score equals 9999 in the fake console. Boom. A real game keeps the important numbers on a server. You will see this for real in Bumbleton. For your own game, ask your AI to list the places someone could cheat. Do not fix anything yet.</p><p class="do">Let a kid type the cheat into the fake console. It only understands score equals a number, so nothing real can break. Click the coin a few times first so they see the normal way. Have each kid run the copy prompt on their own game and read one answer aloud. Stress the safety rule: only your own game or the Hack Lab. This is a bonus slide: cut it if you are running late.</p></aside>
 </section>
 
-<!-- 21 BUMBLETON -->
+<!-- 22 BUMBLETON -->
 <section class="slide acc" id="bumble" data-t="1:44">
   <div class="row"><div class="grow"><p class="eyebrow">Mission 5 · 10 min</p><h2>🦆 Bumbleton, Part 2</h2></div><div class="timer" data-secs="600"><span class="t">10:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
   <div class="card" style="box-shadow:8px 8px 0 var(--ink)"><p><b>🦆 The Glitch Goose:</b> "HONK! I hid ten glitches in your game. Find them, rank them by pain, fix them, and ship version 1."</p></div>
@@ -466,11 +481,11 @@ Learned:
   <aside><p class="say">You have been playing Bumbleton at home. Now it is your turn to look inside. The Goose says he hid ten glitches in the code. Your job: find them, rank them, fix them. Same steps as Bug Battle. At the end we fill in a table: what the plan promised, and what got built.</p><p class="do">The repo link is already on this slide: github.com/aaseessethicautiontape/bumbleton. Make sure the kids can open it and have it cloned in VS Code before the mission starts. Give each kid a zone to own: Lucas takes the survival zone, Francis the shop and credits, Ian the rooms and room codes. If ten minutes is not enough, finish it next week, this is the start of Part 2. Keep the Goose silly: he wants to join the Guild, not scare anyone. Skip this slide if the game is not ready for them.</p></aside>
 </section>
 
-<!-- 22 QUIZ 3 -->
+<!-- 23 QUIZ 3 -->
 <section class="slide quiz" id="quiz3" data-quiz="3" data-t="1:54" data-nofrag><p class="eyebrow">🧠 Quiz 3 of 3 · Bugs and cheats</p><div class="qbody"></div>
   <aside><p class="say">Last quiz. The scoreboard is close, so listen carefully.</p><p class="do">Reveal each answer and give the point. After the third question, go to the next slide for the awards.</p></aside></section>
 
-<!-- 23 AWARDS -->
+<!-- 24 AWARDS -->
 <section class="slide" id="awards" data-t="1:57" data-nofrag>
   <p class="eyebrow">Final scores</p>
   <h2>🏆 And the winner is...</h2>
@@ -480,7 +495,7 @@ Learned:
   <aside><p class="say">Drumroll please. Scores are in. Congratulations to the winner. But everybody shipped, so everybody gets the Shipper badge. You each built a real game and put it on the internet. That is a big deal.</p><p class="do">Use the plus and minus buttons if any last points are needed. Tap the badges to award them. Click Crown the winner for confetti. If it is a tie, say so, and crown both. Praise the badges, not the rank. Ian should hear one specific thing he did well, and so should the others.</p></aside>
 </section>
 
-<!-- 24 WRAP -->
+<!-- 25 WRAP -->
 <section class="slide" id="wrap" data-t="2:00" data-nofrag>
   <p class="eyebrow">Wrap up</p>
   <h2>✅ Done checklist</h2>
@@ -593,6 +608,9 @@ document.getElementById('ov').addEventListener('click',function(e){if(e.target.i
 
 /* scoreboard + badges */
 var KIDS=[{n:'Lucas',e:'🏎️',g:'Arcade + survival'},{n:'Francis',e:'🗼',g:'Tower defence + balls'},{n:'Ian',e:'🐍',g:'Snake battle'}];
+var attendance={};try{attendance=JSON.parse(localStorage.getItem('l1w6_attendance')||'{}')||{}}catch(e){attendance={}}
+function renderAttendance(){var box=document.getElementById('att-cards'),count=0;box.textContent='';KIDS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='att-card'+(attendance[k.n]?' here':'');b.setAttribute('aria-pressed',String(!!attendance[k.n]));b.innerHTML='<span class="av">'+k.e+'</span><span class="nm">'+k.n+'</span><span class="gm">'+k.g+'</span>';b.onclick=function(){attendance[k.n]=!attendance[k.n];try{localStorage.setItem('l1w6_attendance',JSON.stringify(attendance))}catch(e){}renderAttendance();if(attendance[k.n]){snd('ok');confetti()}else snd('no')};box.appendChild(b);if(attendance[k.n])count++});document.getElementById('att-summary').textContent=count+' of '+KIDS.length+' here'}
+renderAttendance();
 var score={Lucas:0,Francis:0,Ian:0},BG=[['🚀','Shipper'],['🔍','Retro Reporter'],['🐛','Bug Hunter']],badges={Lucas:{},Francis:{},Ian:{}};
 function top(){return Math.max.apply(null,KIDS.map(function(k){return score[k.n]}))}
 function renderScores(poppedKid){
