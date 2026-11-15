@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 1 · Week 6: Ship Day</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--bg:#FFFBF2;--ink:#1F2937;--mute:#6B7280;--acc:#F59E0B;--accD:#B45309;--accL:#FEF3C7;--card:#FFFFFF;--line:#EADFC4;--ok:#15803D;--okbg:#DCFCE7;--bad:#B91C1C;--badbg:#FEE2E2;--blue:#2563EB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1b1408;overflow:hidden;font-family:'Nunito','Trebuchet MS',Arial,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:110px 120px 120px 150px;display:none;flex-direction:column;gap:18px;overflow:hidden;
+  background:radial-gradient(circle at 1px 1px,rgba(180,83,9,.09) 2px,transparent 2.5px) 0 0/44px 44px,var(--bg)}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;background:linear-gradient(180deg,var(--acc),#FBBF24)}
+.slide.active{display:flex}
+.slide.in-r{animation:inr .45s cubic-bezier(.2,.8,.2,1)}.slide.in-l{animation:inl .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes inr{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes inl{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+.slide.acc{background:linear-gradient(135deg,#FBBF24,#F59E0B 55%,#F97316)}
+.slide.acc::before{background:var(--ink)}
+.tagL,.tagR{position:absolute;top:36px;font-size:26px;font-weight:900;z-index:7;letter-spacing:.5px}
+.tagL{left:150px;color:var(--accD)}.tagR{right:64px;color:var(--mute);font-weight:700}
+h1,h2,h3{font-weight:900;line-height:1.05}
+h1{font-size:170px}h2{font-size:72px}h3{font-size:42px}
+p,li{font-size:32px;line-height:1.35;font-weight:600}
+.eyebrow{display:inline-block;width:max-content;font-size:26px;font-weight:900;letter-spacing:2px;background:var(--acc);color:var(--ink);padding:6px 20px;border-radius:30px;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
+.acc .eyebrow{background:var(--ink);color:#fff;box-shadow:3px 3px 0 #fff}
+.lead{font-size:40px;line-height:1.3;font-weight:700}
+.mute{color:var(--mute)}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;align-items:center;gap:24px}.step p{flex:1}
+.n{width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;flex:none;box-shadow:3px 3px 0 var(--ink)}
+.row{display:flex;gap:26px;align-items:center}.grow{flex:1}
+.cards{display:flex;gap:28px}
+.card{flex:1;background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px;box-shadow:8px 8px 0 var(--acc);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card p{font-size:28px}
+.emo{font-size:76px;line-height:1}
+.compact .card{padding:20px 28px}.compact .emo{font-size:54px}.compact h3{font-size:36px}.compact .card p{font-size:26px}
+.code{background:var(--ink);border-radius:22px;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.code p{font:700 30px 'Courier New',monospace;color:#FDE68A}
+.banner{background:var(--accL);border:4px solid var(--acc);border-radius:24px;padding:18px 30px;font-weight:800;font-size:30px;line-height:1.3}
+button,input{font-family:inherit}button{cursor:pointer;border:0}
+.btn{background:var(--ink);color:#fff;font-weight:900;font-size:28px;padding:12px 32px;border-radius:40px;transition:transform .12s;box-shadow:0 4px 0 #000}
+.btn:hover{transform:translateY(-2px) scale(1.04)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.btn.amb{background:var(--acc);color:var(--ink);box-shadow:0 4px 0 var(--accD)}
+.timer{display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;padding:10px 22px;border-radius:40px;width:max-content;flex:none}
+.timer .t{font-size:48px;font-weight:900;min-width:140px;text-align:center}
+.timer.done .t{color:#FDE68A}.timer.run{box-shadow:0 0 0 5px rgba(245,158,11,.5)}
+.timer button{background:var(--acc);color:var(--ink);font-weight:900;font-size:22px;padding:8px 20px;border-radius:30px}
+.reveal{background:var(--card);border:4px dashed var(--acc);border-radius:24px;padding:22px 30px;cursor:pointer;min-height:100px}
+.reveal .hid{display:none}.reveal.open{border-style:solid;border-color:var(--ink);background:var(--accL)}
+.reveal.open .hid{display:block}.reveal.open .hint{display:none}
+.hint{font-weight:900;color:var(--accD);font-size:30px}
+.tabs{display:flex;gap:14px}
+.tabs button{background:var(--card);border:4px solid var(--ink);color:var(--ink);font-weight:900;font-size:28px;padding:8px 26px;border-radius:40px}
+.tabs button.on{background:var(--acc);box-shadow:3px 3px 0 var(--ink)}
+.pane{display:none;background:var(--card);border:4px solid var(--ink);border-radius:24px;padding:16px 28px}
+.pane.on{display:block;animation:inr .3s}.pane p{font-size:28px}
+.shot{border:4px dashed var(--line);border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-weight:800;font-size:26px;cursor:pointer;overflow:hidden;padding:14px}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+/* fragments */
+.frag{opacity:0;transform:translateY(22px);pointer-events:none;transition:opacity .35s,transform .35s}
+.frag.vis{opacity:1;transform:none;pointer-events:auto}
+/* quiz */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opt{display:flex;gap:16px;align-items:center;background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:18px 24px;font-size:30px;font-weight:800;text-align:left;color:var(--ink);line-height:1.25;transition:transform .12s}
+.opt b{background:var(--acc);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.opt:hover{background:var(--accL);transform:translateY(-2px)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);animation:bump .4s}.opt.no{background:var(--badbg);border-color:var(--bad);animation:shake .4s}.opt.dim{opacity:.45}
+@keyframes bump{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.award{display:none;gap:12px;align-items:center;flex-wrap:wrap}.award.show{display:flex}
+.award p{font-weight:800;font-size:28px}
+.award button{background:var(--acc);color:var(--ink);font-weight:900;font-size:26px;padding:8px 24px;border-radius:30px;box-shadow:0 3px 0 var(--accD)}
+.award button.got{background:var(--ok);color:#fff;box-shadow:none}
+.qtime{height:14px;background:var(--line);border-radius:10px;overflow:hidden}.qtime i{display:block;height:100%;width:100%;background:var(--acc);animation:shrink 20s linear forwards;transform-origin:left}
+@keyframes shrink{to{width:0}}
+/* scoreboard */
+.sb{display:flex;gap:24px}
+.kid{flex:1;background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:20px;text-align:center;box-shadow:8px 8px 0 var(--acc);position:relative}
+.kid .nm{font-size:42px;font-weight:900}.kid .gm{font-size:24px;color:var(--mute);font-weight:700}
+.kid .pts{font-size:110px;font-weight:900;line-height:1.05;color:var(--accD)}
+.kid .pts.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.25);color:var(--ok)}}
+.kid .pm{display:flex;gap:12px;justify-content:center}
+.kid .pm button{width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;font-size:34px;font-weight:900}
+.kid.lead1{background:var(--accL);border-color:var(--accD)}
+.kid .crown{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:56px;display:none}.kid.lead1 .crown{display:block;animation:bob 1.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-8px)}}
+.kid .bd{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.kid .bd button{font-size:34px;background:#eee;border-radius:14px;padding:4px 12px;filter:grayscale(1);opacity:.5}
+.kid .bd button.on{background:var(--accL);filter:none;opacity:1;box-shadow:0 0 0 3px var(--acc)}
+#mini{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;display:flex;gap:16px;z-index:6;font-size:24px;font-weight:900}
+#mini span{background:var(--accL);border:3px solid var(--acc);border-radius:30px;padding:3px 16px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}.rules p{font-size:28px}
+.check{display:flex;align-items:center;gap:20px;background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:14px 26px;cursor:pointer;font-size:30px;font-weight:800;text-align:left;width:100%;color:var(--ink)}
+.check .box{width:44px;height:44px;border-radius:12px;border:4px solid var(--ink);flex:none;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+.check.on{background:var(--okbg);border-color:var(--ok)}.check.on .box{background:var(--ok);border-color:var(--ok)}.check.on .box::after{content:"\2713"}
+/* mocks */
+.mock{background:#fff;border:4px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 var(--acc);font-size:24px;font-weight:700;flex:none}
+.mbar{background:#F3F4F6;border-bottom:3px solid var(--ink);padding:10px 18px;display:flex;gap:12px;align-items:center;font-weight:900;font-size:24px}
+.mbar .pub{font-size:18px;border:2px solid var(--mute);border-radius:20px;padding:0 10px;color:var(--mute)}
+.mbody{padding:18px;min-height:300px;display:flex;flex-direction:column;gap:12px;position:relative}
+.mhint{background:var(--accL);border-top:3px solid var(--acc);padding:10px 18px;font-weight:900;font-size:24px}
+.gbtn{background:#F3F4F6;border:2px solid #9CA3AF;border-radius:10px;padding:8px 18px;font-size:24px;font-weight:800;width:max-content}
+.gbtn.go{background:#16A34A;color:#fff;border-color:#15803D}
+.gbtn.pulse{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(245,158,11,.5)}}
+.menu{border:2px solid #9CA3AF;border-radius:10px;width:max-content;background:#fff;overflow:hidden}
+.menu div{padding:8px 18px;font-size:22px;font-weight:700;cursor:pointer}.menu div.dim{color:#9CA3AF;cursor:default}.menu div:not(.dim):hover{background:var(--accL)}
+.drop{border:3px dashed #9CA3AF;border-radius:14px;padding:26px;text-align:center;color:var(--mute);cursor:pointer}
+.fchip{display:inline-block;background:#E0E7FF;border-radius:10px;padding:4px 12px;margin:3px;font-size:21px;font-weight:800}
+.minput{border:3px solid #9CA3AF;border-radius:10px;padding:8px 14px;font-size:24px;font-family:inherit;font-weight:700;width:100%}
+.browser{background:#fff;border:4px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 var(--acc);flex:none}
+.browser .top{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:3px solid var(--ink);background:#E5E7EB}
+.browser.priv .top{background:#374151;color:#fff}
+.browser .url{flex:1;background:#fff;border-radius:20px;padding:4px 16px;font-size:20px;font-weight:700;color:var(--ink)}
+.browser .scr{padding:18px;min-height:240px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;font-weight:800;font-size:26px;text-align:center}
+.browser.priv .scr{background:#F3F4F6}
+.tl{display:flex;gap:6px}.tl i{width:14px;height:14px;border-radius:50%;background:#EF4444}.tl i:nth-child(2){background:#F59E0B}.tl i:nth-child(3){background:#22C55E}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.msg{background:var(--card);border:4px solid var(--ink);border-radius:20px;padding:14px 22px;font:700 28px 'Courier New',monospace;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.msg.good{background:var(--okbg);border-color:var(--ok)}.msg.bad{background:var(--badbg);border-color:var(--bad)}
+.msg em{font:800 24px 'Nunito',sans-serif;font-style:normal}
+.bug{display:flex;align-items:center;gap:20px;background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:16px 26px;font-size:30px;font-weight:800;cursor:pointer;text-align:left;color:var(--ink);width:100%}
+.bug .rk{width:54px;height:54px;border-radius:50%;border:4px dashed var(--mute);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;flex:none}
+.bug.ok{background:var(--okbg);border-color:var(--ok)}.bug.ok .rk{background:var(--ok);color:#fff;border:0}
+.bug.no{background:var(--badbg);border-color:var(--bad)}.bug.no .rk{background:var(--bad);color:#fff;border:0}
+.bug.picked .rk{background:var(--acc);border:0}
+.board{display:flex;gap:22px;flex:1;min-height:0}
+.bcol{flex:1;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;border:4px solid var(--ink);background:var(--card);min-height:0}
+.bcol h3{font-size:36px}
+.bcol input{border:3px solid var(--ink);border-radius:14px;padding:8px 14px;font:700 24px 'Nunito';width:100%}
+.notes{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.sticky{background:#FEF08A;border-radius:10px;padding:8px 14px;font-size:24px;font-weight:700;cursor:pointer;box-shadow:2px 3px 0 rgba(0,0,0,.2);animation:inr .3s}
+.sticky.star{background:#FDBA74;outline:4px solid var(--accD)}
+.bcol.p{background:#FFF7ED}.bcol.d{background:#F0FDF4}.bcol.l{background:#EFF6FF}
+.con{background:#111827;color:#A7F3D0;border-radius:18px;padding:16px 22px;font:700 26px 'Courier New',monospace;min-height:210px;display:flex;flex-direction:column;gap:8px}
+.con input{background:transparent;border:0;border-bottom:2px solid #34D399;color:#fff;font:700 26px 'Courier New',monospace;width:100%;outline:none;padding:4px}
+.gm2{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:22px;text-align:center;box-shadow:8px 8px 0 var(--acc)}
+.gm2 .sc{font-size:80px;font-weight:900;color:var(--accD)}
+/* overlays */
+#ov{position:fixed;inset:0;background:rgba(20,14,5,.92);z-index:70;display:none;padding:30px;overflow:auto}
+#ov.show{display:block}
+#ov .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#ov button{background:#FFFBF2;border:3px solid var(--acc);border-radius:16px;padding:14px;text-align:left;font:800 20px 'Nunito';color:var(--ink);min-height:84px}
+#ov button.cur{background:var(--acc)}
+#ov small{display:block;color:var(--accD);font-weight:900;font-size:15px}
+#pick{position:fixed;inset:0;background:rgba(20,14,5,.8);z-index:75;display:none;align-items:center;justify-content:center;flex-direction:column;gap:24px}
+#pick.show{display:flex}#pickn{font:900 150px 'Nunito';color:#fff;text-align:center}
+#bar{position:absolute;left:0;bottom:0;height:10px;background:var(--acc);width:0;transition:width .3s;z-index:8}
+#pn{position:absolute;right:64px;bottom:30px;font-size:24px;font-weight:800;color:var(--mute);z-index:8}
+#nav{position:absolute;left:64px;bottom:24px;display:flex;gap:12px;z-index:8}
+#nav button{background:var(--accL);color:var(--ink);font-weight:900;font-size:24px;padding:6px 20px;border-radius:30px;border:2px solid var(--acc)}
+#notes{position:fixed;right:18px;top:18px;width:540px;max-height:70vh;overflow:auto;background:#fff;color:#222;border-radius:16px;padding:18px 22px;font:600 18px/1.5 'Nunito',Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.45);display:none;z-index:50}
+#notes.show{display:block}#notes .lb{font-weight:900;letter-spacing:2px;font-size:13px;color:var(--accD);margin-top:10px}
+#gtimer{position:fixed;left:18px;top:18px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 20px;display:none;gap:12px;align-items:center;z-index:50}
+#gtimer.show{display:flex}#gtimer .t{font-size:38px;font-weight:900}
+#gtimer button{background:var(--acc);color:var(--ink);font-weight:900;border-radius:18px;padding:6px 14px;font-size:16px}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(20,14,5,.88);color:#fff;font:700 16px 'Nunito';padding:8px 18px;border-radius:30px;z-index:40;transition:opacity 1s}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.sail{position:absolute;right:170px;bottom:150px;font-size:260px;animation:sail 4s ease-in-out infinite;filter:drop-shadow(0 12px 0 rgba(0,0,0,.15))}
+@keyframes sail{50%{transform:translateY(-24px) rotate(4deg)}0%,100%{transform:rotate(-3deg)}}
+.wave{position:absolute;left:0;right:0;bottom:0;height:120px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 60px,transparent 60px 120px);opacity:.6;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:120px 0}}
+@media print{#notes,#gtimer,#help,#nav,#ov,#pick{display:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div class="tagL">Lab 1 · Week 6</div><div class="tagR">Aasees Sethi · Caution Tape</div>
+
+<!-- 1 COVER -->
+<section class="slide acc" id="cover" data-t="0:00" data-nofrag>
+  <div class="wave"></div><div class="sail">🚢</div>
+  <div style="flex:1"></div>
+  <p class="eyebrow">Project 1 · Arcade Cabinet · Last week</p>
+  <h1>Ship Day</h1>
+  <p class="lead" style="max-width:1100px">Today your arcade goes live for good. Then we make it harder to break.</p>
+  <div class="row"><span class="eyebrow" style="background:#fff;color:var(--ink)">🏎️ Lucas</span><span class="eyebrow" style="background:#fff;color:var(--ink)">🗼 Francis</span><span class="eyebrow" style="background:#fff;color:var(--ink)">🐍 Ian</span></div>
+  <div class="row"><button class="btn" id="startfs">▶ Start (full screen)</button></div>
+  <div style="flex:1"></div>
+  <aside><p class="say">Hey everyone! Today is Ship Day. Quick question first: who has already shown their game to someone at home? ... Nice. Today it goes live for good, and there is a scoreboard, so you are competing. Winner gets crowned at the end.</p><p class="do">Click Start (full screen) so nobody sees the browser bar. Make sure each kid has their laptop open on their my-arcade repo and VS Code. Check that everyone's Week 5 fixes are uploaded. Tip: press G for a jump-to-slide grid, R to pick a random kid, M to mute sounds.</p></aside>
+</section>
+
+<!-- 2 SCOREBOARD -->
+<section class="slide" id="score" data-t="0:02" data-nofrag>
+  <p class="eyebrow">Today's competition</p>
+  <h2>🏆 Who ships the best arcade?</h2>
+  <div class="sb sbbig" style="margin-top:30px"></div>
+  <div class="rules" style="margin-top:6px">
+    <p>🧠 +1 for each right quiz answer</p><p>🚀 +2 first to upload v1</p>
+    <p>👀 +2 best fresh-eyes find</p><p>🐛 +3 biggest bug found in Bug Battle</p>
+    <p>🔍 +2 best retro gap</p><p>🛠️ +1 for each bug you fix</p>
+  </div>
+  <div class="row"><button class="btn amb" data-pick>🎲 Pick a random kid</button><p class="mute">Use it all day. Press R anytime.</p></div>
+  <aside><p class="say">Here is the scoreboard. You get points for quizzes, for being first to ship, and for finding real problems. Points for fixing bugs too. Be fair to each other. Winner gets the crown at the end of class.</p><p class="do">Use the plus and minus buttons on the big cards. The small scores stay at the bottom of every slide. Press P anytime to hide them. Try the random picker for choosing who reads or goes first. Give Ian a few easy early points if he falls behind, and keep it fair for everyone.</p></aside>
+</section>
+
+<!-- 3 PLAN -->
+<section class="slide" id="plan" data-t="0:05" data-fragcards>
+  <p class="eyebrow">Today's plan</p>
+  <h2>Two hours, six missions</h2>
+  <div class="cards compact">
+    <div class="card"><div class="emo">🧹</div><h3>Polish Sweep</h3><p>20 min · words, buttons, fresh eyes</p></div>
+    <div class="card"><div class="emo">🚀</div><h3>Ship It</h3><p>15 min · upload, check, send link</p></div>
+    <div class="card"><div class="emo">🔍</div><h3>The Retro</h3><p>25 min · promised, delivered, learned</p></div>
+  </div>
+  <div class="cards compact">
+    <div class="card"><div class="emo">🐛</div><h3>Bug Battle</h3><p>20 min · break each other's games</p></div>
+    <div class="card"><div class="emo">🦆</div><h3>Bumbleton Part 2</h3><p>10 min · the Goose hid glitches</p></div>
+    <div class="card"><div class="emo">🧠</div><h3>3 quizzes</h3><p>Points for the scoreboard</p></div>
+  </div>
+  <div class="banner">✅ Week 5 fixes must already be uploaded. Ship Day polishes the arcade, it does not rescue it.</div>
+  <aside><p class="say">This is our whole day. Three big missions first, then Bug Battle, where you try to break each other's games, then we open Bumbleton. Three quick quizzes in between. If your Week 5 fixes are not uploaded yet, tell me now and we fix that first.</p><p class="do">Click or press the right arrow to reveal each mission one at a time. Walk to anyone who is not ready. Do not move on until each kid's Week 5 fixes are in the repo. Budget: 5 welcome, 20 polish, 5 quiz, 15 ship, 25 retro, 5 quiz, 5 break, 20 bug battle, 10 Bumbleton, 5 quiz and awards, 5 wrap up.</p></aside>
+</section>
+
+<!-- 4 POLISH TITLE -->
+<section class="slide acc" id="polish" data-t="0:05" data-nofrag style="justify-content:center">
+  <p class="eyebrow">Mission 1 · 20 minutes</p>
+  <h1 style="font-size:150px">🧹 Polish Sweep</h1>
+  <p class="lead" style="max-width:1400px"><b>Features are frozen.</b> We only polish what already exists. New ideas go in <b>v2-ideas.md</b>.</p>
+  <div class="timer" data-secs="1200"><span class="t">20:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div>
+  <aside><p class="say">Rule number one: no new features. If you get a cool idea, write it in v2-ideas.md and keep going. We have three passes: words, buttons, and fresh eyes. About 7 minutes each.</p><p class="do">Start the 20 minute timer. Say the rule out loud: freeze. Scope creep shows up here, so point every new idea at v2-ideas.md.</p></aside>
+</section>
+
+<!-- 5 WORDS -->
+<section class="slide" id="words" data-t="0:06">
+  <div class="row"><div class="grow"><p class="eyebrow">Pass 1 · 7 min</p><h2>📖 The Words Pass</h2></div><div class="timer" data-secs="420"><span class="t">7:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>Open your live github.io address. Visit every screen.</p></div>
+    <div class="step"><div class="n">2</div><p>Read every word out loud: titles, instructions, buttons.</p></div>
+    <div class="step"><div class="n">3</div><p>List anything unclear, misspelled, or still saying "My Game".</p></div>
+    <div class="step"><div class="n">4</div><p>In Codex, type this exactly:</p></div>
+  </div>
+  <div class="code"><p id="c1">Fix only the words in ___.html: ___. Change nothing else.</p><button class="btn amb" data-copy="c1">Copy</button></div>
+  <div class="tabs" data-tabs><button data-k="a" class="on">🏎️ Lucas</button><button data-k="b">🗼 Francis</button><button data-k="c">🐍 Ian</button></div>
+  <div><div class="pane on" data-k="a"><p><b>Look for:</b> the name of each game on your menu, and instructions for Racing, Flappy Bird and Space Invaders. Does your survival game explain how to craft?</p></div>
+  <div class="pane" data-k="b"><p><b>Look for:</b> tower names, wave messages, the Game Over text, and instructions for the balls game. Say what each button does.</p></div>
+  <div class="pane" data-k="c"><p><b>Look for:</b> how to control your snake, what the bots do, what Game Over says, and your game title in the browser tab.</p></div></div>
+  <aside><p class="say">Read everything out loud. Your ears catch stuff your eyes skip. Then fix it with one prompt. Look at the prompt: it names the file, and it says change nothing else. That last part matters. If you leave it out, Codex might touch your code.</p><p class="do">Reveal the four steps one at a time with the right arrow. Walk the room. Watch for kids pasting the prompt with the blanks still in it, and for people dropping the 'change nothing else' sentence. Tap each kid's tab to show them what to look for in their own game.</p></aside>
+</section>
+
+<!-- 6 BUTTONS -->
+<section class="slide" id="buttons" data-t="0:13">
+  <div class="row"><div class="grow"><p class="eyebrow">Pass 2 · 7 min</p><h2>🖱️ The Buttons Pass</h2></div><div class="timer" data-secs="420"><span class="t">7:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>Click every button and link, including <b>← Menu</b>.</p></div>
+    <div class="step"><div class="n">2</div><p>Every click should go somewhere. Write down any dead end.</p></div>
+    <div class="step"><div class="n">3</div><p>Fix each dead end with <b>one prompt</b> naming the file and the button.</p></div>
+    <div class="step"><div class="n">4</div><p>Start at the menu and click through the whole arcade again.</p></div>
+  </div>
+  <div class="tabs" data-tabs><button data-k="a" class="on">🏎️ Lucas</button><button data-k="b">🗼 Francis</button><button data-k="c">🐍 Ian</button></div>
+  <div><div class="pane on" data-k="a"><p><b>Try:</b> can you get back to the menu from every mini game? Does the survival game have a way to restart after you lose?</p></div>
+  <div class="pane" data-k="b"><p><b>Try:</b> Start Wave, Restart, and back to menu. What happens if you click Start Wave twice?</p></div>
+  <div class="pane" data-k="c"><p><b>Try:</b> Play Again after dying. Does the snake keep going or reset? Does every screen have a Menu button?</p></div></div>
+  <div class="reveal" data-reveal><p class="hint">👆 Click: what do kids usually find?</p><div class="hid"><p>A missing Menu link on game two, a button that does nothing, a title that never changed from "My Game".</p></div></div>
+  <aside><p class="say">Now click everything. If a click does nothing, that is a dead end. Dead ends make players quit. Fix each one with one prompt that names the file and the button.</p><p class="do">Give +1 to anyone who finds a dead end the others missed. Remind kids to start from the menu every time. Students who only test their own game miss the menu.</p></aside>
+</section>
+
+<!-- 7 EYES -->
+<section class="slide" id="eyes" data-t="0:20" data-fragcards>
+  <div class="row"><div class="grow"><p class="eyebrow">Pass 3 · 6 min</p><h2>👀 The Fresh-Eyes Pass</h2></div><div class="timer" data-secs="360"><span class="t">6:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>Hand your laptop to your neighbor. <b>Say nothing.</b></p></div>
+    <div class="step"><div class="n">2</div><p>They start at the menu and play your game.</p></div>
+    <div class="step"><div class="n">3</div><p>Watch where they stop or look confused. Write it down.</p></div>
+    <div class="step"><div class="n">4</div><p>Fix only real blockers. Everything else goes in <b>v2-ideas.md</b>.</p></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>🏎️ Lucas plays</h3><p>Francis's game</p></div>
+    <div class="card"><h3>🗼 Francis plays</h3><p>Ian's game</p></div>
+    <div class="card"><h3>🐍 Ian plays</h3><p>Lucas's game</p></div>
+  </div>
+  <div class="banner">🤐 The hard part: do not explain anything. If they are confused, that is the answer.</div>
+  <aside><p class="say">This is the hardest pass. You will want to help. Don't. Just watch their face. If they get stuck, your game needs fixing, not your friend.</p><p class="do">Seat swap: Lucas plays Francis's, Francis plays Ian's, Ian plays Lucas's. Walk around and quietly remind people to stay silent. At the end, ask: whose neighbor found the most useful problem? Give that player +2 on the scoreboard.</p></aside>
+</section>
+
+<!-- 8 QUIZ 1 -->
+<section class="slide quiz" id="quiz1" data-quiz="1" data-t="0:25" data-nofrag><p class="eyebrow">🧠 Quiz 1 of 3 · Polish Sweep</p><div class="qbody"></div>
+  <aside><p class="say">Quiz time! Shout your answer, or put a hand up. I will reveal it, then give the point to whoever got it.</p><p class="do">Click an answer to reveal it. Then click the kid who answered correctly to give them +1. Click Next question. The bar at the top is a 20 second guide, it does not auto-reveal. About 5 minutes in total.</p></aside></section>
+
+<!-- 9 UPLOAD -->
+<section class="slide" id="upload" data-t="0:30">
+  <div class="row"><div class="grow"><p class="eyebrow">Mission 2 · 15 min · step 1</p><h2>⬆️ Upload v1</h2></div><div class="timer" data-secs="900"><span class="t">15:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <p class="lead mute"><b>v1</b> is the first version you stand behind. After today, you stop changing it.</p>
+  <div class="row" style="align-items:flex-start;gap:40px">
+    <div class="steps grow">
+      <div class="step"><div class="n">1</div><p>Your <b>my-arcade</b> repo, <b>Add file</b>, <b>Upload files</b>.</p></div>
+      <div class="step"><div class="n">2</div><p>Drag in every file you changed today.</p></div>
+      <div class="step"><div class="n">3</div><p>Commit message: <b>v1 - shipped</b></p></div>
+      <div class="step"><div class="n">4</div><p>Green button. Then wait two minutes.</p></div>
+      <div class="code" style="margin-top:6px"><p id="c2">v1 - shipped</p><button class="btn amb" data-copy="c2">Copy</button></div>
+    </div>
+    <div style="width:760px">
+      <p style="font-weight:900;color:var(--accD);font-size:26px;margin-bottom:8px">🎮 PRACTICE RUN (click through it)</p>
+      <div class="mock" id="gh"><div class="mbar">📁 my-arcade <span class="pub">Public</span><span style="margin-left:auto;font-size:18px;color:var(--mute)">mock</span></div><div class="mbody" id="ghb"></div><div class="mhint" id="ghh"></div></div>
+    </div>
+  </div>
+  <aside><p class="say">Time to ship. Go to your repo, Add file, Upload files, drag in everything you changed today. The message is exactly v1 dash shipped. Then wait about two minutes, because GitHub Pages is slow. First one to commit gets two points.</p><p class="do">Start the 15 minute timer. Show the practice mock on the right: click Add file, Upload files, add files, type the message, Commit. Let a kid drive it for the class. Award +2 to the first kid who commits for real. Watch for kids who upload only some files, or never click the green commit button.</p></aside>
+</section>
+
+<!-- 10 JUDGE -->
+<section class="slide" id="judge" data-t="0:35" data-nofrag>
+  <p class="eyebrow">Mission 2 · quick game</p>
+  <h2>⚖️ Judge the commit message</h2>
+  <p class="lead mute">Click a message. Is it clear, or too vague?</p>
+  <div class="judge" id="msgs"></div>
+  <div class="row" style="margin-top:6px"><input class="minput" id="mine" placeholder="Type your own message and press Enter..." style="flex:1;font-size:28px"><p id="verdict" style="font-weight:900;font-size:30px;min-width:560px"></p></div>
+  <aside><p class="say">A commit message is a note to your future self. Good ones say what changed. Bad ones say nothing. Let's judge a few. Shout out: good or bad? Then I click to reveal. Then try writing your own.</p><p class="do">Click each message to flip it to a verdict. Then have a kid type a message into the box and press Enter. It judges by a simple rule, so if it says something silly, laugh and explain why. Give +1 to any kid with a great message. Takes about 3 minutes.</p></aside>
+</section>
+
+<!-- 11 STRANGER -->
+<section class="slide" id="stranger" data-t="0:38">
+  <p class="eyebrow">Mission 2 · step 2</p>
+  <h2>🕵️ Check like a stranger</h2>
+  <div class="row" style="align-items:flex-start;gap:40px">
+    <div class="steps grow">
+      <div class="step"><div class="n">1</div><p>Private window: <b>Ctrl+Shift+N</b> <span class="mute">(Mac: Cmd+Shift+N)</span></p></div>
+      <div class="step"><div class="n">2</div><p>Type your github.io address.</p></div>
+      <div class="step"><div class="n">3</div><p>Play your game start to finish.</p></div>
+      <div class="step"><div class="n">4</div><p>Best scores start empty. <b>That is correct.</b></p></div>
+      <p class="lead" style="margin-top:8px">Everything works? Say it out loud:</p>
+      <div><button class="btn amb" id="shipbtn" style="font-size:42px;padding:18px 54px">🎉 Shipped!</button></div>
+    </div>
+    <div style="width:780px">
+      <div class="row" style="margin-bottom:10px;gap:12px"><div class="tabs" id="wintabs"><button data-w="n" class="on">Normal window</button><button data-w="p">🕶️ Private window</button></div></div>
+      <div class="browser" id="brw"><div class="top"><div class="tl"><i></i><i></i><i></i></div><div class="url">yourname.github.io/my-arcade</div></div>
+      <div class="scr"><div style="font-size:60px">🕹️</div><div id="brtxt">Best score: 1200 🏆</div><div id="brnote" style="font-size:22px;color:var(--mute)">Saved in this browser from your testing</div><div class="row" style="gap:12px"><button class="btn amb" id="brplay" style="font-size:24px;padding:8px 24px">▶ Play a round</button><button class="btn" id="brclose" style="font-size:24px;padding:8px 24px;display:none">Close window</button></div></div></div>
+    </div>
+  </div>
+  <aside><p class="say">A private window opens your game like a brand new visitor sees it. No saved data. So the best score is empty. That is right, not a bug. Play all the way through. If it works, say Shipped out loud and we will clap.</p><p class="do">Flip between the two windows on the right to show why best score is empty in private. Press Play a round to set a score, then Close window to wipe it. Everyone says Shipped and everyone claps. Press the Shipped button for confetti. If the live check fails it is almost always an unfinished upload or Pages still updating. Check the repo page, wait a minute, refresh. Mac kids use Cmd, not Ctrl.</p></aside>
+</section>
+
+<!-- 12 SEND LINK -->
+<section class="slide" id="sendlink" data-t="0:42">
+  <p class="eyebrow">Mission 2 · step 3</p>
+  <h2>📨 Send the final link</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>Copy your address from the private window.</p></div>
+    <div class="step"><div class="n">2</div><p>Add one sentence:</p></div>
+  </div>
+  <div class="code"><p id="c3" style="font-family:'Nunito',Arial,sans-serif;color:#fff">v1 of my arcade is done. This is the final link.</p><button class="btn amb" data-copy="c3">Copy</button></div>
+  <div class="steps">
+    <div class="step"><div class="n">3</div><p>Send it home the way I show you.</p></div>
+    <div class="step"><div class="n">4</div><p>Close the private window. 🎉</p></div>
+  </div>
+  <div class="shot" data-shot style="height:240px">📸 Click or drop a real screenshot of a finished arcade here</div>
+  <aside><p class="say">Copy the address from the private window, not from your own browser, then add the sentence and send it home. Your family can open it right now. That is what shipping means.</p><p class="do">Decide before class how the link goes home (email, message, paper) and tell the kids. Collect every final address for one message to families after class. You can drop a real screenshot into the picture slot.</p></aside>
+</section>
+
+<!-- 13 RETRO -->
+<section class="slide" id="retro" data-t="0:45" data-fragcards>
+  <div class="row"><div class="grow"><p class="eyebrow">Mission 3 · 25 min</p><h2>🔍 The Retro</h2></div><div class="timer" data-secs="1500"><span class="t">25:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <p class="lead">A retro is a look back after shipping. Real teams do one after every launch.</p>
+  <div class="cards">
+    <div class="card"><div class="emo">🎯</div><h3>Promised</h3><p>Each sentence from prd.md and prd2.md</p></div>
+    <div class="card"><div class="emo">📦</div><h3>Delivered</h3><p>What v1 really does, extras included</p></div>
+    <div class="card"><div class="emo">💡</div><h3>Learned</h3><p>What you would promise differently next time</p></div>
+  </div>
+  <div class="banner">🤝 No grades and no blame. A gap is a discovery.</div>
+  <aside><p class="say">A retro means looking back. Three lists. Promised is what you said you would build in your PRD. Delivered is what your game really does. Learned is what you would do differently. No grades, no blame. When Promised and Delivered do not match, that is a discovery, not a failure.</p><p class="do">Start the 25 minute timer. Reveal each list with the right arrow. A student who lost their prd.md or prd2.md can write Promised from memory. Remind kids that extra things like the menu and the best score count as Delivered.</p></aside>
+</section>
+
+<!-- 14 WRITE RETRO -->
+<section class="slide" id="writeretro" data-t="0:48">
+  <p class="eyebrow">Mission 3 · write it</p>
+  <h2>📝 Write retro.md</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>VS Code: New File icon next to MY-ARCADE. Name it <b>retro.md</b>.</p></div>
+    <div class="step"><div class="n">2</div><p>Type this, then fill each list:</p></div>
+  </div>
+  <div class="code" style="align-items:flex-start"><p id="c4" style="white-space:pre-line">Promised:
+-
+Delivered:
+-
+Learned:
+-</p><button class="btn amb" data-copy="c4">Copy</button></div>
+  <div class="tabs" data-tabs><button data-k="a" class="on">🏎️ Lucas</button><button data-k="b">🗼 Francis</button><button data-k="c">🐍 Ian</button></div>
+  <div><div class="pane on" data-k="a"><p><b>Maybe promised:</b> "An arcade with racing, Flappy Bird and Space Invaders." <b>Delivered extras:</b> a menu, high scores, a survival game?</p></div>
+  <div class="pane" data-k="b"><p><b>Maybe promised:</b> "Towers that stop enemy waves." <b>Delivered extras:</b> the balls game, a score, a Game Over screen?</p></div>
+  <div class="pane" data-k="c"><p><b>Maybe promised:</b> "Snake that eats smaller snakes." <b>Delivered extras:</b> bots, online play, Google search?</p></div></div>
+  <aside><p class="say">Make a new file called retro dot m d. Type the three headings, then fill each list. Promised: each sentence from your PRD in your own words. Delivered: what your game really does, and the menu and best score count. Learned: just two sentences. Save with Ctrl S.</p><p class="do">Click through each kid's tab to show an example. Do not give them the answers. Ask: what is something your game does that you never promised? Use the Copy button for the outline.</p></aside>
+</section>
+
+<!-- 15 SHARE / BOARD -->
+<section class="slide" id="share" data-t="1:00" data-nofrag>
+  <p class="eyebrow">Mission 3 · share it</p>
+  <div class="row"><h2 style="white-space:nowrap">🗣️ Retro board</h2><p class="mute grow" style="font-size:24px;text-align:right">Type what each kid says. Click a note to star the biggest gap. Double-click to delete.</p></div>
+  <div class="board">
+    <div class="bcol p"><h3>🎯 Promised</h3><input data-col="p" placeholder="Add a note, press Enter"><div class="notes" id="n-p"></div></div>
+    <div class="bcol d"><h3>📦 Delivered</h3><input data-col="d" placeholder="Add a note, press Enter"><div class="notes" id="n-d"></div></div>
+    <div class="bcol l"><h3>💡 Learned</h3><input data-col="l" placeholder="Add a note, press Enter"><div class="notes" id="n-l"></div></div>
+  </div>
+  <div class="row"><p style="font-weight:800">⬆️ Upload retro.md with this message:</p><div class="code grow"><p id="c5">Week 6: retro</p><button class="btn amb" data-copy="c5">Copy</button></div></div>
+  <aside><p class="say">Find your biggest gap between Promised and Delivered and underline it. Now let's put them on the board. Each of you tell me one Promised and one Delivered, and one Learned. Then upload retro dot m d. Look at your repo: your PRDs, your fixes, your retro, your v1. The whole story ships with the product.</p><p class="do">Type each kid's answers into the columns. Click a sticky to star the biggest gap. Let the class vote on the best gap and give that kid +2. Point out the pattern: Week 1 promises were fuzzy, later ones are sharper. Say that out loud, it teaches them why PRDs matter. Do not use the word PRD as a hook for next week.</p></aside>
+</section>
+
+<!-- 16 QUIZ 2 -->
+<section class="slide quiz" id="quiz2" data-quiz="2" data-t="1:10" data-nofrag><p class="eyebrow">🧠 Quiz 2 of 3 · Shipping and the retro</p><div class="qbody"></div>
+  <aside><p class="say">Quiz two. Same rules: shout it out, I reveal it, the right answer earns the point.</p><p class="do">Click an answer to reveal it, then click the kid who got it. About 5 minutes.</p></aside></section>
+
+<!-- 17 BREAK -->
+<section class="slide acc" id="break" data-t="1:15" data-nofrag style="justify-content:center;align-items:flex-start">
+  <p class="eyebrow">Take five</p>
+  <h1 style="font-size:150px">☕ Break time</h1>
+  <p class="lead">Stretch, water, no screens. Next: Bug Battle. 🐛</p>
+  <div class="timer" data-secs="300"><span class="t">5:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div>
+  <aside><p class="say">Five minute break. Drink some water, stretch. When you come back, we are going to try to break each other's games.</p><p class="do">Start the timer. While they are away, open each kid's live link once to check it is up. Fix anything flaky together before the next mission.</p></aside>
+</section>
+
+<!-- 18 BUG RANK -->
+<section class="slide" id="bugrank" data-t="1:20" data-nofrag>
+  <p class="eyebrow">Mission 4 · warm-up</p>
+  <h2>🔥 Rank the pain</h2>
+  <p class="lead mute">Which bug hurts players the most? Click them in order: worst first.</p>
+  <div id="bugs1" class="steps" style="gap:14px"></div>
+  <div class="row"><p id="bugmsg" style="font-weight:900;font-size:32px;flex:1"></p><button class="btn" id="bugreset">Reset</button></div>
+  <aside><p class="say">Before you go hunt bugs, a quick game. Here are four bugs. Which one hurts players the most? Shout the worst one first, then second, and so on. I will click them in your order.</p><p class="do">Click the bugs in the order the kids decide. When all four are picked it checks against the right order: crash first, lost progress second, confusing text third, color last. Give +1 to whoever called the order right. Explain: crashes and lost progress first, looks last. Takes 3 minutes.</p></aside>
+</section>
+
+<!-- 19 BUG BATTLE -->
+<section class="slide" id="bugs" data-t="1:23">
+  <div class="row"><div class="grow"><p class="eyebrow">Mission 4 · 17 min · beyond the minimum</p><h2>🐛 Bug Battle</h2></div><div class="timer" data-secs="1020"><span class="t">17:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>Play a friend's live game and try to <b>break it</b>.</p></div>
+    <div class="step"><div class="n">2</div><p>Write 3 bug reports: <b>where, what you did, what happened</b>.</p></div>
+    <div class="step"><div class="n">3</div><p>Rank them by pain. Crashes first, tiny stuff last.</p></div>
+    <div class="step"><div class="n">4</div><p>The owner fixes the worst one with <b>one prompt</b> and pushes it.</p></div>
+  </div>
+  <div class="tabs" data-tabs><button data-k="a" class="on">🏎️ Lucas's games</button><button data-k="b">🗼 Francis's games</button><button data-k="c">🐍 Ian's game</button></div>
+  <div><div class="pane on" data-k="a"><p><b>Try to break:</b> crafting the wrong item, surviving the night, falling off the map, pausing during a race.</p></div>
+  <div class="pane" data-k="b"><p><b>Try to break:</b> clicking Start Wave fast, placing towers on top of each other, balls stuck in a corner.</p></div>
+  <div class="pane" data-k="c"><p><b>Try to break:</b> bots stuck in walls, a snake hitting itself, two players joining at once, Play Again resetting properly.</p></div></div>
+  <aside><p class="say">Now the fun part. You become a tester. Play your friend's game and try to break it. Write down where you were, what you pressed, and what happened. Then rank them. Crashes come first. Then the owner fixes the worst one. One change per prompt.</p><p class="do">Same seat swap as before. Award +3 for the biggest bug found and +1 for each fix that works. Walk around and read bug reports. Show them one great example: On level 2, pressing Jump twice makes me fall through the floor. Teach them what to ask the AI: Fix only this bug. Change nothing else.</p></aside>
+</section>
+
+<!-- 20 HACK SANDBOX -->
+<section class="slide" id="hack" data-t="1:40" data-nofrag>
+  <p class="eyebrow">Mission 4 · bonus · be a smart builder</p>
+  <h2>🕵️ Could someone cheat in your game?</h2>
+  <div class="row" style="align-items:flex-start;gap:36px">
+    <div class="gm2" style="width:520px"><div style="font-weight:900;font-size:28px">🪙 Coin Clicker (a safe fake game)</div><div class="sc" id="hs">120</div><button class="btn amb" id="hcoin" style="font-size:30px">🪙 Click for +10</button></div>
+    <div class="grow">
+      <p style="font-weight:800;font-size:28px;margin-bottom:8px">Pretend this is the browser console (F12). Type a line and press Enter:</p>
+      <div class="con"><div id="hlog">&gt; Try: score = 9999</div><div class="row" style="gap:8px"><span>&gt;</span><input id="hin" autocomplete="off" spellcheck="false"></div></div>
+      <p id="hmsg" style="font-weight:900;font-size:30px;margin-top:10px;min-height:80px"></p>
+    </div>
+  </div>
+  <div class="code"><p id="c6" style="font-size:26px">Where could a player cheat in my game? List the spots only. Do not change any code yet.</p><button class="btn amb" data-copy="c6">Copy</button></div>
+  <div class="banner">⚠️ Only try this on your OWN game, or the Bumbleton Hack Lab. Never on someone else's site.</div>
+  <aside><p class="say">In a browser game, the player is in charge of their own computer. So they can change the score, change the gold, change anything. Not because you did something wrong, but because that is how browsers work. Let's see it. Type score equals 9999 in the fake console. Boom. A real game keeps the important numbers on a server. You will see this for real in Bumbleton. For your own game, ask your AI to list the places someone could cheat. Do not fix anything yet.</p><p class="do">Let a kid type the cheat into the fake console. It only understands score equals a number, so nothing real can break. Click the coin a few times first so they see the normal way. Have each kid run the copy prompt on their own game and read one answer aloud. Stress the safety rule: only your own game or the Hack Lab. This is a bonus slide: cut it if you are running late.</p></aside>
+</section>
+
+<!-- 21 BUMBLETON -->
+<section class="slide acc" id="bumble" data-t="1:44">
+  <div class="row"><div class="grow"><p class="eyebrow">Mission 5 · 10 min</p><h2>🦆 Bumbleton, Part 2</h2></div><div class="timer" data-secs="600"><span class="t">10:00</span><button data-a="go">Start</button><button data-a="reset">Reset</button></div></div>
+  <div class="card" style="box-shadow:8px 8px 0 var(--ink)"><p><b>🦆 The Glitch Goose:</b> "HONK! I hid ten glitches in your game. Find them, rank them by pain, fix them, and ship version 1."</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p>Open the Bumbleton code in VS Code: <b>github.com/aaseessethicautiontape/bumbleton</b></p></div>
+    <div class="step"><div class="n">2</div><p>Play it. Write 3 bug reports like in Bug Battle.</p></div>
+    <div class="step"><div class="n">3</div><p>Ask Codex to fix the worst one. One change per prompt.</p></div>
+    <div class="step"><div class="n">4</div><p>Commit it. Then fill in <b>Promised vs Built</b> for the game.</p></div>
+  </div>
+  <div class="banner" style="background:#fff">📋 Promised vs Built: the PRD said what Bumbleton would do. What does the game really do?</div>
+  <aside><p class="say">You have been playing Bumbleton at home. Now it is your turn to look inside. The Goose says he hid ten glitches in the code. Your job: find them, rank them, fix them. Same steps as Bug Battle. At the end we fill in a table: what the plan promised, and what got built.</p><p class="do">The repo link is already on this slide: github.com/aaseessethicautiontape/bumbleton. Make sure the kids can open it and have it cloned in VS Code before the mission starts. Give each kid a zone to own: Lucas takes the survival zone, Francis the shop and credits, Ian the rooms and room codes. If ten minutes is not enough, finish it next week, this is the start of Part 2. Keep the Goose silly: he wants to join the Guild, not scare anyone. Skip this slide if the game is not ready for them.</p></aside>
+</section>
+
+<!-- 22 QUIZ 3 -->
+<section class="slide quiz" id="quiz3" data-quiz="3" data-t="1:54" data-nofrag><p class="eyebrow">🧠 Quiz 3 of 3 · Bugs and cheats</p><div class="qbody"></div>
+  <aside><p class="say">Last quiz. The scoreboard is close, so listen carefully.</p><p class="do">Reveal each answer and give the point. After the third question, go to the next slide for the awards.</p></aside></section>
+
+<!-- 23 AWARDS -->
+<section class="slide" id="awards" data-t="1:57" data-nofrag>
+  <p class="eyebrow">Final scores</p>
+  <h2>🏆 And the winner is...</h2>
+  <div class="sb sbbig" data-badges="1" style="margin-top:34px"></div>
+  <div class="row"><button class="btn amb" id="crown" style="font-size:38px;padding:16px 44px">👑 Crown the winner</button><p class="lead" id="crownmsg" style="font-weight:900"></p></div>
+  <div class="banner">🎖️ Tap the badges under each name: 🚀 Shipper, 🔍 Retro Reporter, 🐛 Bug Hunter. Everybody can earn all three.</div>
+  <aside><p class="say">Drumroll please. Scores are in. Congratulations to the winner. But everybody shipped, so everybody gets the Shipper badge. You each built a real game and put it on the internet. That is a big deal.</p><p class="do">Use the plus and minus buttons if any last points are needed. Tap the badges to award them. Click Crown the winner for confetti. If it is a tie, say so, and crown both. Praise the badges, not the rank. Ian should hear one specific thing he did well, and so should the others.</p></aside>
+</section>
+
+<!-- 24 WRAP -->
+<section class="slide" id="wrap" data-t="2:00" data-nofrag>
+  <p class="eyebrow">Wrap up</p>
+  <h2>✅ Done checklist</h2>
+  <div class="steps" id="checks" style="gap:12px"></div>
+  <div class="row" style="align-items:stretch;margin-top:6px">
+    <div class="reveal grow" data-reveal><p class="hint">🤔 Click: think about it</p><div class="hid"><p>What does <b>shipped</b> feel like compared to <b>almost done</b>? Which gap surprised you most?</p></div></div>
+    <div class="reveal grow" data-reveal><p class="hint">👀 Click: next week</p><div class="hid"><p><b>Week 7: Kickoff, a site for your club.</b> Bring an idea for a school club, real or one you wish existed.</p></div></div>
+  </div>
+  <aside><p class="say">Last thing. Check your list. Is everything done? Then two thoughts: what does shipped feel like compared to almost done? And which gap between promised and delivered surprised you? Next week we start a brand new project. Bring an idea for a school club.</p><p class="do">Have each kid tick every box before leaving. Take two answers to the reflect question. Last line: Next week starts a brand-new project. Watch what you reach for first. Do not say the word PRD. Then send the families message with every kid's final link. If you are out of time, move the Bumbleton mission to next week and keep the quizzes.</p></aside>
+</section>
+
+<div id="mini"></div><div id="bar"></div>
+<div id="nav"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div id="pn"></div>
+</div></div>
+
+<div id="notes"></div>
+<div id="gtimer"><span class="t" id="gt">00:00</span><button id="gtgo">Start</button><button id="gtreset">Reset</button></div>
+<div id="help">→ next · ← back · F full screen · G jump · R random kid · S timer · N notes · P scores · M sound</div>
+<div id="ov"><div class="grid" id="ovg"></div></div>
+<div id="pick"><div id="pickn"></div><button class="btn amb" id="pickx">Close</button></div>
+<input type="file" id="fileinp" accept="image/*" style="display:none">
+<canvas id="fx"></canvas>
+
+<script>
+(function(){
+var stage=document.getElementById('stage');
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var cur=0,miniOn=true,sound=true;
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* sound */
+var AC=null;
+function beep(f,d,t,v,when){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);var s=AC.currentTime+(when||0);g.gain.setValueAtTime(v||.08,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+function snd(k){if(!sound)return;
+  if(k==='ok'){beep(660,.12,'triangle');beep(880,.18,'triangle',.08,.1)}
+  else if(k==='no'){beep(180,.25,'sawtooth',.06)}
+  else if(k==='pop'){beep(520,.06,'triangle',.04)}
+  else if(k==='win'){[523,659,784,1046].forEach(function(f,i){beep(f,.2,'triangle',.08,i*.1)})}
+  else if(k==='tick'){beep(400,.05,'square',.03)}}
+
+/* notes */
+var notes=slides.map(function(s){var a=s.querySelector('aside');var o=[];if(a){[].slice.call(a.children).forEach(function(p){o.push({k:p.className,t:p.textContent.trim()})});a.remove()}return o});
+function renderNotes(){var n=document.getElementById('notes');n.textContent='';
+  notes[cur].forEach(function(x){var l=document.createElement('div');l.className='lb';l.textContent=x.k==='say'?'SAY':'DO';n.appendChild(l);var d=document.createElement('div');d.textContent=x.t;n.appendChild(d)});
+  if(!notes[cur].length)n.textContent='No notes for this slide.'}
+
+/* fragments */
+slides.forEach(function(s){
+  if(!s.hasAttribute('data-nofrag')){
+    [].slice.call(s.querySelectorAll('.steps .step')).forEach(function(e){if(!e.closest('#checks'))e.classList.add('frag')});
+    if(s.hasAttribute('data-fragcards'))[].slice.call(s.querySelectorAll('.cards > .card')).forEach(function(e){e.classList.add('frag')});
+    [].slice.call(s.querySelectorAll(':scope > .banner')).forEach(function(e){e.classList.add('frag')});
+  }
+});
+function frags(s){return [].slice.call(s.querySelectorAll('.frag'))}
+function show(i,dir){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active','in-r','in-l');cur=i;var s=slides[cur];
+  s.classList.add('active');void s.offsetWidth;s.classList.add(dir<0?'in-l':'in-r');
+  frags(s).forEach(function(f){f.classList.toggle('vis',dir!==1)});
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  document.getElementById('pn').textContent=(cur+1)+' / '+slides.length;
+  renderNotes();
+  if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+  if(s.id==='bugrank')bugReset();
+}
+function fwd(){var h=frags(slides[cur]).filter(function(f){return !f.classList.contains('vis')});if(h.length){h[0].classList.add('vis');snd('pop')}else show(cur+1,1)}
+function back(){var v=frags(slides[cur]).filter(function(f){return f.classList.contains('vis')});
+  if(v.length&&!slides[cur].hasAttribute('data-nofrag')){v[v.length-1].classList.remove('vis')}else show(cur-1,-1)}
+document.getElementById('prev').onclick=back;document.getElementById('next').onclick=fwd;
+function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+document.getElementById('startfs').onclick=function(){fs();snd('win');setTimeout(function(){show(1,1)},300)};
+function typing(e){var t=e.target.tagName;return t==='INPUT'||t==='TEXTAREA'}
+addEventListener('keydown',function(e){
+  if(e.key==='Escape'){document.getElementById('ov').classList.remove('show');document.getElementById('pick').classList.remove('show');return}
+  if(typing(e))return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();fwd()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();back()}
+  else if(k==='f'||k==='F')fs();
+  else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('show');
+  else if(k==='s'||k==='S')document.getElementById('gtimer').classList.toggle('show');
+  else if(k==='p'||k==='P'){miniOn=!miniOn;document.getElementById('mini').style.display=miniOn?'flex':'none'}
+  else if(k==='m'||k==='M'){sound=!sound;var h=document.getElementById('help');h.textContent=sound?'🔊 Sound on':'🔇 Sound off';h.style.opacity=1;setTimeout(function(){h.style.opacity=0},1500)}
+  else if(k==='g'||k==='G')toggleOv();
+  else if(k==='r'||k==='R')pickKid();
+});
+setTimeout(function(){document.getElementById('help').style.opacity=0},7000);
+
+/* overview */
+function toggleOv(){var ov=document.getElementById('ov'),g=document.getElementById('ovg');
+  if(ov.classList.contains('show')){ov.classList.remove('show');return}
+  g.textContent='';
+  slides.forEach(function(s,i){var b=document.createElement('button');if(i===cur)b.className='cur';
+    var sm=document.createElement('small');sm.textContent=(i+1)+' · '+(s.getAttribute('data-t')||'');
+    var h=s.querySelector('h1,h2,.eyebrow');var t=document.createElement('span');t.textContent=h?h.textContent:s.id;
+    b.appendChild(sm);b.appendChild(t);b.onclick=function(){ov.classList.remove('show');show(i,0)};g.appendChild(b)});
+  ov.classList.add('show')}
+document.getElementById('ov').addEventListener('click',function(e){if(e.target.id==='ov')e.currentTarget.classList.remove('show')});
+
+/* scoreboard + badges */
+var KIDS=[{n:'Lucas',e:'🏎️',g:'Arcade + survival'},{n:'Francis',e:'🗼',g:'Tower defence + balls'},{n:'Ian',e:'🐍',g:'Snake battle'}];
+var score={Lucas:0,Francis:0,Ian:0},BG=[['🚀','Shipper'],['🔍','Retro Reporter'],['🐛','Bug Hunter']],badges={Lucas:{},Francis:{},Ian:{}};
+function top(){return Math.max.apply(null,KIDS.map(function(k){return score[k.n]}))}
+function renderScores(poppedKid){
+  var t=top();
+  document.querySelectorAll('.sbbig').forEach(function(box){
+    var withB=box.hasAttribute('data-badges');box.textContent='';
+    KIDS.forEach(function(k){
+      var d=document.createElement('div');d.className='kid'+(t>0&&score[k.n]===t?' lead1':'');
+      var cr=document.createElement('div');cr.className='crown';cr.textContent='👑';
+      var a=document.createElement('div');a.className='nm';a.textContent=k.e+' '+k.n;
+      var b=document.createElement('div');b.className='gm';b.textContent=k.g;
+      var c=document.createElement('div');c.className='pts'+(poppedKid===k.n?' pop':'');c.textContent=score[k.n];
+      var m=document.createElement('div');m.className='pm';
+      [['−',-1],['+',1]].forEach(function(x){var bt=document.createElement('button');bt.textContent=x[0];bt.onclick=function(){add(k.n,x[1])};m.appendChild(bt)});
+      d.appendChild(cr);d.appendChild(a);d.appendChild(b);d.appendChild(c);d.appendChild(m);
+      if(withB){var bd=document.createElement('div');bd.className='bd';BG.forEach(function(g){var bt=document.createElement('button');bt.textContent=g[0];bt.title=g[1];if(badges[k.n][g[1]])bt.className='on';
+        bt.onclick=function(){badges[k.n][g[1]]=!badges[k.n][g[1]];if(badges[k.n][g[1]])snd('ok');renderScores()};bd.appendChild(bt)});d.appendChild(bd)}
+      box.appendChild(d);
+    });
+  });
+  var mini=document.getElementById('mini');mini.textContent='';
+  KIDS.forEach(function(k){var s=document.createElement('span');s.textContent=(t>0&&score[k.n]===t?'👑 ':'')+k.e+' '+k.n+' '+score[k.n];mini.appendChild(s)});
+}
+function add(n,d){score[n]=Math.max(0,score[n]+d);if(d>0)snd('ok');renderScores(n)}
+renderScores();
+
+/* random picker */
+function pickKid(){var o=document.getElementById('pick'),n=document.getElementById('pickn');o.classList.add('show');
+  var i=0,steps=22,iv=setInterval(function(){var k=KIDS[Math.floor(Math.random()*KIDS.length)];n.textContent=k.e+' '+k.n;snd('tick');i++;
+    if(i>=steps){clearInterval(iv);var w=KIDS[Math.floor(Math.random()*KIDS.length)];n.textContent='👉 '+w.e+' '+w.n+'!';snd('win')}},90)}
+document.getElementById('pickx').onclick=function(){document.getElementById('pick').classList.remove('show')};
+document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=pickKid});
+
+/* copy */
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var txt=document.getElementById(b.getAttribute('data-copy')).textContent;
+  function ok(){var o=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=o},1200)}
+  function fb(){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb()})});
+
+/* reveal + tabs */
+document.querySelectorAll('[data-reveal]').forEach(function(r){r.addEventListener('click',function(){r.classList.toggle('open');snd('pop')})});
+document.querySelectorAll('[data-tabs]').forEach(function(t){var panes=t.nextElementSibling.querySelectorAll('.pane');
+  t.querySelectorAll('button').forEach(function(b){b.onclick=function(){t.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    panes.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-k')===b.getAttribute('data-k'))});snd('pop')}})});
+
+/* timers */
+function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+document.querySelectorAll('.timer[data-secs]').forEach(function(t){
+  var total=+t.getAttribute('data-secs'),left=total,iv=null,d=t.querySelector('.t'),go=t.querySelector('[data-a=go]'),rs=t.querySelector('[data-a=reset]');
+  function tick(){left--;d.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;t.classList.remove('run');t.classList.add('done');d.textContent='Time!';go.textContent='Start';snd('win')}}
+  go.onclick=function(){if(iv){clearInterval(iv);iv=null;t.classList.remove('run');go.textContent='Start'}else{if(left<=0){left=total;t.classList.remove('done');d.textContent=fmt(left)}iv=setInterval(tick,1000);t.classList.add('run');go.textContent='Pause'}};
+  rs.onclick=function(){clearInterval(iv);iv=null;left=total;t.classList.remove('done','run');d.textContent=fmt(left);go.textContent='Start'}});
+(function(){var s=0,iv=null,d=document.getElementById('gt'),b=document.getElementById('gtgo');
+  function r(){var m=Math.floor(s/60),x=s%60;d.textContent=(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+  b.onclick=function(){if(iv){clearInterval(iv);iv=null;b.textContent='Start'}else{iv=setInterval(function(){s++;r()},1000);b.textContent='Pause'}};
+  document.getElementById('gtreset').onclick=function(){clearInterval(iv);iv=null;s=0;r();b.textContent='Start'}})();
+
+/* screenshot slots */
+var inp=document.getElementById('fileinp'),curShot=null;
+function setShot(el,f){if(!f||f.type.indexOf('image/')!==0)return;var r=new FileReader();r.onload=function(){el.textContent='';var im=document.createElement('img');im.src=r.result;im.alt='Screenshot';el.appendChild(im)};r.readAsDataURL(f)}
+document.querySelectorAll('[data-shot]').forEach(function(el){el.addEventListener('click',function(){curShot=el;inp.click()});el.addEventListener('dragover',function(e){e.preventDefault()});el.addEventListener('drop',function(e){e.preventDefault();setShot(el,e.dataTransfer.files[0])})});
+inp.addEventListener('change',function(){if(curShot&&inp.files[0])setShot(curShot,inp.files[0]);inp.value=''});
+
+/* mock GitHub upload */
+(function(){
+  var body=document.getElementById('ghb'),hint=document.getElementById('ghh'),st=0,files=[],msg='';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+  function render(){
+    body.textContent='';
+    var hints=['👉 Click "Add file"','👉 Click "Upload files"','👉 Click the box to add your files','👉 Type the message, then click Commit','🎉 Committed! Now wait two minutes for Pages to update.'];
+    hint.textContent=hints[st];
+    if(st===0){var b=el('div','gbtn pulse','Add file ▾');b.style.cursor='pointer';b.onclick=function(){st=1;snd('pop');render()};body.appendChild(b);
+      body.appendChild(el('div','','📄 index.html   📄 style.css   📄 game.js'))}
+    else if(st===1){var b2=el('div','gbtn','Add file ▾');body.appendChild(b2);var m=el('div','menu');var a=el('div','dim','Create new file');var u=el('div','','Upload files');u.onclick=function(){st=2;snd('pop');render()};m.appendChild(a);m.appendChild(u);body.appendChild(m)}
+    else if(st===2){var dz=el('div','drop','⬇️ Drag files here (click to add index.html, style.css, game.js)');dz.onclick=function(){files=['index.html','style.css','game.js'];st=3;snd('ok');render()};body.appendChild(dz)}
+    else if(st===3){var fl=el('div','');files.forEach(function(f){fl.appendChild(el('span','fchip',f))});body.appendChild(fl);
+      body.appendChild(el('div','','Commit message'));var inpt=el('input','minput');inpt.placeholder='Type: v1 - shipped';inpt.value=msg;inpt.oninput=function(){msg=inpt.value};body.appendChild(inpt);
+      var res=el('div','','');res.style.cssText='font-size:22px;color:#B91C1C;min-height:28px';
+      var go=el('div','gbtn go','Commit changes');go.style.cursor='pointer';go.onclick=function(){if(msg.trim().toLowerCase()==='v1 - shipped'){st=4;snd('win');render()}else{res.textContent='Use the message from the slide: v1 - shipped';snd('no')}};
+      body.appendChild(go);body.appendChild(res)}
+    else{body.appendChild(el('div','','✅ v1 - shipped'));body.appendChild(el('div','','3 files changed'));var r=el('div','gbtn','Practice again');r.style.cursor='pointer';r.onclick=function(){st=0;files=[];msg='';render()};body.appendChild(r)}
+  }
+  render()})();
+
+/* private window demo */
+(function(){
+  var best={n:1200,p:null},mode='n',brw=document.getElementById('brw'),txt=document.getElementById('brtxt'),note=document.getElementById('brnote'),close=document.getElementById('brclose');
+  function r(){brw.classList.toggle('priv',mode==='p');close.style.display=mode==='p'?'inline-block':'none';
+    var v=best[mode];txt.textContent='Best score: '+(v===null?'--':v+' 🏆');
+    note.textContent=mode==='n'?'Saved in this browser from your testing':(v===null?'Nothing saved. A first-time visitor sees this. That is correct!':'Saved only while this private window is open');}
+  document.querySelectorAll('#wintabs button').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-w');document.querySelectorAll('#wintabs button').forEach(function(x){x.classList.toggle('on',x===b)});snd('pop');r()}});
+  document.getElementById('brplay').onclick=function(){var s=Math.floor(Math.random()*2000);best[mode]=Math.max(best[mode]||0,s);snd('ok');r()};
+  close.onclick=function(){best.p=null;snd('no');r()};r()})();
+
+/* commit judge */
+(function(){
+  var M=[['stuff',0],['Add green Jump button to title screen',1],['asdf',0],['v1 - shipped',1],['final FINAL v2',0],['Fix Menu link on game two',1]];
+  var box=document.getElementById('msgs');
+  M.forEach(function(m){var d=document.createElement('div');d.className='msg';var s=document.createElement('span');s.textContent=m[0];var e=document.createElement('em');e.textContent='tap to judge';d.appendChild(s);d.appendChild(e);
+    d.onclick=function(){d.classList.remove('good','bad');d.classList.add(m[1]?'good':'bad');e.textContent=m[1]?'✅ Clear!':'❌ Too vague';snd(m[1]?'ok':'no')};box.appendChild(d)});
+  var inp=document.getElementById('mine'),v=document.getElementById('verdict');
+  inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=inp.value.trim();
+    if(!t){v.textContent='Type something first!';return}
+    var junk=/^(stuff|asdf|fix|fixed|update|test|final|done|changes?|a+|x+)$/i;
+    if(t.length<10||junk.test(t)){v.textContent='❌ Too vague. Say what changed.';v.style.color='#B91C1C';snd('no')}
+    else if(/\b(add|added|fix|fixed|change|changed|update|updated|make|made|remove|removed|upload|ship|shipped|rename)\b/i.test(t)){v.textContent='✅ Great! It says what changed.';v.style.color='#15803D';snd('ok')}
+    else{v.textContent='🤔 Okay. Try starting with Add, Fix or Change.';v.style.color='#B45309';snd('pop')}})})();
+
+/* retro board */
+document.querySelectorAll('.board input').forEach(function(i){
+  i.addEventListener('keydown',function(e){if(e.key!=='Enter'||!i.value.trim())return;
+    var n=document.createElement('div');n.className='sticky';n.textContent=i.value.trim();
+    n.onclick=function(){n.classList.toggle('star');snd('pop')};n.ondblclick=function(){n.remove()};
+    document.getElementById('n-'+i.getAttribute('data-col')).appendChild(n);i.value='';snd('pop')})});
+
+/* bug ranking */
+var BUGS=[['💥','The game crashes when you press Start',1],['💾','Your score does not save after you finish',2],['🔤','The Play button says "Plya"',3],['🎨','The title is slightly the wrong shade of blue',4]];
+var picks=[];
+function bugReset(){picks=[];var box=document.getElementById('bugs1');box.textContent='';document.getElementById('bugmsg').textContent='';
+  var order=[2,0,3,1];
+  order.forEach(function(oi){var b=BUGS[oi];var d=document.createElement('button');d.className='bug';var rk=document.createElement('span');rk.className='rk';rk.textContent='?';var t=document.createElement('span');t.textContent=b[0]+' '+b[1];d.appendChild(rk);d.appendChild(t);
+    d.onclick=function(){if(d.classList.contains('picked')||picks.length>=4)return;picks.push(b);d.classList.add('picked');rk.textContent=picks.length;snd('pop');
+      if(picks.length===4){var all=true;[].slice.call(box.children).forEach(function(c,ci){var bb=BUGS[order[ci]];var pos=picks.indexOf(bb)+1;var okp=pos===bb[2];c.classList.add(okp?'ok':'no');if(!okp)all=false;c.querySelector('.rk').textContent=bb[2]});
+        var m=document.getElementById('bugmsg');m.textContent=all?'✅ Perfect order! Crashes first, looks last.':'The right order is shown by the green and red numbers: crashes first, lost progress next, looks last.';snd(all?'win':'no');if(all)confetti()}};
+    box.appendChild(d)})}
+document.getElementById('bugreset').onclick=bugReset;bugReset();
+
+/* hack sandbox */
+(function(){
+  var sc=120,el=document.getElementById('hs'),log=document.getElementById('hlog'),msg=document.getElementById('hmsg'),inp=document.getElementById('hin');
+  document.getElementById('hcoin').onclick=function(){sc+=10;el.textContent=sc;snd('ok')};
+  inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=inp.value;inp.value='';
+    var l=document.createElement('div');l.textContent='> '+t;log.appendChild(l);
+    var m=/^\s*score\s*=\s*(\d{1,9})\s*;?\s*$/i.exec(t);
+    var r=document.createElement('div');
+    if(m){sc=parseInt(m[1],10);el.textContent=sc;r.textContent='< '+sc;msg.textContent='😱 The score changed. The browser lets the player do this. That is why real games keep scores on a server.';msg.style.color='#B91C1C';snd('no')}
+    else{r.textContent='< Hmm. This practice console only knows: score = 9999';snd('pop')}
+    log.appendChild(r)})})();
+
+/* checklist */
+var items=['Words, buttons and fresh-eyes passes done, with fixes uploaded','Final upload committed as v1 - shipped','Game played start to finish in a private window','Final link sent home','retro.md uploaded to my repo'];
+var cb=document.getElementById('checks');
+items.forEach(function(t){var b=document.createElement('button');b.className='check';var x=document.createElement('span');x.className='box';var s=document.createElement('span');s.textContent=t;b.appendChild(x);b.appendChild(s);
+  b.onclick=function(){b.classList.toggle('on');snd('ok');if(cb.querySelectorAll('.on').length===items.length){confetti();snd('win')}};cb.appendChild(b)});
+
+/* quizzes */
+var QZ={
+1:[{q:'A brilliant new feature idea hits you during the sweep. What do you do?',o:['Build it right now','Write it in v2-ideas.md','Cancel Ship Day','Ask Codex to add it secretly'],a:1},
+   {q:'Which Codex prompt is best for the Words Pass?',o:['Make my game better','Fix everything now','Fix only the words in menu.html: change "My Game" to "Snake Battle". Change nothing else.','Rewrite all my code'],a:2},
+   {q:'Which one is NOT a sweep pass?',o:['Words','Buttons','Fresh eyes','Adding one more game'],a:3}],
+2:[{q:'Why check your game in a private window?',o:['It opens like a first-time visitor sees it','It makes the game faster','It hides your game from others','It turns GitHub Pages on'],a:0},
+   {q:'Right after your v1 upload, the live site still looks old. What do you do?',o:['Start a new repo','Delete the old files','Wait a few minutes, then refresh','Turn off GitHub Pages'],a:2},
+   {q:'True or false: your game has a menu your PRD never mentioned, so your retro failed.',o:['True','False'],a:1}],
+3:[{q:'What makes a great bug report?',o:['"The game is broken"','Where you were, what you pressed, and what happened','A screenshot of your desktop','Saying it is not your fault'],a:1},
+   {q:'Why can a player cheat in a browser-only game?',o:['Browsers are slow','The player controls their own browser and can change the score','Games are too small','Cheating is not possible'],a:1},
+   {q:'Which bug do you fix first?',o:['A tree is the wrong shade of green','A button is one pixel off','The game crashes when you press Start','A sound is a little quiet'],a:2}]};
+document.querySelectorAll('.quiz').forEach(function(sl){
+  var set=QZ[sl.getAttribute('data-quiz')],body=sl.querySelector('.qbody'),i=0;
+  body.style.cssText='display:flex;flex-direction:column;gap:20px;flex:1';
+  function render(){
+    body.textContent='';
+    if(i>=set.length){var h=document.createElement('h2');h.textContent='Quiz done! 🎉';body.appendChild(h);var p=document.createElement('p');p.className='lead mute';p.textContent='Check the scoreboard at the bottom. Next slide when you are ready.';body.appendChild(p);var r=document.createElement('button');r.className='btn';r.textContent='Redo quiz';r.style.width='max-content';r.onclick=function(){i=0;render()};body.appendChild(r);return}
+    var Q=set[i];
+    var ct=document.createElement('p');ct.className='mute';ct.style.fontWeight='800';ct.textContent='Question '+(i+1)+' of '+set.length;body.appendChild(ct);
+    var tb=document.createElement('div');tb.className='qtime';var ti=document.createElement('i');tb.appendChild(ti);body.appendChild(tb);
+    var h=document.createElement('h3');h.style.fontSize='52px';h.textContent=Q.q;body.appendChild(h);
+    var g=document.createElement('div');g.className='opts';body.appendChild(g);
+    var aw=document.createElement('div');aw.className='award';var ap=document.createElement('p');ap.textContent='Who got it? ➜';aw.appendChild(ap);
+    var done=false,os=[];
+    KIDS.forEach(function(k){var b=document.createElement('button');b.textContent=k.e+' '+k.n+' +1';b.onclick=function(){if(!b.classList.contains('got')){b.classList.add('got');add(k.n,1)}};aw.appendChild(b)});
+    var nx=document.createElement('button');nx.className='btn';nx.textContent=i===set.length-1?'Finish':'Next question →';nx.style.display='none';nx.style.width='max-content';nx.onclick=function(){i++;render()};
+    Q.o.forEach(function(t,k){var b=document.createElement('button');b.className='opt';var l=document.createElement('b');l.textContent=String.fromCharCode(65+k);var s=document.createElement('span');s.textContent=t;b.appendChild(l);b.appendChild(s);
+      b.onclick=function(){if(done)return;done=true;ti.style.animationPlayState='paused';os.forEach(function(o,j){o.classList.add(j===Q.a?'ok':(j===k?'no':'dim'))});snd(k===Q.a?'ok':'no');aw.classList.add('show');nx.style.display='inline-block'};g.appendChild(b);os.push(b)});
+    body.appendChild(aw);body.appendChild(nx)}
+  render()});
+
+/* confetti */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),parts=[],raf=null;
+function sz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',sz);sz();
+function confetti(){var cols=['#F59E0B','#FBBF24','#1F2937','#EF4444','#22C55E','#3B82F6'];
+  for(var i=0;i<170;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight*.62,vx:(Math.random()-.5)*18,vy:-Math.random()*20-6,s:8+Math.random()*10,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:120+Math.random()*60});
+  if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){return p.life>0&&p.y<cv.height+40});
+  parts.forEach(function(p){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  if(parts.length)raf=requestAnimationFrame(loop);else{raf=null;cx.clearRect(0,0,cv.width,cv.height)}}
+document.getElementById('shipbtn').onclick=function(){confetti();snd('win')};
+document.getElementById('crown').onclick=function(){var t=top();var w=KIDS.filter(function(k){return score[k.n]===t}).map(function(k){return k.e+' '+k.n});
+  document.getElementById('crownmsg').textContent=t===0?'Add some points first!':(w.length>1?'A tie! ':'')+'👑 '+w.join(' and ')+' wins!';confetti();snd('win')};
+
+addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10)-1;if(h>=0&&h<slides.length&&h!==cur)show(h,0)});
+var st=parseInt((location.hash||'#1').slice(1),10)-1;if(isNaN(st)||st<0||st>=slides.length)st=0;
+slides[0].classList.remove('active');cur=st;show(cur,0);
+})();
+</script>
+</body>
+</html>
