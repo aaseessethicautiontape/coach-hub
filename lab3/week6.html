@@ -24,10 +24,10 @@ html,body{width:100%;height:100%;overflow:hidden;background-color:var(--bg);
   background-image:linear-gradient(#F8EFD2 1px,transparent 1px),linear-gradient(90deg,#F8EFD2 1px,transparent 1px);background-size:32px 32px;
   font-family:var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased}
 body.idle{cursor:none}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;touch-action:pan-y pinch-zoom}
 #stage.shake{animation:shk .35s}
 @keyframes shk{0%,100%{margin-left:0}20%{margin-left:-10px}40%{margin-left:9px}60%{margin-left:-6px}80%{margin-left:4px}}
-button{font-family:var(--fh);cursor:pointer;color:var(--ink)}
+button{font-family:var(--fh);cursor:pointer;color:var(--ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 b{font-weight:700}
 code,.inl{font-family:var(--fm);font-size:.84em;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
 
@@ -41,8 +41,11 @@ code,.inl{font-family:var(--fm);font-size:.84em;background:#fff;border:1.5px sol
 @keyframes pulse{50%{transform:scale(1.07)}}
 #bot{position:absolute;left:0;right:0;bottom:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;z-index:20;font:500 13px var(--fm);color:var(--mute)}
 #dots{display:flex;gap:5px}
-#dots i{width:9px;height:9px;background:#fff;border:2px solid var(--ink);cursor:pointer;display:block;transform:rotate(45deg)}
+#dots i{width:14px;height:14px;background:#fff;border:2px solid var(--ink);cursor:pointer;display:block;transform:rotate(45deg);touch-action:manipulation}
 #dots i.on{background:var(--acc)}#dots i.lbd{background:var(--sun)}#dots i.lbd.on{background:var(--acc)}
+#touchNav{position:absolute;left:10px;right:10px;bottom:40px;display:flex;justify-content:space-between;z-index:35;pointer-events:none}
+#touchNav button{pointer-events:auto;width:52px;height:52px;border:2px solid var(--ink);border-radius:50%;background:var(--acc);box-shadow:3px 3px 0 var(--ink);font:700 26px var(--fh);opacity:.9}
+#touchNav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 
 .slide{position:absolute;inset:0;padding:62px 54px 42px;display:none;flex-direction:column;gap:12px}
 .slide.on{display:flex;animation:sin .3s ease}
@@ -631,7 +634,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
     </div>
     <div class="row" style="align-items:center">
       <button class="btn" id="srtCheck">🔍 Reveal</button><button class="btn w" id="srtReset">↺ Reset</button>
-      <span class="small">Click a card, then click a bucket (or drag)</span>
+      <span class="small">Tap a card, then tap a bucket. You can also drag.</span>
       <div class="cks" data-ck="launch" data-pts="2" data-why="launch" style="margin-left:auto"><span class="cklbl">✅ LAUNCH.md BUCKETED +2 →</span></div>
     </div>
     <div class="card ink c" style="padding:7px"><p style="font:700 17px var(--fh)">A leaked key or an accepted cheat is <span style="color:var(--acc)">always FINISH</span>, and goes first.</p></div>
@@ -766,10 +769,11 @@ Hardest bug:</pre></div>
 <div id="lbov"><div class="lb" data-lb="full"></div></div>
 <div id="blk"><div class="e">🙈</div><h1>Projector off</h1><p>Keys stay on your own screen. Click to come back.</p></div>
 <div id="bot"><span id="sname">1 / 19</span><div id="dots"></div><span>S scores · ? help</span></div>
-<div id="help"><b>Keys</b><br>→ / Space next · ← back<br>S leaderboard · F fullscreen<br>B projector off (blackout)<br>1-4 pick quiz answer · Enter reveal<br>Shift+R twice: reset all</div>
+<div id="touchNav"><button type="button" id="touchPrev" aria-label="Previous slide">←</button><button type="button" id="touchNext" aria-label="Next slide">→</button></div>
+<div id="help"><b>Touch:</b> swipe left/right or tap arrows · tap cards and buttons<br><b>Keys:</b> → / Space next · ← back · S leaderboard · F fullscreen · B projector off<br>1-4 pick quiz answer · Enter reveal · Shift+R twice: reset all</div>
 <canvas id="conf" width="1280" height="720"></canvas>
 <div id="toast"></div>
-<div id="start"><div class="e">🚀</div><h1>Ship Day</h1><p>click anywhere to go fullscreen and start</p></div>
+<div id="start"><div class="e">🚀</div><h1>Ship Day</h1><p>tap anywhere to start · swipe between slides</p></div>
 </div>
 
 <script>(function(){
@@ -1064,6 +1068,15 @@ function go(i,dir){if(i<0||i>=slides.length)return;var old=slides[cur];if(old){o
   $$('#dots i').forEach(function(d,j){d.classList.toggle('on',j===i)});$('#sname').textContent=(i+1)+' / '+slides.length+' · '+s.dataset.name;
   renderLB();hooks[s.id]&&hooks[s.id]()}
 function next(){var h=$('.slide.on .step.hid');if(h){h.classList.remove('hid');sfx.blip();return}go(cur+1,1)}
+$('#touchPrev').onclick=function(){go(cur-1,-1)};$('#touchNext').onclick=next;
+var swipeStart=null;
+stage.addEventListener('touchstart',function(e){if(e.touches.length!==1){swipeStart=null;return}
+  var t=e.target,blocked=t.closest('button,a,input,textarea,select,[data-no-swipe],.sc2,.bin,#pool,.flip,.grid .b,.ck');
+  swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY,blocked:!!blocked};
+},{passive:true});
+stage.addEventListener('touchend',function(e){if(!swipeStart)return;var dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;
+  if(!swipeStart.blocked&&Math.abs(dx)>55&&Math.abs(dy)<Math.abs(dx)*.8){e.preventDefault();dx<0?next():go(cur-1,-1)}swipeStart=null;
+},{passive:false});
 var rArm=0;
 document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;var k=e.key;
   if($('#blk').classList.contains('on')&&k!=='b'&&k!=='B'){return}
