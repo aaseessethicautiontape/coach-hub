@@ -360,15 +360,77 @@ header h2 em{font-style:normal;color:var(--acc-d)}
 .cmd .btn{margin-left:auto}
 .cmd .pr{color:var(--acc)}
 
+/* lab1 w7 v2: crew */
+#who{font:600 14px var(--fh);background:var(--sun);border:2px solid var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+#pick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:92;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:24px 60px;text-align:center;display:none;cursor:pointer}
+#pick.on{display:block}#pick.done{transform:translate(-50%,-50%) scale(1);background:var(--sun-l);transition:transform .25s}
+#pick .e{font-size:90px;line-height:1.1}#pick .n{font:700 48px var(--fh)}#pick .s{font:500 14px var(--fm);color:var(--mute)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mis{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:8px 12px;display:flex;gap:12px;align-items:center}
+.mis .av{font-size:40px;width:56px;text-align:center;flex:none}
+.mis .nm{font:600 13px var(--fm);color:var(--acc-d);text-transform:uppercase}
+.mis .tt{font:700 19px var(--fh)}
+.mis p{font-size:14.5px;line-height:1.35}
+.squads{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sq{font:700 16px var(--fh);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink)}
+.hot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:12px;text-align:center;min-height:0}
+.hot .turn{font:700 24px var(--fh)}
+.hot .q{font:700 40px/1.2 var(--fh)}
+.hot .hb{display:flex;gap:18px}
+.hot .hb button{font:700 30px var(--fh);border:3px solid var(--ink);border-radius:14px;padding:12px 40px;box-shadow:var(--sh);background:var(--sun-l)}
+.hot .hb button.al{background:var(--acc-l)}
+.hot .res{font:600 22px var(--fh);border:2px solid var(--ink);border-radius:10px;padding:8px 18px;background:var(--grn-l)}
+.hot .res.no{background:var(--red-l)}
+.pit{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pit .av{font-size:40px;line-height:1.1}.pit .nm{font:700 20px var(--fh)}
+.pit .clk{font:700 34px var(--fm);color:var(--acc-d)}
+.pit .clk.end{color:var(--red)}
+.pit .vt{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.pit .vt button{font:600 13px var(--fh);border:1.5px solid var(--ink);border-radius:5px;background:#fff;padding:2px 6px}
+.pit .vt button.on{background:var(--grn)}
+.pit.win{background:var(--sun-l)}
+
 /* lab1 w7 */
 .bin.eng{background:var(--sun-l)}.bin.gm{background:var(--acc-l)}
 #s7 .pane{flex:none}
+
+/* touch */
+html,body{position:fixed;inset:0;overscroll-behavior:none;touch-action:none}
+*{-webkit-tap-highlight-color:transparent}
+#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bot{justify-content:center;gap:18px;height:38px}
+#bot>span:last-child{display:none}
+.nav{position:absolute;bottom:2px;z-index:55;height:36px;font:700 17px var(--fh);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:9px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.nav:active{transform:translate(2px,2px);box-shadow:none}
+#tprev{left:14px;width:112px}#tmenu{left:138px;width:112px}#tnext{right:14px;width:176px;background:var(--sun)}
+#menu{position:absolute;inset:0;z-index:72;background:rgba(15,23,42,.75);display:none;align-items:center;justify-content:center}
+#menu.on{display:flex}
+#menu .box{width:1180px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px}
+#menu .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#menu button{font:600 16px var(--fh);color:var(--ink);border:2px solid var(--ink);border-radius:10px;background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+#menu .mg button{height:56px;text-align:left;padding:0 12px}
+#menu .mg button.on{background:var(--acc-l)}
+#menu .ma{display:flex;gap:10px;margin-top:16px}
+#menu .ma button{flex:1;height:68px;font-size:18px;background:var(--sun-l)}
+#menu .ma button.arm{background:var(--red);color:#fff}
+#lbx{position:absolute;right:24px;top:20px;font:700 22px var(--fh);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 24px;cursor:pointer}
+#lbov .lb{width:1220px;margin-top:40px}
+#lbov .lbr .pm button{padding:8px 12px;font-size:15px}
+#lbov .lbr .aw button{padding:8px 4px;font-size:12.5px}
+.lb .lbr .pm button{min-width:28px;min-height:30px}
+.pit .vt button{padding:8px 9px;font-size:14px}
+.shot button{width:46px;height:36px}
+.ck,.btn,.qk,#who,#lead,#pill,.tabs button,.grid .b,.bet button,.lb .pm button{position:relative}
+.ck::after,.btn::after,.qk::after,.tabs button::after,.bet button::after{content:'';position:absolute;inset:-4px}
+#who::after,#lead::after,#pill::after,.grid .b::after{content:'';position:absolute;inset:-7px}
+@media (orientation:portrait){#start::after{content:'\21BB  Turn your screen sideways';font:600 22px var(--fm);color:#FDE047}}
 </style></head>
 <body>
 <div id="stage">
 <div id="top">
   <span class="tag l">Lab 1 · Week 7</span>
-  <div id="mid"><span id="pill"></span><span id="lead">🏆 Scores</span></div>
+  <div id="mid"><span id="pill"></span><span id="lead">🏆 Scores</span><span id="who">🎯 Who's up?</span></div>
   <span class="tag">Aasees Sethi · Caution Tape</span>
 </div>
 
@@ -381,7 +443,8 @@ header h2 em{font-style:normal;color:var(--acc-d)}
     <div class="ttl">Week 7: <span>A Site for Your Club</span></div>
     <div class="tagline">By the end, your club site <b>runs</b> and lives on <b>GitHub</b>.</div>
     <div class="proj">🔍 Explore · 🔧 Install · 📝 Plan · 🐙 Publish</div>
-    <p class="small">Pet Volt! Click the robot. 🐾</p>
+    <div class="chip" style="font-size:16px;background:var(--sun-l)">👋 Welcome to the crew, Armin! 🦊</div>
+    <p class="small">Pet Volt! Tap the robot. Take turns. 🐾</p>
   </div>
 </section>
 
@@ -408,45 +471,57 @@ header h2 em{font-style:normal;color:var(--acc-d)}
   </div>
 </section>
 
+<!-- MEET THE CREW -->
+<section class="slide" id="crew" data-name="Meet the Crew">
+  <header><div class="kicker">Welcome · 5 min</div><h2>👋 Meet the <em>crew</em></h2></header>
+  <div class="body" style="gap:10px">
+    <div class="card acc" style="padding:8px 14px"><p style="font:600 19px var(--fh)">Go round! Say your <b>name</b>, a <b>game you love</b>, and a <b>club you would start</b>.</p></div>
+    <div class="cks" data-ck="intro" data-pts="1" data-why="intro"><span class="cklbl">🎤 SHARED +1 →</span></div>
+    <div class="cklbl">// TEACH ARMIN: answer out loud, then flip to check</div>
+    <div class="four">
+      <div class="flip" style="min-height:130px"><div class="in"><div class="fr">⛏️ Lucas<br>How do you save your work?</div><div class="bk"><b>Ctrl+S</b> on Windows, <b>Cmd+S</b> on Mac. Save before you test.</div></div></div>
+      <div class="flip" style="min-height:130px"><div class="in"><div class="fr">🏰 Francis<br>Codex did something weird. Now what?</div><div class="bk">Say <b>exactly</b> what is wrong. Fix <b>one thing</b> per prompt.</div></div></div>
+      <div class="flip" style="min-height:130px"><div class="in"><div class="fr">🐍 Ian<br>Where can your code live online?</div><div class="bk">On <b>GitHub</b>, inside a <b>repo</b>.</div></div></div>
+      <div class="card sun c" style="min-height:130px;padding:8px"><div><p style="font:700 20px var(--fh)">🦊 Armin</p><p style="font:600 16px var(--fh)">Ask the crew <b>one question</b>. Anything!</p></div></div>
+    </div>
+    <div class="row" style="align-items:center">
+      <div class="card grow" style="padding:8px 14px">
+        <h3>🤝 Today's squads</h3>
+        <div class="row" style="align-items:center;justify-content:space-between"><div class="squads"></div><button class="btn w sm swap">🔀 Swap</button></div>
+        <p class="small" style="margin-top:4px">Both buddies ticked on an install = +1 each. Help with words, not hands.</p>
+      </div>
+      <div class="tmr" data-t="300" data-name="Crew"></div>
+    </div>
+  </div>
+</section>
+
 <!-- 3 EXPLORE -->
-<section class="slide" id="s3" data-name="Explore the Club Site">
-  <header><div class="kicker">Session 1 · explore the club site · 15 min</div><h2>🤖 Meet the <em>Circuit Breakers</em></h2></header>
-  <div class="body" style="gap:8px">
-    <div class="row grow" style="min-height:0">
-      <div class="col grow" style="gap:6px">
-        <div class="st step"><span class="n">1</span><span>Open <code id="d1">demo-club.ct839.dev</code> <button class="btn sm" data-copy="d1">📋</button>. Your teacher built it for a made-up club.</span></div>
-        <div class="st step"><span class="n">2</span><span>Click <b>Home</b>, <b>Projects</b> and <b>Join</b>. <b>Count the pages.</b></span></div>
-        <div class="st step"><span class="n">3</span><span>Click <b>Volt</b> the robot a few times. Watch his pet counter.</span></div>
-        <div class="st step"><span class="n">4</span><span>Find every box with a <b>dashed border</b> and a lightning badge ⚡</span></div>
-        <div class="cks" data-ck="explore" data-pts="2" data-why="explore"><span class="cklbl">🔍 3 PAGES + 3 ISLANDS +2 →</span></div>
-        <div class="tmr" data-t="900" data-name="Explore"></div>
-      </div>
-      <div class="col" style="width:400px;gap:8px">
-        <div class="card sun"><h3>🏝️ Islands</h3><p style="font-size:15px">The dashed boxes are called <b>islands</b>: small parts of a page that are alive. Everything around them is calm and static.</p></div>
-        <div class="flip" style="min-height:110px"><div class="in"><div class="fr">🔢 How many islands? How many pages?</div><div class="bk"><b>3 pages</b> (Home, Projects, Join). <b>3 islands:</b> Volt and the countdown on Home, the tag filter on Projects.</div></div></div>
-      </div>
+<section class="slide" id="s3" data-name="Detective Missions">
+  <header><div class="kicker">Session 1 · explore the club site · 10 min</div><h2>🕵️ Detective <em>missions</em></h2></header>
+  <div class="body" style="gap:10px">
+    <div class="row" style="align-items:center;gap:10px">
+      <div class="st grow"><span class="n">▶</span><span>Everyone opens <code id="d1">demo-club.ct839.dev</code> <button class="btn sm" data-copy="d1">📋</button> then does their own mission. Report back to the crew!</span></div>
+      <button class="btn w" id="roleMix">🔀 Swap missions</button>
+    </div>
+    <div class="two" id="missions"></div>
+    <div class="cks" data-ck="explore" data-pts="2" data-why="explore"><span class="cklbl">🎤 REPORTED TO THE CREW +2 →</span></div>
+    <div class="row" style="align-items:stretch">
+      <div class="tmr" data-t="420" data-name="Missions"></div>
+      <div class="flip grow" style="min-height:100px"><div class="in"><div class="fr">🔢 Crew answer: how many pages? how many islands?</div><div class="bk"><span><b>3 pages</b> (Home, Projects, Join). <b>3 islands:</b> Volt and the countdown on Home, the tag filter on Projects.</span></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- 4 STATIC OR ALIVE -->
 <section class="slide" id="s4" data-name="Static or Alive">
-  <header><div class="kicker">Session 1 · key idea</div><h2>⚡ <em>Static</em> or <em>alive</em>?</h2></header>
+  <header><div class="kicker">Session 1 · hot seat · +1 per right call</div><h2>⚡ <em>Static</em> or <em>alive</em>?</h2></header>
   <div class="body" style="gap:8px">
     <div class="row" style="gap:12px;align-items:stretch">
       <div class="card sun grow" style="padding:6px 12px"><h3>🧱 Static</h3><p style="font-size:15px">Same for every visitor, until someone <b>edits</b> it.</p></div>
       <div class="card acc grow" style="padding:6px 12px"><h3>⚡ Alive</h3><p style="font-size:15px">Changes <b>by itself</b>, or when you <b>use</b> it.</p></div>
       <div class="card ink c" style="width:250px;padding:6px 10px"><div class="small" style="color:#94A3B8">// ALIVE RIGHT NOW</div><div id="cdown" style="font:700 22px var(--fm);color:var(--acc)">…</div><div class="small" style="color:#94A3B8">until next Sunday 1:30</div></div>
     </div>
-    <div class="pool" id="pool"></div>
-    <div class="bins">
-      <div class="bin eng" data-b="s"><h3>🧱 STATIC <span class="small">same until someone edits it</span></h3><div class="drop"></div></div>
-      <div class="bin gm" data-b="a"><h3>⚡ ALIVE <span class="small">changes by itself or when used</span></h3><div class="drop"></div></div>
-    </div>
-    <div class="row" style="align-items:center">
-      <button class="btn" id="srtCheck">🔍 Reveal</button><button class="btn w" id="srtReset">↺ Reset</button>
-      <span class="small">The test: would it look different <b>tomorrow</b> without anyone editing the site?</span>
-    </div>
+    <div class="hot" id="hot"></div>
   </div>
 </section>
 
@@ -471,8 +546,9 @@ header h2 em{font-style:normal;color:var(--acc-d)}
       </div>
       <div class="col" style="width:400px;gap:8px">
         <div class="card red"><h3>🔄 Why restart VS Code?</h3><p style="font-size:15px">VS Code only looks for new tools when it <b>starts</b>. Skip this and you'll see <b>"command not found"</b>. It's the #1 problem today.</p></div>
-        <div class="tmr" data-t="600" data-name="Node"></div>
-        <div class="card sun"><h3>👨‍👩‍👧 Chromebook?</h3><p style="font-size:14.5px">Tell me now. It can't run this, so you'll pair with a Windows or Mac partner.</p></div>
+        <div class="tmr" data-t="540" data-name="Node"></div>
+        <div class="card grn" style="padding:6px 12px"><h3>🤝 Squads <span class="small">both ticked = +1 each</span></h3><div class="squads"></div></div>
+        <div class="card sun" style="padding:6px 12px"><p style="font-size:14px">👨‍👩‍👧 <b>Chromebook?</b> Tell me now. You'll pair with a Windows or Mac partner.</p></div>
       </div>
     </div>
   </div>
@@ -499,7 +575,8 @@ header h2 em{font-style:normal;color:var(--acc-d)}
       </div>
       <div class="col" style="width:400px;gap:8px">
         <div class="flip" style="min-height:130px"><div class="in"><div class="fr">🤔 Why do we need Git today?</div><div class="bk">The <b>Publish to GitHub</b> button needs it. If Publish fails later, Git is usually missing, or VS Code wasn't restarted.</div></div></div>
-        <div class="tmr" data-t="600" data-name="Git"></div>
+        <div class="tmr" data-t="480" data-name="Git"></div>
+        <div class="card grn" style="padding:6px 12px"><h3>🤝 Squads <span class="small">both ticked = +1 each</span></h3><div class="squads"></div></div>
       </div>
     </div>
   </div>
@@ -524,6 +601,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="flip" style="min-height:120px"><div class="in"><div class="fr">🪟 "Running scripts is disabled on this system"?</div><div class="bk">Switch the terminal to <b>Command Prompt</b> (the dropdown next to +), or type <code>npm.cmd</code> instead of <code>npm</code>.</div></div></div>
         <div class="flip" style="min-height:120px"><div class="in"><div class="fr">📛 A Node.js version error?</div><div class="bk">Astro needs Node <b>22.12 or newer</b>. Install the current <b>LTS</b> from nodejs.org, then restart VS Code.</div></div></div>
         <div class="tmr" data-t="600" data-name="Astro"></div>
+        <div class="card grn" style="padding:6px 12px"><h3>🤝 Squads <span class="small">both ticked = +1 each</span></h3><div class="squads"></div></div>
       </div>
     </div>
   </div>
@@ -546,21 +624,24 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="card ink c" style="padding:10px"><p style="font:600 15px var(--fm);color:#86EFAC">$ npm run dev<br><span style="color:#94A3B8">  ┃ Local   </span><span style="color:#fff">http://localhost:4321/</span></p></div>
         <div class="card acc"><h3>💡 What is npm run dev?</h3><p style="font-size:15px">It starts a <b>local server</b> on your computer. Every time you save a change, the browser refreshes <b>by itself</b>.</p></div>
         <div class="card red"><h3>⚠️ Where does your site live?</h3><p style="font-size:15px">Only on <b>your computer</b>, at localhost. Nobody else can see it yet.</p></div>
+        <div class="card sun" style="padding:6px 12px"><p style="font:600 16px var(--fh)">🚀 <b>Crew goal:</b> everyone on localhost = <b>+2 for all</b>. Finished? Help your buddy.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 10 FIX IT -->
-<section class="slide" id="s10" data-name="Fix-It Cards">
-  <header><div class="kicker">Session 2 · when it goes wrong</div><h2>🛠️ Stuck? Try these <em>first</em></h2></header>
+<section class="slide" id="s10" data-name="Error Doctors">
+  <header><div class="kicker">Session 2 · say the cure, then flip</div><h2>🩺 Error <em>doctors</em></h2></header>
   <div class="body" style="gap:10px">
-    <div class="row" style="gap:12px">
-      <div class="flip" style="min-height:150px;flex:1"><div class="in"><div class="fr">😵 "command not found"</div><div class="bk">You didn't <b>fully close and reopen VS Code</b> after installing. Do it now.</div></div></div>
-      <div class="flip" style="min-height:150px;flex:1"><div class="in"><div class="fr">🌐 The site stopped working</div><div class="bk">Did you <b>close the terminal</b> running <code>npm run dev</code>? Start it again.</div></div></div>
-      <div class="flip" style="min-height:150px;flex:1"><div class="in"><div class="fr">📂 "Missing script: dev"</div><div class="bk">Wrong folder. Open <b>File → Open Folder → club-site</b>, then try again.</div></div></div>
+    <div class="four">
+      <div class="col" style="gap:6px"><div class="cklbl">⛏️ DR. LUCAS</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr">😵 "command not found"</div><div class="bk"><span>You didn't <b>fully close and reopen VS Code</b> after installing. Do it now.</span></div></div></div></div>
+      <div class="col" style="gap:6px"><div class="cklbl">🏰 DR. FRANCIS</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr">🌐 The site stopped working</div><div class="bk"><span>Did you <b>close the terminal</b> running <code>npm run dev</code>? Start it again.</span></div></div></div></div>
+      <div class="col" style="gap:6px"><div class="cklbl">🐍 DR. IAN</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr">📂 "Missing script: dev"</div><div class="bk"><span>Wrong folder. Open <b>File → Open Folder → club-site</b>, then try again.</span></div></div></div></div>
+      <div class="col" style="gap:6px"><div class="cklbl">🦊 DR. ARMIN</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr">🛠️ You installed a tool but VS Code can't see it</div><div class="bk"><span><b>Close VS Code completely</b> and open it again.</span></div></div></div></div>
     </div>
-    <div class="card sun" style="padding:8px 12px"><p style="font-size:16px">⏱️ Past 30 minutes? We keep going. <b>Plan on paper while your install finishes.</b></p></div>
+    <div class="cks" data-ck="doc" data-pts="1" data-why="doc"><span class="cklbl">🩺 GOOD DIAGNOSIS +1 →</span></div>
+    <div class="card sun" style="padding:8px 12px"><p style="font-size:16px">⏱️ Still installing? We keep going. <b>Plan on paper while it finishes.</b></p></div>
     <div class="card ink c" style="padding:8px"><p style="font:700 18px var(--fh)">Read the error. <span style="color:var(--acc)">It usually tells you what's wrong.</span></p></div>
   </div>
 </section>
@@ -570,7 +651,8 @@ header h2 em{font-style:normal;color:var(--acc-d)}
   <header><div class="kicker">☕ Break · 5 min</div><h2>Tools are ready. <em>Standings.</em></h2></header>
   <div class="body">
     <div class="row grow" style="min-height:0">
-      <div class="col c" style="width:420px"><div style="font-size:90px">☕</div><div class="tmr big" data-t="300" data-name="Break"></div><p class="small">Next: pick a club and make a plan.</p></div>
+      <div class="col c" style="width:420px"><div style="font-size:90px">☕</div><div class="tmr big" data-t="300" data-name="Break"></div><p class="small">Next: pick a club and make a plan.</p>
+      <div class="card sun" style="padding:6px 14px"><p style="font:600 15px var(--fh)">🐛 Found a bug in my last game? Tell me now. Fix is coming soon.</p></div></div>
       <div class="lb grow" data-lb="mini"></div>
     </div>
   </div>
@@ -578,7 +660,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
 
 <!-- 12 YOUR CLUB -->
 <section class="slide" id="s12" data-name="Your Club, Your Plan">
-  <header><div class="kicker">Session 3 · plan and build · 8 min</div><h2>🎨 Your club. <em>Your plan.</em></h2></header>
+  <header><div class="kicker">Session 3 · plan and build · 7 min</div><h2>🎨 Your club. <em>Your plan.</em></h2></header>
   <div class="body" style="gap:8px">
     <div class="row grow" style="min-height:0">
       <div class="col" style="width:560px;gap:6px">
@@ -587,13 +669,14 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="st step"><span class="n">3</span><span>Before Codex builds anything, <b>write down what it needs to know</b> about your site</span></div>
         <div class="st step"><span class="n">4</span><span><b>Ctrl+S</b> to save</span></div>
         <div class="st step"><span class="n">5</span><span><b>Swap with a neighbour.</b> Can they tell what your club does in <b>10 seconds</b>?</span></div>
-        <div class="tmr" data-t="480" data-name="Plan"></div>
+        <div class="tmr" data-t="420" data-name="Plan"></div>
       </div>
       <div class="col grow" style="gap:6px">
         <div class="cklbl">// NEED AN IDEA?</div>
         <div class="card" style="padding:6px 10px;border-top:6px solid #22C55E"><p style="font-size:14.5px"><b>⛏️ Lucas:</b> the Survival Builders Club</p></div>
         <div class="card" style="padding:6px 10px;border-top:6px solid #F59E0B"><p style="font-size:14.5px"><b>🏰 Francis:</b> the Ball Battle League</p></div>
         <div class="card" style="padding:6px 10px;border-top:6px solid #8B5CF6"><p style="font-size:14.5px"><b>🐍 Ian:</b> the Snake Squad</p></div>
+        <div class="card" style="padding:6px 10px;border-top:6px solid #EC4899"><p style="font-size:14.5px"><b>🦊 Armin:</b> name one thing you love. That's your club!</p></div>
         <div class="card sun" style="padding:6px 10px"><p style="font-size:14px">Or anything else: chess, robotics, anime, soccer, art. It's <b>your</b> club.</p></div>
       </div>
     </div>
@@ -604,7 +687,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
 <section class="slide" id="s13" data-name="Check Your Plan">
   <header><div class="kicker">Session 3 · plan and build</div><h2>📝 You just wrote a <em>PRD</em>.</h2></header>
   <div class="body" style="gap:8px">
-    <div class="card ink c" style="padding:8px"><p style="font:700 20px var(--fh)">...and nobody told you to. <span style="color:var(--acc)">That is what Project 1 taught you.</span></p></div>
+    <div class="card ink c" style="padding:8px"><p style="font:700 20px var(--fh)">...and nobody told you to. <span style="color:var(--acc)">Crew: tell Armin why we plan first.</span></p></div>
     <div class="row grow" style="min-height:0">
       <div class="col" style="width:540px;gap:8px">
         <div class="row" style="gap:10px">
@@ -635,6 +718,18 @@ and how to join.</pre></div>
   </div>
 </section>
 
+<!-- PITCH CIRCLE -->
+<section class="slide" id="pitch" data-name="Pitch Circle">
+  <header><div class="kicker">Session 3 · pitch your club · 7 min</div><h2>🎤 20-second <em>pitch</em></h2></header>
+  <div class="body" style="gap:10px">
+    <div class="card acc" style="padding:8px 14px"><p style="font:600 17px var(--fh)">Say: <b>"My club is ___. Join if you like ___."</b> Everyone else is a visitor: ask <b>one question</b>.</p></div>
+    <div class="four" id="pits"></div>
+    <div class="cks" data-ck="pitched" data-pts="2" data-why="pitch"><span class="cklbl">🎤 PITCHED +2 →</span></div>
+    <div class="cks" data-ck="ask" data-pts="1" data-why="ask"><span class="cklbl">❓ ASKED A QUESTION +1 →</span></div>
+    <div class="row" style="align-items:center"><button class="btn sun" id="count">🗳️ Count votes: best pitch +2</button><span class="small">Vote under the club you would join. You can't vote for yourself.</span></div>
+  </div>
+</section>
+
 <!-- 14 QUIZ 2 -->
 <section class="slide" id="s14" data-name="Quiz 2">
   <header><div class="kicker">⚡ Quiz 2 · 3 questions · +1 each</div></header>
@@ -650,14 +745,14 @@ and how to join.</pre></div>
         <div class="st step"><span class="n">1</span><span>Click the typing box in the <b>Codex panel</b></span></div>
         <div class="st step"><span class="n">2</span><span>Paste this prompt:</span></div>
         <div class="cpw"><div class="prompt" id="pr1" style="padding-right:90px;font-size:15px">Read prd.md. Change src/pages/index.astro so it shows my club's name as a big heading and one sentence about the club.</div><button class="cpb" data-copy="pr1">📋 Copy</button></div>
-        <div class="st step"><span class="n">3</span><span>Press Enter and <b>allow the change</b></span></div>
+        <div class="st step"><span class="n">3</span><span><b>Predict out loud</b> what will change. Then press Enter and <b>allow it</b></span></div>
         <div class="st step"><span class="n">4</span><span>Look at your browser. It <b>refreshes by itself</b> and shows your club's name. ✨</span></div>
         <div class="cks" data-ck="prompt" data-pts="2" data-why="prompt"><span class="cklbl">💬 CLUB NAME ON SCREEN +2 →</span></div>
       </div>
       <div class="col grow" style="gap:8px">
         <div class="card red"><h3>🚫 One prompt only today</h3><p style="font-size:16px">The <b>look</b> of your site gets decided <b>next week</b>, with mockups. No styling prompts yet!</p></div>
-        <div class="card sun"><h3>🔍 It's not working?</h3><p style="font-size:15px">The prompt only works if <code>prd.md</code> is in the project and named <b>exactly</b> that.</p></div>
-        <div class="card acc"><h3>⏱️ Test</h3><p style="font-size:15px">Is the terminal still running <code>npm run dev</code>?</p></div>
+        <div class="card sun"><h3>🔍 It's not working?</h3><p style="font-size:15px">Is the file named exactly <code>prd.md</code>? Is <code>npm run dev</code> still running?</p></div>
+        <div class="card acc"><h3>🕵️ Spot the surprise</h3><p style="font-size:15px">Did Codex add anything you <b>didn't ask for</b>? Show the crew.</p><div class="cks" data-ck="spot" data-pts="1" data-why="spot" style="margin-top:6px"><span class="cklbl">CHECKED +1 →</span></div></div>
       </div>
     </div>
   </div>
@@ -675,12 +770,13 @@ and how to join.</pre></div>
         <div class="st step"><span class="n">4</span><span>If it asks which files, keep them all selected and confirm</span></div>
         <div class="st step"><span class="n">5</span><span>Wait. Open <b>github.com</b>. Your <code>club-site</code> repo is there! 🎉</span></div>
         <div class="cks" data-ck="pub" data-pts="2" data-why="pub"><span class="cklbl">🐙 ON GITHUB +2 (first = Fastest Publish) →</span></div>
-        <div class="tmr" data-t="900" data-name="Publish"></div>
+        <div class="tmr" data-t="720" data-name="Publish"></div>
       </div>
       <div class="col grow" style="gap:8px">
         <div class="flip" style="min-height:140px"><div class="in"><div class="fr">🤔 Is your site online for visitors now?</div><div class="bk"><b>No!</b> GitHub only stores your <b>code</b>. Your site still runs only at localhost.</div></div></div>
-        <div class="card red"><h3>🔧 Publish missing or failing?</h3><p style="font-size:14.5px">Git isn't installed, or VS Code wasn't restarted after installing it.</p></div>
-        <div class="card sun"><h3>🏷️ Name already taken?</h3><p style="font-size:14.5px">Ask me. We'll pick another like <code>club-site-2</code>.</p></div>
+        <div class="card red" style="padding:6px 12px"><p style="font-size:14px">🔧 <b>Publish failing?</b> Check Git is installed, then restart VS Code. <b>Name taken?</b> Try <code>club-site-2</code>.</p></div>
+        <div class="card grn" style="padding:6px 12px"><p style="font-size:14.5px">🔎 Find your <b>buddy's</b> <code>prd.md</code> on their screen at github.com.</p><div class="cks" data-ck="repo" data-pts="1" data-why="repo" style="margin-top:6px"><span class="cklbl">FOUND IT +1 →</span></div></div>
+        <div class="card sun" style="padding:6px 12px"><p style="font:600 15px var(--fh)">🚀 <b>Crew goal:</b> everyone published = <b>+2 for all</b></p></div>
       </div>
     </div>
   </div>
@@ -705,11 +801,12 @@ and how to join.</pre></div>
     <div class="row grow" style="min-height:0">
       <div class="col grow">
         <div class="pod" id="pod"></div>
-        <div class="row" style="justify-content:center"><button class="btn sun" id="reveal">🥁 Reveal 3rd place</button><button class="btn w" id="lbOpen">✏️ Fix scores</button></div>
+        <div class="row" style="justify-content:center"><button class="btn sun" id="reveal">🥁 Reveal 4th place</button><button class="btn w" id="lbOpen">✏️ Fix scores</button></div>
       </div>
       <div class="col" style="width:360px">
         <div class="ttlc" style="background:var(--acc-l)"><span class="e">🌐</span><div><div class="small">First on localhost</div><b id="bd">Nobody yet</b></div></div>
         <div class="ttlc" style="background:var(--sun-l)"><span class="e">🐙</span><div><div class="small">Fastest Publish</div><b id="bh">Nobody yet</b></div></div>
+        <div class="ttlc" style="background:var(--vio-l)"><span class="e">🎤</span><div><div class="small">Best pitch</div><b id="bp">Nobody yet</b></div></div>
         <div class="lb" data-lb="mini" data-noctl="1"></div>
       </div>
     </div>
@@ -725,23 +822,27 @@ and how to join.</pre></div>
   </div>
 </section>
 
-<div id="lbov"><div class="lb" data-lb="full"></div></div>
-<div id="blk"><div class="e">🙈</div><h1>Projector off</h1><p>Click to come back.</p></div>
-<div id="bot"><span id="sname">1 / 18</span><div id="dots"></div><span>S scores · ? help</span></div>
-<div id="help"><b>Keys</b><br>→ / Space next · ← back<br>S leaderboard · F fullscreen<br>B projector off (blackout)<br>1-4 pick quiz answer · Enter reveal<br>Shift+R twice: reset all</div>
+<div id="lbov"><button id="lbx">✕ Close</button><div class="lb" data-lb="full"></div></div>
+<button class="nav" id="tprev">◀ Back</button><button class="nav" id="tmenu">☰ Menu</button><button class="nav" id="tnext">Next ▶</button>
+<div id="menu"><div class="box"><div class="mg" id="mg"></div><div class="ma"><button data-m="score">🏆 Scores</button><button data-m="who">🎯 Who's up?</button><button data-m="full">⛶ Full screen</button><button data-m="blank">🙈 Blank screen</button><button data-m="reset">↺ Reset scores</button><button data-m="close">✕ Close</button></div></div></div>
+<div id="pick"></div>
+<div id="blk"><div class="e">🙈</div><h1>Projector off</h1><p>Tap to come back.</p></div>
+<div id="bot"><span id="sname">1 / 20</span><div id="dots"></div><span>W who's up · S scores · ? help</span></div>
+<div id="help"><b>Keys</b><br>→ / Space next · ← back<br>S leaderboard · F fullscreen<br>W who's up<br>B projector off (blackout)<br>1-4 pick quiz answer · Enter reveal<br>Shift+R twice: reset all</div>
 <canvas id="conf" width="1280" height="720"></canvas>
 <div id="toast"></div>
-<div id="start"><div class="e">🤖</div><h1>A Site for Your Club</h1><p>click anywhere to go fullscreen and start</p></div>
+<div id="start"><div class="e">🤖</div><h1>A Site for Your Club</h1><p>tap or click to go full screen and start</p></div>
 </div>
 
 <script>(function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var PFX='l1w7_';
+var PFX='l1w7v2_';
 var store={get:function(k,d){try{var v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
 var KIDS=[
  {n:'Lucas',e:'⛏️',c:'#22C55E',g:'Survival craft game'},
  {n:'Francis',e:'🏰',c:'#F59E0B',g:'Ball battle + credits'},
- {n:'Ian',e:'🐍',c:'#8B5CF6',g:'Online snake battle'}];
+ {n:'Ian',e:'🐍',c:'#8B5CF6',g:'Online snake battle'},
+ {n:'Armin',e:'🦊',c:'#EC4899',g:'New teammate 👋'}];
 var K=KIDS.map(function(k){return k.n});
 function kid(n){return KIDS[K.indexOf(n)]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -749,7 +850,7 @@ function zero(v){var o={};K.forEach(function(k){o[k]=typeof v==='object'?JSON.pa
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 
-var DEF={here:zero(false),score:zero(0),log:[],plan:{},ck:{},runFirst:null,pubFirst:null,done:zero([0,0,0,0,0,0]),quiz:{},slide:0,pets:0};
+var DEF={here:zero(false),score:zero(0),log:[],plan:{},ck:{},runFirst:null,pubFirst:null,done:zero([0,0,0,0,0,0]),quiz:{},slide:0,pets:0,bonus:{},squad:0,role:0,hot:{i:0,res:{}},votes:{},best:[]};
 var S={};Object.keys(DEF).forEach(function(k){S[k]=store.get(k,clone(DEF[k]))});
 function save(){Object.keys(DEF).forEach(function(k){store.set(k,S[k])})}
 
@@ -787,7 +888,7 @@ function burstAt(el,n,em){if(!el)return;var p=rel(el);burst(p.x,p.y,n||30,em)}
 function rain(){for(var i=0;i<6;i++)setTimeout(function(){burst(100+Math.random()*1080,120,30,['👑','🏆','⭐','🎉','🤖'])},i*250)}
 
 /* points */
-var WHY={explore:'🔍 Explored',node:'🟢 Node.js',git:'🌿 Git',astro:'🚀 Astro project',run:'🌐 Site running',bonus:'🥇 First on localhost',prd:'📝 PRD',prompt:'💬 One prompt',pub:'🐙 On GitHub',quiz:'⚡ Quiz',man:''};
+var WHY={explore:'🔍 Explored',node:'🟢 Node.js',git:'🌿 Git',astro:'🚀 Astro project',run:'🌐 Site running',bonus:'🥇 First on localhost',prd:'📝 PRD',prompt:'💬 One prompt',pub:'🐙 On GitHub',quiz:'⚡ Quiz',intro:'👋 Shared',doc:'🩺 Diagnosis',pitch:'🎤 Pitched',ask:'❓ Question',spot:'🕵️ Sharp eyes',repo:'🔎 Buddy repo',hot:'⚡ Hot seat',buddy:'🤝 Squad bonus',crew:'🚀 Crew goal',best:'🎤 Best pitch',man:''};
 function plusAt(x,y,p){var d=document.createElement('div');d.className='plus'+(p<0?' neg':'');d.textContent=(p>0?'+':'')+p;d.style.left=(x-20)+'px';d.style.top=(y-30)+'px';stage.appendChild(d);setTimeout(function(){d.remove()},1000)}
 function award(k,p,why,el,quiet){
   S.score[k]=(S.score[k]||0)+p;S.log.push({k:k,p:p,w:why,t:Date.now()});save();
@@ -801,11 +902,11 @@ function anyHere(){return K.some(function(k){return S.here[k]})}
 function away(k){return anyHere()&&!S.here[k]}
 
 /* leaderboard */
-var MED=['🥇','🥈','🥉'];
+var MED=['🥇','🥈','🥉','🎖️'];
 var AW=[['explore',2,'🔍'],['node',2,'🟢'],['git',2,'🌿'],['astro',2,'🚀'],['run',3,'🌐'],['prd',3,'📝'],['prompt',2,'💬'],['pub',2,'🐙'],['quiz',1,'⚡']];
 function buildLB(el){
   var full=el.dataset.lb==='full',noctl=el.dataset.noctl,rh=full?54:48;el._rh=rh;
-  el.innerHTML='<h3>🏆 Leaderboard'+(full?'<span class="u small">S to close · click chips to award</span>':'')+'</h3><div class="lbrows" style="height:'+(rh*3)+'px"></div>';
+  el.innerHTML='<h3>🏆 Leaderboard'+(full?'<span class="u small">tap chips to award</span>':'')+'</h3><div class="lbrows" style="height:'+(rh*KIDS.length)+'px"></div>';
   var box=$('.lbrows',el);
   KIDS.forEach(function(kd){var r=document.createElement('div');r.className='lbr';r.dataset.k=kd.n;r.style.height=rh+'px';
     var h='<span class="rk"></span><span class="av">'+kd.e+'</span><span class="nm">'+kd.n+'</span><span class="bar"><i style="background:'+kd.c+'"></i></span><span class="sc">0</span>';
@@ -867,7 +968,7 @@ $('#rocket').onclick=function(){var r=this;S.pets=(S.pets||0)+1;save();$('#cd').
 function renderAtt(){$('#att').innerHTML=KIDS.map(function(k){return '<div class="kid'+(S.here[k.n]?' here':'')+'" data-k="'+k.n+'"><span class="av">'+k.e+'</span><div><div class="nm">'+k.n+'</div><div class="gm">'+k.g+'</div></div></div>'}).join('')}
 renderAtt();
 $('#att').onclick=function(e){var c=e.target.closest('.kid');if(!c)return;var k=c.dataset.k;S.here[k]=!S.here[k];save();renderAtt();renderAll();if(S.here[k]){sfx.up();burstAt($('.kid[data-k="'+k+'"]'),20)}else sfx.down()};
-var PLAN=[['1:30','🔍','Explore the club site',15],['1:45','🔧','Install Node.js + Git',25],['2:10','🚀','Astro project, run it',20],['2:30','☕','Break',5],['2:35','📝','Plan + one prompt',30],['3:05','🐙','Publish + quiz + crown',25]];
+var PLAN=[['1:30','👋','Meet the crew + missions',20],['1:50','⚡','Static or alive + quiz',9],['1:59','🔧','Install Node.js + Git',17],['2:16','🚀','Astro, run it, doctors',20],['2:36','☕','Break',5],['2:41','📝','Plan + pitch',22],['3:03','🐙','Prompt, publish, crown',27]];
 function renderPlan(){$('#plan').innerHTML=PLAN.map(function(p,i){return '<div class="pl '+(S.plan[i]||'')+'" data-i="'+i+'"><span class="t">'+p[0]+'</span>'+p[1]+' '+p[2]+'<span class="m">'+p[3]+'m</span></div>'}).join('')}
 renderPlan();
 $('#plan').onclick=function(e){var r=e.target.closest('.pl');if(!r)return;var i=r.dataset.i,c=S.plan[i]||'';S.plan[i]=c===''?'now':c==='now'?'done':'';save();renderPlan();sfx.blip()};
@@ -889,7 +990,7 @@ function grid(id,rows,key,pts,why,cls){
 $$('[data-ck]').forEach(function(box){var id=box.dataset.ck,pts=+(box.dataset.pts||1),why=box.dataset.why||'rung';S.ck[id]=S.ck[id]||{};
   KIDS.forEach(function(k){var d=document.createElement('div');d.className='ck';d.dataset.k=k.n;box.appendChild(d)});
   function draw(){$$('.ck',box).forEach(function(d){var on=S.ck[id][d.dataset.k];d.className='ck'+(on?' on':'')+(away(d.dataset.k)?' away':'');d.innerHTML='<span class="bx">'+(on?'✓':'')+'</span>'+kid(d.dataset.k).e+' '+d.dataset.k})}
-  box.addEventListener('click',function(e){var d=e.target.closest('.ck');if(!d)return;var k=d.dataset.k;S.ck[id][k]=!S.ck[id][k];var on=S.ck[id][k];save();award(k,on?pts:-pts,why,d,!on);if(id==='run'||id==='pub'){var fk=id==='run'?'runFirst':'pubFirst';if(on&&!S[fk]){S[fk]=k;save();if(id==='run')setTimeout(function(){award(k,2,'bonus');sfx.fan();burst();toast('🥇 '+kid(k).e+' '+k+' is FIRST on localhost! +2')},600);else toast('🐙 '+kid(k).e+' '+k+' published first!')}else if(!on&&S[fk]===k){S[fk]=null;save();if(id==='run')award(k,-2,'bonus',null,true)}}draw()});
+  box.addEventListener('click',function(e){var d=e.target.closest('.ck');if(!d)return;var k=d.dataset.k;S.ck[id][k]=!S.ck[id][k];var on=S.ck[id][k];save();award(k,on?pts:-pts,why,d,!on);if(id==='run'||id==='pub'){var fk=id==='run'?'runFirst':'pubFirst';if(on&&!S[fk]){S[fk]=k;save();if(id==='run')setTimeout(function(){award(k,2,'bonus');sfx.fan();burst();toast('🥇 '+kid(k).e+' '+k+' is FIRST on localhost! +2')},600);else toast('🐙 '+kid(k).e+' '+k+' published first!')}else if(!on&&S[fk]===k){S[fk]=null;save();if(id==='run')award(k,-2,'bonus',null,true)}}teamCheck(id);draw()});
   draw();box._draw=draw});
 
 
@@ -909,7 +1010,6 @@ function Sort(scope,poolSel,items,order,checkBtn,resetBtn){
     if(ok===items.length){sfx.fan();burst()}else{ok===placed?sfx.up():sfx.buzz();toast(ok+' / '+placed+' right'+(placed<items.length?' · '+(items.length-placed)+' still in the pile':''))}};
   $(resetBtn).onclick=function(){reset();sfx.blip()};
 }
-Sort('#s4','#pool',[['The headline','s'],['The meeting list','s'],['The footer','s'],['Volt the robot and his pet counter','a'],['The meeting countdown','a'],['The project tag filter','a'],['The club name','s'],['The Join page text','s']],[4,0,3,6,1,5,2,7],'#srtCheck','#srtReset');
 /* git os tabs */
 $('#gitos').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('#gitos button').forEach(function(x){x.classList.toggle('on',x===b)});$$('#s7 .pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});sfx.blip()};
 /* alive countdown */
@@ -938,8 +1038,8 @@ function Quiz(el){
     var q=qs[st.i],got=S.quiz[id][st.i]||{};
     el.innerHTML='<div class="qtop"><span class="qn">Q'+(st.i+1)+'/'+qs.length+'</span><div class="qq">'+esc(q.q)+'</div><div class="qt"><svg width="68" height="68"><circle cx="34" cy="34" r="27" fill="none" stroke="#E2E8F0" stroke-width="8"/><circle class="arc" cx="34" cy="34" r="27" fill="none" stroke="var(--acc)" stroke-width="8" stroke-dasharray="'+C+'"/></svg><span></span></div></div>'+
       '<div class="opts">'+q.o.map(function(o,i){var cl='';if(st.ph==='rev')cl=i===q.a?' right':' wrong';else if(st.pick===i)cl=' pick';return '<button class="op'+cl+'" data-i="'+i+'"><span class="L">'+'ABCD'[i]+'</span>'+esc(o)+'</button>'}).join('')+'</div>'+
-      '<div class="qbot">'+(st.ph==='ask'?'<button class="btn sun rv">👀 Reveal (Enter)</button><span class="small">Show 1-4 fingers</span>':
-        '<span class="lbl">Who got it? +1 →</span>'+KIDS.map(function(k){return '<button class="qk'+(got[k.n]?' on':'')+(away(k.n)?' away':'')+'" data-k="'+k.n+'">'+k.e+' '+k.n+'</button>'}).join('')+'<button class="btn nx" style="margin-left:auto">'+(st.i===qs.length-1?'🏁 Results':'Next ➜')+'</button>')+'</div>';
+      '<div class="qbot">'+(st.ph==='ask'?'<button class="btn sun rv">👀 Reveal</button><span class="small">Show 1-4 fingers</span>':
+        '<span class="chip">🎙️ Why? '+explainer(id,st.i)+'</span><span class="lbl">Got it? +1 →</span>'+KIDS.map(function(k){return '<button class="qk'+(got[k.n]?' on':'')+(away(k.n)?' away':'')+'" data-k="'+k.n+'">'+k.e+' '+k.n+'</button>'}).join('')+'<button class="btn nx" style="margin-left:auto">'+(st.i===qs.length-1?'🏁 Results':'Next ➜')+'</button>')+'</div>';
     tdraw()}
   function tdraw(){var a=$('.qt .arc',el);if(!a)return;a.style.strokeDashoffset=C*(1-st.left/20);a.style.stroke=st.left<=5?'var(--red)':'var(--acc)';$('.qt span',el).textContent=st.ph==='rev'?'✓':Math.ceil(st.left)}
   function run(){clearInterval(st.iv);if(st.ph!=='ask'||st.i>=qs.length)return;var last=Date.now();st.iv=setInterval(function(){var n=Date.now();st.left-=(n-last)/1000;last=n;if(st.left<=5&&Math.ceil(st.left)!==st._l){st._l=Math.ceil(st.left);if(st.left>0)sfx.tick()}if(st.left<=0){st.left=0;reveal()}tdraw()},150)}
@@ -961,16 +1061,93 @@ grid('done',['🔍 I explored the demo club site and found its 3 pages and 3 ali
 $('#tabs17').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('#tabs17 button').forEach(function(x){x.classList.toggle('on',x===b)});$$('#s18 .pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});sfx.blip();if(b.dataset.p==='winp')buildPod();renderLB()};
 var revN=0;
 function best(ws,el,none,unit){var o=catPts(ws),b=K.slice().sort(function(x,y){return o[y]-o[x]})[0];$(el).innerHTML=o[b]>0?kid(b).e+' '+b+' · '+o[b]+' '+unit:none}
-function buildPod(){revN=0;var rk=ranked(),H=[190,150,118],POS=[1,0,2],COL=['#FDE047','#E2E8F0','#FED7AA'];
-  $('#pod').innerHTML=POS.map(function(p){var k=rk[p];return '<div class="pc" data-p="'+p+'"><div class="av">'+kid(k).e+'<span class="crown">👑</span></div><div class="nm">'+k+'</div><div class="blk" style="height:'+H[p]+'px;background:'+COL[p]+'"><span>'+MED[p]+' '+S.score[k]+'</span><small>points</small></div></div>'}).join('');
-  $('#bd').innerHTML=S.runFirst?kid(S.runFirst).e+' '+S.runFirst:'Nobody yet';$('#bh').innerHTML=S.pubFirst?kid(S.pubFirst).e+' '+S.pubFirst:'Nobody yet';$('#reveal').textContent='🥁 Reveal 3rd place'}
-$('#reveal').onclick=function(){if(revN>=3){buildPod();return}var p=2-revN,c=$('.pc[data-p="'+p+'"]');
-  if(p===0){sfx.drum();$('#reveal').textContent='🥁🥁🥁…';setTimeout(function(){c.classList.add('on');setTimeout(function(){$('.crown',c).classList.add('on');var rk=ranked();if(S.score[rk[1]]===S.score[rk[0]]){$('.crown',$('.pc[data-p="1"]')).classList.add('on');toast('🤝 TIE at the top!')}sfx.fan();rain()},500);$('#reveal').textContent='↺ Again'},1200)}
-  else{c.classList.add('on');sfx.up();burstAt(c,15);$('#reveal').textContent='🥁 Reveal '+(p===2?'2nd':'1st')+' place'}revN++};
+function buildPod(){revN=0;var rk=ranked(),H=[190,150,118,92],POS=[1,0,2,3],COL=['#FDE047','#E2E8F0','#FED7AA','#E0F2FE'];
+  $('#pod').innerHTML=POS.map(function(p){var k=rk[p],place=K.filter(function(o){return S.score[o]>S.score[k]}).length;return '<div class="pc" data-p="'+p+'"><div class="av">'+kid(k).e+'<span class="crown">👑</span></div><div class="nm">'+k+'</div><div class="blk" style="height:'+H[p]+'px;background:'+COL[p]+'"><span>'+MED[place]+' '+S.score[k]+'</span><small>points</small></div></div>'}).join('');
+  $('#bd').innerHTML=S.runFirst?kid(S.runFirst).e+' '+S.runFirst:'Nobody yet';$('#bh').innerHTML=S.pubFirst?kid(S.pubFirst).e+' '+S.pubFirst:'Nobody yet';bestPitch();$('#reveal').textContent='🥁 Reveal 4th place'}
+$('#reveal').onclick=function(){if(revN>=4){buildPod();return}var p=3-revN,c=$('.pc[data-p="'+p+'"]');
+  if(p===0){sfx.drum();$('#reveal').textContent='🥁🥁🥁…';setTimeout(function(){c.classList.add('on');setTimeout(function(){var rk=ranked(),tie=0;$('.crown',c).classList.add('on');for(var j=1;j<rk.length;j++)if(S.score[rk[j]]===S.score[rk[0]]){$('.crown',$('.pc[data-p="'+j+'"]')).classList.add('on');tie=1}if(tie)toast('🤝 TIE at the top!');sfx.fan();rain()},500);$('#reveal').textContent='↺ Again'},1200)}
+  else{c.classList.add('on');sfx.up();burstAt(c,15);$('#reveal').textContent='🥁 Reveal '+['1st','2nd','3rd'][p-1]+' place'}revN++};
 $('#lbOpen').onclick=function(){toggleOv(true)};
 hook('s18',function(){if($('#winp').classList.contains('on'))buildPod()});
 
-function renderAll(){renderLB();$$('[data-ck]').forEach(function(b){b._draw&&b._draw()});$('#done')._draw();['q1','q2','q3'].forEach(function(q){Q[q]&&Q[q].draw()})}
+
+/* ---------- crew features ---------- */
+function present(){var p=K.filter(function(k){return !away(k)});return p.length?p:K.slice()}
+function explainer(q,i){var off={q1:0,q2:3,q3:2}[q]||0,p=present(),k=p[(off+i)%p.length];return kid(k).e+' '+k}
+/* who's up */
+var bag=[],spin=0;
+function whoUp(){var p=present();bag=bag.filter(function(k){return p.indexOf(k)>-1});if(!bag.length)bag=p.slice();
+  var win=bag.splice(Math.floor(Math.random()*bag.length),1)[0],el=$('#pick'),n=0;clearInterval(spin);el.className='on';
+  function show(k,end){el.innerHTML='<div class="e">'+kid(k).e+'</div><div class="n">'+k+(end?', you\'re up!':'')+'</div><div class="s">'+(end?'tap to close':'picking…')+'</div>'}
+  spin=setInterval(function(){n++;if(n>=12){clearInterval(spin);show(win,true);el.className='on done';sfx.fan();burstAt(el,24)}else{show(p[n%p.length]);sfx.tick()}},90)}
+$('#who').onclick=whoUp;
+$('#pick').onclick=function(){clearInterval(spin);this.className=''};
+/* squads */
+var PAIRS=[[[0,3],[1,2]],[[1,3],[0,2]],[[2,3],[0,1]]];
+function pairs(){var P=PAIRS[S.squad%PAIRS.length].map(function(p){return p.map(function(i){return K[i]}).filter(function(k){return !away(k)})}).filter(function(p){return p.length});
+  if(P.length>1){var s=P[0].length===1?0:P[1].length===1?1:-1;if(s>-1){var o=P.splice(s,1)[0];P[0]=P[0].concat(o)}}return P}
+function renderSquads(){$$('.squads').forEach(function(el){el.innerHTML=pairs().map(function(p){return '<span class="sq">'+p.map(function(k){return kid(k).e+' '+k}).join(' + ')+'</span>'}).join('')})}
+$$('.swap').forEach(function(b){b.onclick=function(){S.squad=(S.squad+1)%PAIRS.length;save();renderSquads();sfx.blip()}});
+function grant(key,ks,pts,why){S.bonus[key]={ks:ks,p:pts};save();ks.forEach(function(k){award(k,pts,why,null,true)})}
+function revoke(key,why){var b=S.bonus[key];delete S.bonus[key];save();b.ks.forEach(function(k){award(k,-b.p,why,null,true)})}
+function teamCheck(id){
+  var c=S.ck[id]||{};
+  if(['node','git','astro'].indexOf(id)>-1){
+    Object.keys(S.bonus).forEach(function(key){if(key.indexOf('sq:'+id+':')===0&&!S.bonus[key].ks.every(function(k){return c[k]}))revoke(key,'buddy')});
+    pairs().forEach(function(p){var had=Object.keys(S.bonus).some(function(key){return key.indexOf('sq:'+id+':')===0&&S.bonus[key].ks.some(function(k){return p.indexOf(k)>-1})});
+      if(!had&&p.length>1&&p.every(function(k){return c[k]})){grant('sq:'+id+':'+p.join('+'),p,1,'buddy');setTimeout(function(){sfx.up();toast('🤝 '+p.join(' + ')+' squad bonus! +1 each')},700)}});
+  }
+  if(id==='run'||id==='pub'){var key='crew:'+id,b=S.bonus[key];
+    if(b&&!b.ks.every(function(k){return c[k]}))revoke(key,'crew');
+    else if(!b&&present().every(function(k){return c[k]})){grant(key,present(),2,'crew');setTimeout(function(){sfx.fan();rain();toast('🚀 CREW GOAL! +2 for everyone')},1300)}}
+}
+/* detective missions */
+var MIS=[['🔢','Page Counter','Click every menu link. How many pages? What are they called?'],
+ ['🏝️','Island Hunter','On Home, find every dashed box with a ⚡. How many, and what is inside?'],
+ ['🤖','Robot Tester','Pet Volt 10 times. What changes? Now refresh the page. What happens?'],
+ ['🔎','Project Spy','Open Projects. Find the part you can click that changes the list.']];
+function renderMissions(){$('#missions').innerHTML=KIDS.map(function(k,i){var m=MIS[(i+S.role)%MIS.length];return '<div class="mis" style="border-top:6px solid '+k.c+'"><span class="av">'+m[0]+'</span><div><div class="nm">'+k.e+' '+k.n+'</div><div class="tt">'+m[1]+'</div><p>'+m[2]+'</p></div></div>'}).join('')}
+$('#roleMix').onclick=function(){S.role=(S.role+1)%MIS.length;save();renderMissions();sfx.up()};
+/* static or alive hot seat */
+var HOT=[['The club\'s name','s','It stays the same until someone edits it.'],
+ ['Volt\'s pet counter','a','It changes when you click.'],
+ ['The meeting list','s','Someone has to edit it to change it.'],
+ ['The meeting countdown','a','It changes by itself, every second.'],
+ ['The footer','s','Same words for every visitor.'],
+ ['The project tag filter','a','The list changes when you use it.'],
+ ['The words on the Join page','s','They only change if someone edits them.'],
+ ['Francis\'s credits counter in his ball battle','a','The number changes as you play.']];
+function renderHot(){var el=$('#hot'),i=S.hot.i;
+  if(i>=HOT.length){var o=zero(0);Object.keys(S.hot.res).forEach(function(x){var r=S.hot.res[x];if(r.ok)o[r.k]++});
+    el.innerHTML='<div style="font-size:70px">⚡</div><div class="q">Hot seat complete!</div><div class="row">'+KIDS.map(function(k){return '<span class="sq">'+k.e+' '+k.n+' '+o[k.n]+' ✅</span>'}).join('')+'</div><div class="turn">Test: would it look different tomorrow without anyone editing it?</div><button class="btn w again">↺ Play again</button>';return}
+  var h=HOT[i],r=S.hot.res[i],p=present(),k=r?r.k:p[i%p.length];
+  el.innerHTML='<div class="turn">'+kid(k).e+' '+k+', your call! <span class="small">'+(i+1)+' / '+HOT.length+'</span></div><div class="q">'+esc(h[0])+'</div>'+
+    (r?'<div class="res'+(r.ok?'':' no')+'">'+(r.ok?'✅ Yes! ':'❌ Not quite. ')+'It\'s <b>'+(h[1]==='s'?'STATIC':'ALIVE')+'</b>. '+esc(h[2])+'</div><button class="btn nxt">Next ➜</button>'
+      :'<div class="small">Everyone else first: 👍 alive, 👎 static. Then the hot seat answers and says why.</div><div class="hb"><button data-v="s">🧱 STATIC</button><button class="al" data-v="a">⚡ ALIVE</button></div>')}
+$('#hot').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=S.hot.i;
+  if(b.dataset.v){if(S.hot.res[i])return;var p=present(),k=p[i%p.length],ok=b.dataset.v===HOT[i][1];S.hot.res[i]={k:k,ok:ok};save();renderHot();if(ok){award(k,1,'hot',$('#hot .res'));burstAt($('#hot .res'),20)}else sfx.buzz()}
+  else if(b.classList.contains('nxt')){S.hot.i++;save();renderHot();if(S.hot.i>=HOT.length){sfx.fan();burst()}else sfx.blip()}
+  else if(b.classList.contains('again')){Object.keys(S.hot.res).forEach(function(x){var r=S.hot.res[x];if(r.ok)award(r.k,-1,'hot',null,true)});S.hot={i:0,res:{}};save();renderHot();sfx.blip()}};
+/* pitch circle */
+var pIv={};
+function renderPits(){$('#pits').innerHTML=KIDS.map(function(k){var n=K.filter(function(v){return S.votes[v]===k.n}).length;
+  return '<div class="pit'+(S.best.indexOf(k.n)>-1?' win':'')+'" data-k="'+k.n+'" style="border-top:6px solid '+k.c+'"><span class="av">'+k.e+'</span><span class="nm">'+k.n+'</span><span class="clk">0:20</span><button class="btn sm go">▶ Pitch</button><span class="small">🗳️ '+n+' vote'+(n===1?'':'s')+'</span><div class="vt">'+KIDS.filter(function(v){return v.n!==k.n}).map(function(v){return '<button title="'+v.n+' votes" data-voter="'+v.n+'" class="'+(S.votes[v.n]===k.n?'on':'')+'">'+v.e+' '+v.n+'</button>'}).join('')+'</div></div>'}).join('')}
+function stopPits(){Object.keys(pIv).forEach(function(k){clearInterval(pIv[k])});pIv={}}
+$('#pits').onclick=function(e){var b=e.target.closest('button');if(!b)return;var card=b.closest('.pit'),k=card.dataset.k;
+  if(b.dataset.voter){var v=b.dataset.voter;S.votes[v]===k?delete S.votes[v]:S.votes[v]=k;save();stopPits();renderPits();sfx.blip();return}
+  stopPits();$$('#pits .clk').forEach(function(c){c.textContent='0:20';c.classList.remove('end')});
+  var clk=$('.clk',card),end=Date.now()+20000;sfx.blip();
+  pIv[k]=setInterval(function(){var left=Math.max(0,Math.ceil((end-Date.now())/1000));clk.textContent='0:'+('0'+left).slice(-2);if(left<=5)clk.classList.add('end');if(!left){clearInterval(pIv[k]);sfx.alarm();toast('⏰ Visitors, ask your questions!')}},200)};
+function bestPitch(){$('#bp').innerHTML=S.best.length?S.best.map(function(k){return kid(k).e+' '+k}).join(' · '):'Nobody yet'}
+$('#count').onclick=function(){var o=zero(0);Object.keys(S.votes).forEach(function(v){o[S.votes[v]]++});var mx=Math.max.apply(null,K.map(function(k){return o[k]}));
+  if(!mx){toast('No votes yet');sfx.deny();return}
+  S.best.forEach(function(k){award(k,-2,'best',null,true)});S.best=K.filter(function(k){return o[k]===mx});save();S.best.forEach(function(k){award(k,2,'best',null,true)});
+  stopPits();renderPits();bestPitch();sfx.fan();burst();toast('🎤 Best pitch: '+S.best.join(' + ')+' +2')};
+hook('s4',renderHot);
+hook('pitch',renderPits,stopPits);
+renderSquads();renderMissions();renderHot();renderPits();bestPitch();
+
+function renderAll(){renderLB();$$('[data-ck]').forEach(function(b){b._draw&&b._draw()});$('#done')._draw();['q1','q2','q3'].forEach(function(q){Q[q]&&Q[q].draw()});renderHot();renderSquads();renderMissions();renderPits();bestPitch()}
 
 /* nav */
 var slides=$$('.slide'),cur=-1;
@@ -989,7 +1166,8 @@ document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1,-1)}
   else if(k==='s'||k==='S'){toggleOv()}
   else if(k==='b'||k==='B'){blk(!$('#blk').classList.contains('on'))}
-  else if(k==='Escape'){toggleOv(false);$('#help').classList.remove('on')}
+  else if(k==='w'||k==='W'){whoUp()}
+  else if(k==='Escape'){$('#pick').className='';toggleOv(false);$('#help').classList.remove('on')}
   else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
   else if(k==='?'){$('#help').classList.toggle('on')}
   else if(k==='R'&&e.shiftKey){if(Date.now()-rArm<2500){Object.keys(DEF).forEach(function(x){S[x]=clone(DEF[x])});save();location.reload()}else{rArm=Date.now();toast('Press Shift+R again to reset ALL scores')}}
@@ -998,6 +1176,33 @@ document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(
 $('#start').onclick=function(){$('#start').classList.add('gone');ac();try{document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
 var idl;document.addEventListener('mousemove',function(){document.body.classList.remove('idle');clearTimeout(idl);idl=setTimeout(function(){document.body.classList.add('idle')},2500)});
 go(Math.min(S.slide||0,slides.length-1),1);
+/* touch controls */
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsOn(){var d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f){toast('Full screen is not available in this browser');return}try{var p=f.call(d);p&&p.catch&&p.catch(function(){})}catch(e){}}
+function fsToggle(){if(fsEl()){var x=document.exitFullscreen||document.webkitExitFullscreen;x&&x.call(document)}else fsOn()}
+$('#start').onclick=function(){$('#start').classList.add('gone');ac();fsOn()};
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+addEventListener('orientationchange',function(){setTimeout(fit,300)});
+var rTap=0;
+function menu(on){var m=$('#menu');m.classList.toggle('on',on);rTap=0;var r=$('[data-m="reset"]',m);r.className='';r.textContent='↺ Reset scores';
+  if(on)$('#mg').innerHTML=slides.map(function(s,i){return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+(i+1)+' · '+s.dataset.name+'</button>'}).join('')}
+$('#tprev').onclick=function(){sfx.blip();go(cur-1,-1)};
+$('#tnext').onclick=function(){next()};
+$('#tmenu').onclick=function(){sfx.blip();menu(true)};
+$('#lbx').onclick=function(){toggleOv(false)};
+$('#menu').onclick=function(e){if(e.target.id==='menu'){menu(false);return}var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!=null){menu(false);go(+b.dataset.i,1);return}
+  var m=b.dataset.m;
+  if(m==='reset'){if(Date.now()-rTap<4000){Object.keys(DEF).forEach(function(x){S[x]=clone(DEF[x])});save();location.reload()}else{rTap=Date.now();b.className='arm';b.textContent='Tap again to reset ALL'}return}
+  menu(false);
+  if(m==='score')toggleOv(true);else if(m==='who')whoUp();else if(m==='full')fsToggle();else if(m==='blank')blk(true)};
+var sw=null;
+stage.addEventListener('touchstart',function(e){sw=e.touches.length===1&&!e.target.closest('button,#lbov,#menu,#blk,#start,#pick')?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
+stage.addEventListener('touchmove',function(e){if(sw&&e.cancelable)e.preventDefault()},{passive:false});
+stage.addEventListener('touchend',function(e){if(!sw)return;var c=e.changedTouches[0],dx=c.clientX-sw.x,dy=c.clientY-sw.y;
+  if(Math.abs(dx)>90&&Math.abs(dx)>2*Math.abs(dy)&&Date.now()-sw.t<700){if(dx<0)next();else go(cur-1,-1)}sw=null},{passive:true});
+stage.addEventListener('touchcancel',function(){sw=null},{passive:true});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
 window.__deck={go:go,S:S,award:award,Q:Q};
 })();
 </script>

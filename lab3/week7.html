@@ -380,12 +380,83 @@ header h2 em{font-style:normal;color:var(--acc-d)}
 #fview.run #ficon{top:190px}
 #fview.floor::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--ink)}
 #fview.floor.run #ficon{top:96px}
+#who{font:600 14px var(--fh);background:var(--sun);border:2px solid var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+#pick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:92;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:24px 60px;text-align:center;display:none;cursor:pointer}
+#pick.on{display:block}#pick.done{transform:translate(-50%,-50%) scale(1);background:var(--sun-l);transition:transform .25s}
+#pick .e{font-size:90px;line-height:1.1}#pick .n{font:700 48px var(--fh)}#pick .s{font:500 14px var(--fm);color:var(--mute)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mis{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:8px 12px;display:flex;gap:12px;align-items:center}
+.mis .av{font-size:40px;width:56px;text-align:center;flex:none}
+.mis .nm{font:600 13px var(--fm);color:var(--acc-d);text-transform:uppercase}
+.mis .tt{font:700 19px var(--fh)}
+.mis p{font-size:14.5px;line-height:1.35}
+.squads{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sq{font:700 16px var(--fh);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink)}
+.hot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:12px;text-align:center;min-height:0}
+.hot .turn{font:700 24px var(--fh)}
+.hot .q{font:700 40px/1.2 var(--fh)}
+.hot .hb{display:flex;gap:18px}
+.hot .hb button{font:700 30px var(--fh);border:3px solid var(--ink);border-radius:14px;padding:12px 40px;box-shadow:var(--sh);background:var(--sun-l)}
+.hot .hb button.al{background:var(--acc-l)}
+.hot .res{font:600 22px var(--fh);border:2px solid var(--ink);border-radius:10px;padding:8px 18px;background:var(--grn-l)}
+.hot .res.no{background:var(--red-l)}
+.pit{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pit .av{font-size:40px;line-height:1.1}.pit .nm{font:700 20px var(--fh)}
+.pit .clk{font:700 34px var(--fm);color:var(--acc-d)}
+.pit .clk.end{color:var(--red)}
+.pit .vt{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.pit .vt button{font:600 13px var(--fh);border:1.5px solid var(--ink);border-radius:5px;background:#fff;padding:2px 6px}
+.pit .vt button.on{background:var(--grn)}
+.pit.win{background:var(--sun-l)}
+
+#s7 .flip .fr{flex-direction:column}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shot{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 17px var(--fh);padding:2px 0}
+.shot b{font:700 24px var(--fm);min-width:34px;text-align:center;display:inline-block}
+.shot button{font:700 18px var(--fh);border:2px solid var(--ink);border-radius:6px;background:#fff;width:34px}
+.bet{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bet .bk3{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 12px;text-align:center;box-shadow:2px 2px 0 var(--ink)}
+.bet .bk3 .nm{font:700 18px var(--fh);display:block;margin-bottom:4px}
+.bet .bk3 button{font:600 15px var(--fh);border:2px solid var(--ink);border-radius:8px;background:#fff;padding:4px 12px;margin:0 2px}
+.bet .bk3 button.on{background:var(--sun)}.bet .bk3.ok{background:var(--grn-l)}.bet .bk3.no{background:var(--red-l)}
+
+/* touch */
+html,body{position:fixed;inset:0;overscroll-behavior:none;touch-action:none}
+*{-webkit-tap-highlight-color:transparent}
+#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bot{justify-content:center;gap:18px;height:38px}
+#bot>span:last-child{display:none}
+.nav{position:absolute;bottom:2px;z-index:55;height:36px;font:700 17px var(--fh);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:9px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.nav:active{transform:translate(2px,2px);box-shadow:none}
+#tprev{left:14px;width:112px}#tmenu{left:138px;width:112px}#tnext{right:14px;width:176px;background:var(--sun)}
+#menu{position:absolute;inset:0;z-index:72;background:rgba(15,23,42,.75);display:none;align-items:center;justify-content:center}
+#menu.on{display:flex}
+#menu .box{width:1180px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px}
+#menu .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#menu button{font:600 16px var(--fh);color:var(--ink);border:2px solid var(--ink);border-radius:10px;background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+#menu .mg button{height:56px;text-align:left;padding:0 12px}
+#menu .mg button.on{background:var(--acc-l)}
+#menu .ma{display:flex;gap:10px;margin-top:16px}
+#menu .ma button{flex:1;height:68px;font-size:18px;background:var(--sun-l)}
+#menu .ma button.arm{background:var(--red);color:#fff}
+#lbx{position:absolute;right:24px;top:20px;font:700 22px var(--fh);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 24px;cursor:pointer}
+#lbov .lb{width:1220px;margin-top:40px}
+#lbov .lbr .pm button{padding:8px 12px;font-size:15px}
+#lbov .lbr .aw button{padding:8px 4px;font-size:12.5px}
+.lb .lbr .pm button{min-width:28px;min-height:30px}
+.pit .vt button{padding:8px 9px;font-size:14px}
+.shot button{width:46px;height:36px}
+.ck,.btn,.qk,#who,#lead,#pill,.tabs button,.grid .b,.bet button,.lb .pm button{position:relative}
+.ck::after,.btn::after,.qk::after,.tabs button::after,.bet button::after{content:'';position:absolute;inset:-4px}
+#who::after,#lead::after,#pill::after,.grid .b::after{content:'';position:absolute;inset:-7px}
+@media (orientation:portrait){#start::after{content:'\21BB  Turn your screen sideways';font:600 22px var(--fm);color:#FDE047}}
 </style></head>
 <body>
 <div id="stage">
 <div id="top">
   <span class="tag l">Lab 3 · Week 7</span>
-  <div id="mid"><span id="pill"></span><span id="lead">🏆 Scores</span></div>
+  <div id="mid"><span id="pill"></span><span id="lead">🏆 Scores</span><span id="who">🎯 Who's up?</span></div>
   <span class="tag">Aasees Sethi · Caution Tape</span>
 </div>
 
@@ -398,7 +469,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
     <div class="ttl">Week 7: <span>A Real Engine</span></div>
     <div class="tagline">The engine is <b>free</b>. The next ten weeks are the <b>game</b>.</div>
     <div class="proj">🧪 Demos · ⬇️ Godot · 📄 PRD #6 · 🍎 First fall</div>
-    <p class="small">Click the robot. What happens with no floor?</p>
+    <p class="small">Tap the robot. What happens with no floor?</p>
   </div>
 </section>
 
@@ -434,8 +505,9 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="st step"><span class="n">1</span><span>Open <code id="d1">demo-physics.ct839.dev</code> <button class="btn sm" data-copy="d1">📋</button> and stay on <b>Four Stages</b></span></div>
         <div class="st step"><span class="n">2</span><span>Click <b>Replay all</b>. Watch the four panels start together.</span></div>
         <div class="st step"><span class="n">3</span><span>For each panel, write <b>one line</b>: what does this brain add?</span></div>
-        <div class="st step"><span class="n">4</span><span>Check your lines against the panel titles</span></div>
+        <div class="st step"><span class="n">4</span><span><b>Teach your brain:</b> ⚔️ Victor = 2, 🗺️ Jake = 3, 🎯 Bryan = 4</span></div>
         <div class="cks" data-ck="brains" data-pts="2" data-why="brains"><span class="cklbl">🧠 4 LINES WRITTEN +2 →</span></div>
+        <div class="cks" data-ck="teach" data-pts="1" data-why="teach"><span class="cklbl">🎤 TAUGHT IT +1 →</span></div>
         <div class="flip" style="min-height:84px"><div class="in"><div class="fr">🤔 Which brain surprised you most when it was missing?</div><div class="bk">Keep your four lines. <b>They are Week 9's lesson plan.</b></div></div></div>
       </div>
       <div class="col grow" style="gap:6px">
@@ -464,9 +536,9 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="cks" data-ck="sling" data-pts="1" data-why="sling"><span class="cklbl">🎯 TWO THINGS WRITTEN +1 →</span></div>
       </div>
       <div class="col" style="width:380px;gap:8px">
-        <div class="tmr" data-t="600" data-name="SLINGBOTS"></div>
-        <div class="card red"><h3>⏱️ Watch the clock</h3><p style="font-size:15px">SLINGBOTS will eat the class. <b>10 minutes</b>, then we move on.</p></div>
-        <div class="card sun"><h3>👀 Hint</h3><p style="font-size:15px">Mass labels. The tower's balance point.</p></div>
+        <div class="tmr" data-t="480" data-name="SLINGBOTS"></div>
+        <div class="card sun" style="padding:8px 12px"><h3>🏹 Shot battle: level 1</h3><p style="font-size:14px">Fewest shots to clear it. Say your number!</p><div id="shots"></div><button class="btn sm" id="sharp" style="margin-top:6px">🎯 Fewest shots +2</button></div>
+        <div class="card red" style="padding:6px 12px"><p style="font-size:14px">⏱️ <b>8 minutes</b>, then we move on. Hint: mass labels, balance point.</p></div>
       </div>
     </div>
   </div>
@@ -474,18 +546,10 @@ header h2 em{font-style:normal;color:var(--acc-d)}
 
 <!-- 5 ENGINE OR GAME -->
 <section class="slide" id="s5" data-name="Engine or Game">
-  <header><div class="kicker">Session 1 · key idea</div><h2>⚙️ Is it the <em>engine</em> or the <em>game</em>?</h2></header>
+  <header><div class="kicker">Session 1 · hot seat · +1 per right call</div><h2>⚙️ Is it the <em>engine</em> or the <em>game</em>?</h2></header>
   <div class="body" style="gap:8px">
     <div class="card acc" style="padding:6px 12px"><p style="font:600 15px var(--fh)">A physics engine is the code that works out, many times every second, <b>where every object is, what pushes it, and what it hits.</b></p></div>
-    <div class="pool" id="pool"></div>
-    <div class="bins">
-      <div class="bin eng" data-b="e"><h3>⚙️ ENGINE <span class="small">Godot does this for free</span></h3><div class="drop"></div></div>
-      <div class="bin gm" data-b="g"><h3>🎮 GAME <span class="small">you write this</span></h3><div class="drop"></div></div>
-    </div>
-    <div class="row" style="align-items:center">
-      <button class="btn" id="srtCheck">🔍 Reveal</button><button class="btn w" id="srtReset">↺ Reset</button>
-      <span class="small">Click a card, then a box (or drag). SLINGBOTS has 15 levels, all tested to be beatable.</span>
-    </div>
+    <div class="hot" id="hot5"></div>
   </div>
 </section>
 
@@ -500,9 +564,9 @@ header h2 em{font-style:normal;color:var(--acc-d)}
   <header><div class="kicker">Session 2 · install Godot</div><h2>🤖 Why <em>Godot</em>?</h2></header>
   <div class="body">
     <div class="row" style="gap:14px">
-      <div class="flip" style="min-height:190px;flex:1"><div class="in"><div class="fr" style="font-size:22px">🆓 It's free<br><span class="small">click to flip</span></div><div class="bk" style="font-size:17px">Open source (<b>MIT license</b>). No account. No fees. Ever.</div></div></div>
-      <div class="flip" style="min-height:190px;flex:1"><div class="in"><div class="fr" style="font-size:22px">🎱 Strong 2D physics<br><span class="small">click to flip</span></div><div class="bk" style="font-size:17px">Rigid bodies, collisions and gravity are <b>built in</b>.</div></div></div>
-      <div class="flip" style="min-height:190px;flex:1"><div class="in"><div class="fr" style="font-size:22px">📄 Everything is text<br><span class="small">click to flip</span></div><div class="bk" style="font-size:17px">Scenes (<code>.tscn</code>) and scripts (<code>.gd</code>) are <b>plain files</b>. Git and Codex can read all of it.</div></div></div>
+      <div class="col" style="flex:1;gap:6px"><div class="cklbl">// ⚔️ VICTOR GUESSES, THEN FLIP</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr" style="font-size:22px">🆓 It's free<br><span class="small">tap to flip</span></div><div class="bk" style="font-size:17px">Open source (<b>MIT license</b>). No account. No fees. Ever.</div></div></div></div>
+      <div class="col" style="flex:1;gap:6px"><div class="cklbl">// 🗺️ JAKE GUESSES, THEN FLIP</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr" style="font-size:22px">🎱 Strong 2D physics<br><span class="small">tap to flip</span></div><div class="bk" style="font-size:17px">Rigid bodies, collisions and gravity are <b>built in</b>.</div></div></div></div>
+      <div class="col" style="flex:1;gap:6px"><div class="cklbl">// 🎯 BRYAN GUESSES, THEN FLIP</div><div class="flip" style="min-height:190px"><div class="in"><div class="fr" style="font-size:22px">📄 Everything is text<br><span class="small">tap to flip</span></div><div class="bk" style="font-size:17px">Scenes (<code>.tscn</code>) and scripts (<code>.gd</code>) are <b>plain files</b>. Git and Codex can read all of it.</div></div></div></div>
     </div>
     <div class="card ink c step" style="padding:12px"><p style="font:700 22px var(--fh)">That last one matters most. <span style="color:var(--acc)">Next week, Codex writes your game's code from VS Code.</span></p></div>
     <div class="card sun step" style="padding:8px 12px"><p style="font-size:16px">🆚 Your Project 1 game was <b>Phaser</b> in the browser. Godot is a real engine, and it can still export to a browser later.</p></div>
@@ -520,14 +584,15 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="st step"><span class="n">3</span><span>Extract the zip into your <b>Documents</b> folder</span></div>
         <div class="st step"><span class="n">4</span><span>Open the Godot app. The <b>Project Manager</b> window appears.</span></div>
         <div class="cks" data-ck="install" data-pts="2" data-why="install"><span class="cklbl">⬇️ PROJECT MANAGER OPEN +2 →</span></div>
-        <div class="tmr" data-t="600" data-name="Download"></div>
+        <div class="tmr" data-t="600" data-name="Godot"></div>
       </div>
       <div class="col" style="width:430px;gap:8px">
         <div class="cklbl">// SPOT THE TRAP · which button?</div>
         <div class="rbs" id="dlpick"><div class="rb" data-ok="0">🔵 Godot Engine - .NET<small>for C# games</small></div><div class="rb" data-ok="1">🤖 Godot Engine<small>the top button</small></div></div>
         <div class="card" id="dlmsg" style="padding:8px"><p style="font-size:15px">Pick the one you need.</p></div>
-        <div class="card sun"><h3>🍎 Mac tip</h3><p style="font-size:14.5px">Move Godot into <b>Applications</b> before opening it. Use <b>Cmd</b> wherever we say Ctrl.</p></div>
-        <div class="card red"><h3>🚫 Chromebook or locked laptop?</h3><p style="font-size:14.5px">Tell me now. You'll pair with a Windows or Mac partner. You still both write your own PRD.</p></div>
+        <div class="card sun" style="padding:6px 10px"><p style="font-size:14px">🍎 <b>Mac:</b> move Godot into <b>Applications</b> first. Use <b>Cmd</b> for Ctrl.</p></div>
+        <div class="card grn" style="padding:6px 10px"><p style="font:600 15px var(--fh)">🚀 <b>Crew goal:</b> everyone has Godot open = <b>+2 for all</b></p></div>
+        <div class="card red" style="padding:6px 10px"><p style="font-size:14px">🚫 <b>Chromebook or locked laptop?</b> Tell me now. Pair up, but write your own PRD.</p></div>
       </div>
     </div>
   </div>
@@ -556,7 +621,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         </div>
         <div class="card" id="rmsg" style="padding:8px"><p style="font-size:15px">Pick one.</p></div>
         <div class="card acc"><h3>✅ Why it matters</h3><p style="font-size:15px">Godot's <b>web export</b> (Week 14) only supports Compatibility. Choose it now and your game can run in a browser later.</p></div>
-        <div class="card ink c" style="padding:8px"><p style="font:700 17px var(--fh)">Check <span style="color:var(--acc)">every screen</span> before you move on.</p></div>
+        <div class="card grn" style="padding:6px 10px"><h3>🤝 Buddy check <span class="small">look at their renderer</span></h3><div class="squads"></div><button class="btn w sm swap" style="margin:4px 0">🔀 Swap</button><div class="cks" data-ck="buddy" data-pts="1" data-why="buddy"><span class="cklbl">CHECKED +1 →</span></div></div>
       </div>
     </div>
   </div>
@@ -568,7 +633,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
   <div class="body">
     <div class="row grow" style="min-height:0">
       <div class="col" style="width:640px;gap:8px">
-        <div class="cklbl">// CLICK EACH PART OF THE EDITOR</div>
+        <div class="cklbl">// TAP EACH PART OF THE EDITOR</div>
         <div class="hsmap" id="hsmap">
           <div class="hs" data-h="run" style="grid-column:1/4;grid-row:1">▶️ Run buttons (top right)</div>
           <div class="hs" data-h="scene" style="grid-column:1;grid-row:2">🌳 Scene dock</div>
@@ -576,12 +641,13 @@ header h2 em{font-style:normal;color:var(--acc-d)}
           <div class="hs" data-h="view" style="grid-column:2;grid-row:2/4;font-size:22px">🖼️ Viewport</div>
           <div class="hs" data-h="insp" style="grid-column:3;grid-row:2/4">🔧 Inspector</div>
         </div>
-        <div class="card ink c" id="hsmsg" style="padding:8px"><p style="font:600 16px var(--fh)">Click a part to see what it does.</p></div>
+        <div class="card ink c" id="hsmsg" style="padding:8px"><p style="font:600 16px var(--fh)">Tap a part to see what it does.</p></div>
       </div>
       <div class="col grow" style="gap:8px">
         <div class="card acc"><h3>💡 Everything is a node</h3><p style="font-size:17px;margin-top:4px">An object is a node with <b>child nodes</b>: a body, a shape, a picture.</p></div>
         <div class="card sun"><h3>⌨️ Shortcuts</h3><p style="font-size:16px"><b>F5</b> play the game<br><b>F6</b> play this scene<br><b>Ctrl+S</b> save</p></div>
         <div class="card" id="hsprog" style="padding:8px"><p style="font:600 15px var(--fh)">Found 0 / 5</p></div>
+        <div class="card grn" style="padding:8px"><p style="font:600 16px var(--fh)" id="hsturn"></p></div>
       </div>
     </div>
   </div>
@@ -592,15 +658,16 @@ header h2 em{font-style:normal;color:var(--acc-d)}
   <header><div class="kicker">☕ Break · 5 min</div><h2>Godot's open. <em>Standings.</em></h2></header>
   <div class="body">
     <div class="row grow" style="min-height:0">
-      <div class="col c" style="width:420px"><div style="font-size:90px">☕</div><div class="tmr big" data-t="300" data-name="Break"></div><p class="small">Next: choose your game idea. Racing, ballistics or simulation.</p></div>
+      <div class="col c" style="width:420px"><div style="font-size:90px">☕</div><div class="tmr big" data-t="300" data-name="Break"></div><p class="small">Next: choose your game idea. Racing, ballistics or simulation.</p>
+      <div class="card sun" style="padding:6px 14px"><p style="font:600 15px var(--fh)">🐛 Found a bug in my last game? Tell me now. Fix is coming soon.</p></div></div>
       <div class="lb grow" data-lb="mini"></div>
     </div>
   </div>
 </section>
 
 <!-- 12 WHAT GOES IN PRD -->
-<section class="slide" id="s12" data-name="What Goes in PRD">
-  <header><div class="kicker">Session 3 · PRD #6</div><h2>📄 Which game idea <em>fits</em> Project 2?</h2></header>
+<section class="slide" id="s12" data-name="Which Idea Fits">
+  <header><div class="kicker">Session 3 · hot seat · +1 per right call</div><h2>📄 Which game idea <em>fits</em> Project 2?</h2></header>
   <div class="body" style="gap:8px">
     <div class="row" style="gap:10px">
       <div class="card sun grow" style="padding:6px 10px"><h3>🏎️ Racing</h3><p style="font-size:14px">a soapbox downhill with drifting</p></div>
@@ -608,21 +675,13 @@ header h2 em{font-style:normal;color:var(--acc-d)}
       <div class="card sun grow" style="padding:6px 10px"><h3>🏗️ Simulation</h3><p style="font-size:14px">build, balance, rescue</p></div>
       <div class="card red grow" style="padding:6px 10px"><h3>🚫 No</h3><p style="font-size:14px">fighting games, shooters</p></div>
     </div>
-    <div class="pool" id="pool2"></div>
-    <div class="bins" style="max-height:170px">
-      <div class="bin fit" data-b="y"><h3>✅ FITS <span class="small">racing, ballistics, simulation</span></h3><div class="drop"></div></div>
-      <div class="bin nop" data-b="n"><h3>🚫 WRONG COURSE <span class="small">"cool idea, wrong course"</span></h3><div class="drop"></div></div>
-    </div>
-    <div class="row" style="align-items:center">
-      <button class="btn" id="srt2Check">🔍 Reveal</button><button class="btn w" id="srt2Reset">↺ Reset</button>
-      <span class="small">Tip: borrow a game you love and change the story.</span>
-    </div>
+    <div class="hot" id="hot12"></div>
   </div>
 </section>
 
 <!-- 13 WRITE PRD -->
 <section class="slide" id="s13" data-name="Write PRD #6">
-  <header><div class="kicker">Session 3 · PRD #6 · 20 min</div><h2>✍️ Write PRD #6 and draw the <em>mockup</em></h2></header>
+  <header><div class="kicker">Session 3 · PRD #6 · 15 min</div><h2>✍️ Write PRD #6 and draw the <em>mockup</em></h2></header>
   <div class="body" style="gap:8px">
     <div class="row grow" style="min-height:0">
       <div class="col" style="width:520px;gap:6px">
@@ -633,7 +692,7 @@ header h2 em{font-style:normal;color:var(--acc-d)}
         <div class="st step"><span class="n">5</span><span>Show your <b>concept line</b>. I sign off the game type.</span></div>
         <div class="card acc" style="padding:6px 10px"><p style="font-size:14px">The PRD guides the build. It is <b>never graded</b>. Sign-off only checks the list and the scope.</p></div>
         <div class="cks" data-ck="prd" data-pts="3" data-why="prd"><span class="cklbl">📄 SIGNED OFF +3 →</span></div>
-        <div class="tmr" data-t="1200" data-name="PRD"></div>
+        <div class="tmr" data-t="900" data-name="PRD"></div>
       </div>
       <div class="col grow" style="gap:6px">
         <div class="ed"><div class="tb">📄 PRD.md</div><pre id="prd" style="font-size:13px"># PRD #6: GAME NAME
@@ -652,9 +711,21 @@ The one thing that must feel great:
 
 Mockup: mockup.jpg</pre></div>
         <button class="btn w sm" data-copy="prd" style="align-self:flex-start">📋 Copy template</button>
-        <div class="card sun" style="padding:6px 10px"><p style="font-size:14px">💡 <i>"A slingshot game, but you launch supplies to stranded campers"</i> is ballistics with a fresh idea.</p></div>
+        <div class="card sun" style="padding:6px 10px"><p style="font-size:13.5px;line-height:1.5">💡 <b>Remix your Project 1 game:</b><br>⚔️ <b>Victor:</b> launch balls to knock down a battle tower<br>🗺️ <b>Jake:</b> downhill cart race across your world<br>🎯 <b>Bryan:</b> aim and launch capture balls at targets</p></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- PITCH CIRCLE -->
+<section class="slide" id="pitch" data-name="Pitch Circle">
+  <header><div class="kicker">Session 3 · pitch your game · 4 min</div><h2>🎤 20-second <em>pitch</em></h2></header>
+  <div class="body" style="gap:10px">
+    <div class="card acc" style="padding:8px 14px"><p style="font:600 17px var(--fh)">Say your <b>concept line</b> and your <b>physics moment</b>. Everyone else is a player: ask <b>one question</b>.</p></div>
+    <div class="three" id="pits"></div>
+    <div class="cks" data-ck="pitched" data-pts="2" data-why="pitch"><span class="cklbl">🎤 PITCHED +2 →</span></div>
+    <div class="cks" data-ck="ask" data-pts="1" data-why="ask"><span class="cklbl">❓ ASKED A QUESTION +1 →</span></div>
+    <div class="row" style="align-items:center"><button class="btn sun" id="count">🗳️ Count votes: best pitch +2</button><span class="small">Vote under the game you would play. Not your own.</span></div>
   </div>
 </section>
 
@@ -664,9 +735,15 @@ Mockup: mockup.jpg</pre></div>
   <div class="qz" data-quiz="q2"></div>
 </section>
 
+<!-- PHYSICS BETS -->
+<section class="slide" id="bets" data-name="Physics Bets">
+  <header><div class="kicker">Session 3 · lock in, then reveal · +1 each</div><h2>🔮 Physics <em>bets</em></h2></header>
+  <div class="body"><div class="hot" id="betbox"></div></div>
+</section>
+
 <!-- 15 MAKE SOMETHING FALL -->
 <section class="slide" id="s15" data-name="Make It Fall">
-  <header><div class="kicker">Session 3 · first fall · 25 min</div><h2>🍎 Make something <em>fall</em></h2></header>
+  <header><div class="kicker">Session 3 · first fall · 17 min</div><h2>🍎 Make something <em>fall</em></h2></header>
   <div class="body" style="gap:8px">
     <div class="row grow" style="min-height:0">
       <div class="col" style="width:520px;gap:6px">
@@ -674,12 +751,12 @@ Mockup: mockup.jpg</pre></div>
         <div class="st step"><span class="n">2</span><span>Select it → <b>Add Child Node</b> → <code>CollisionShape2D</code>. Inspector: Shape → new <code>RectangleShape2D</code></span></div>
         <div class="st step"><span class="n">3</span><span>Add another child: <code>Sprite2D</code>. Drag <code>icon.svg</code> onto its <b>Texture</b>.</span></div>
         <div class="st step"><span class="n">4</span><span>Drag the body into the game window outline. <b>Ctrl+S</b>, save as <code id="fs">first_fall.tscn</code> <button class="btn sm" data-copy="fs">📋</button></span></div>
-        <div class="st step"><span class="n">5</span><span>Press <b>F6</b>. The Godot icon falls off the bottom.</span></div>
-        <div class="cks" data-ck="fall" data-pts="3" data-why="fall"><span class="cklbl">🍎 IT FALLS +3 (first +2 bonus) →</span></div>
-        <div class="tmr" data-t="1500" data-name="First fall"></div>
+        <div class="st step"><span class="n">5</span><span><b>Say what will happen</b>, then press <b>F6</b>.</span></div>
+        <div class="cks" data-ck="fall" data-pts="3" data-why="fall"><span class="cklbl">🍎 IT FALLS +3 (first +2 · all fall +2) →</span></div>
+        <div class="tmr" data-t="1020" data-name="First fall"></div>
       </div>
       <div class="col grow" style="gap:6px">
-        <div class="cklbl">// BUILD IT HERE FIRST · click in order</div>
+        <div class="cklbl">// BUILD IT HERE FIRST · tap in order</div>
         <div class="nb" id="nodebtns"></div>
         <div class="tree" id="tree"></div>
         <div id="fview"><span id="ficon">🤖</span></div>
@@ -691,15 +768,15 @@ Mockup: mockup.jpg</pre></div>
 
 <!-- 16 WHY IT FALLS -->
 <section class="slide" id="s16" data-name="Why It Falls">
-  <header><div class="kicker">Session 3 · first fall</div><h2>🤔 It <em>falls forever</em>. Is that a bug?</h2></header>
+  <header><div class="kicker">Session 3 · say the cure, then flip</div><h2>🩺 It <em>falls forever</em>. Is that a bug?</h2></header>
   <div class="body" style="gap:8px">
     <div class="row" style="gap:12px">
-      <div class="flip" style="min-height:130px;flex:1"><div class="in"><div class="fr">😱 "It falls forever. Bug?"</div><div class="bk">No. <b>Gravity works.</b> There is no floor yet. That is Stage 2 of the demo, in your own project.</div></div></div>
-      <div class="flip" style="min-height:130px;flex:1"><div class="in"><div class="fr">⚠️ A yellow triangle on the body?</div><div class="bk">The <b>CollisionShape2D has no Shape</b>. Read the warning. Godot's warnings are good.</div></div></div>
-      <div class="flip" style="min-height:130px;flex:1"><div class="in"><div class="fr">💾 F6 does nothing?</div><div class="bk">You didn't <b>save the scene</b> first. Ctrl+S, then F6.</div></div></div>
+      <div class="col" style="flex:1;gap:4px"><div class="cklbl">⚔️ DR. VICTOR</div><div class="flip" style="min-height:112px"><div class="in"><div class="fr">😱 "It falls forever. Bug?"</div><div class="bk">No. <b>Gravity works.</b> There is no floor yet.</div></div></div></div>
+      <div class="col" style="flex:1;gap:4px"><div class="cklbl">🗺️ DR. JAKE</div><div class="flip" style="min-height:112px"><div class="in"><div class="fr">⚠️ A yellow triangle on the body?</div><div class="bk">A <b>shape is missing</b>. Read the warning.</div></div></div></div>
+      <div class="col" style="flex:1;gap:4px"><div class="cklbl">🎯 DR. BRYAN</div><div class="flip" style="min-height:112px"><div class="in"><div class="fr">💾 F6 does nothing?</div><div class="bk">Did you <b>save the scene</b>? Ctrl+S, then F6.</div></div></div></div>
     </div>
     <div class="card acc" style="padding:8px 12px"><h3>⭐ STRETCH: add a floor (+2)</h3>
-      <p style="font-size:16px;line-height:1.55">Add <code>StaticBody2D</code> → child <code>CollisionShape2D</code> with its own shape → stretch it wide and place it near the bottom → F6. Now it <b>lands</b>.</p>
+      <p style="font-size:15.5px;line-height:1.6">1. Select <code>RigidBody2D</code> → add child <code>Node2D</code> → right-click it → <b>Make Scene Root</b><br>2. Select <code>Node2D</code> → add child <code>StaticBody2D</code> → its child <code>CollisionShape2D</code> → new <code>RectangleShape2D</code><br>3. Stretch it wide, place it near the bottom<br>4. <b>Debug → Visible Collision Shapes</b> → F6. Now it <b>lands</b>.</p>
       <div class="cks" data-ck="floor" data-pts="2" data-why="floor" style="margin-top:6px"><span class="cklbl">⭐ IT LANDS +2 →</span></div></div>
     <div class="card ink c" style="padding:8px"><p style="font:700 18px var(--fh)">Engine: gravity. Game: <span style="color:var(--acc)">what you decide should happen when it lands.</span></p></div>
   </div>
@@ -732,7 +809,8 @@ shape = SubResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("icon_svg")</pre></div>
-        <div class="card sun" style="padding:6px 10px"><p style="font-size:14.5px">Plain text. That's why git, and Codex next week, can read your whole game.</p></div>
+        <div class="card sun" style="padding:6px 10px"><p style="font-size:14px">Plain text. That's why git, and Codex next week, can read your whole game.</p></div>
+        <div class="card grn" style="padding:6px 10px"><p style="font-size:14px">🔎 Find your buddy's <code>first_fall.tscn</code> on their GitHub. <b>All pushed = +2 for all.</b></p><div class="cks" data-ck="repo" data-pts="1" data-why="repo" style="margin-top:4px"><span class="cklbl">FOUND IT +1 →</span></div></div>
       </div>
     </div>
   </div>
@@ -761,6 +839,7 @@ texture = ExtResource("icon_svg")</pre></div>
       <div class="col" style="width:360px">
         <div class="ttlc" style="background:var(--acc-l)"><span class="e">🍎</span><div><div class="small">First to Fall</div><b id="bd">Nobody yet</b></div></div>
         <div class="ttlc" style="background:var(--sun-l)"><span class="e">🐙</span><div><div class="small">Fastest Push</div><b id="bh">Nobody yet</b></div></div>
+        <div class="ttlc" style="background:var(--vio-l)"><span class="e">🎤</span><div><div class="small">Best pitch</div><b id="bp">Nobody yet</b></div></div>
         <div class="lb" data-lb="mini" data-noctl="1"></div>
       </div>
     </div>
@@ -776,18 +855,21 @@ texture = ExtResource("icon_svg")</pre></div>
   </div>
 </section>
 
-<div id="lbov"><div class="lb" data-lb="full"></div></div>
-<div id="blk"><div class="e">🙈</div><h1>Projector off</h1><p>Click to come back.</p></div>
-<div id="bot"><span id="sname">1 / 19</span><div id="dots"></div><span>S scores · ? help</span></div>
-<div id="help"><b>Keys</b><br>→ / Space next · ← back<br>S leaderboard · F fullscreen<br>B projector off (blackout)<br>1-4 pick quiz answer · Enter reveal<br>Shift+R twice: reset all</div>
+<div id="lbov"><button id="lbx">✕ Close</button><div class="lb" data-lb="full"></div></div>
+<button class="nav" id="tprev">◀ Back</button><button class="nav" id="tmenu">☰ Menu</button><button class="nav" id="tnext">Next ▶</button>
+<div id="menu"><div class="box"><div class="mg" id="mg"></div><div class="ma"><button data-m="score">🏆 Scores</button><button data-m="who">🎯 Who's up?</button><button data-m="full">⛶ Full screen</button><button data-m="blank">🙈 Blank screen</button><button data-m="reset">↺ Reset scores</button><button data-m="close">✕ Close</button></div></div></div>
+<div id="pick"></div>
+<div id="blk"><div class="e">🙈</div><h1>Projector off</h1><p>Tap to come back.</p></div>
+<div id="bot"><span id="sname">1 / 21</span><div id="dots"></div><span>W who's up · S scores · ? help</span></div>
+<div id="help"><b>Keys</b><br>→ / Space next · ← back<br>S leaderboard · F fullscreen<br>W who's up<br>B projector off (blackout)<br>1-4 pick quiz answer · Enter reveal<br>Shift+R twice: reset all</div>
 <canvas id="conf" width="1280" height="720"></canvas>
 <div id="toast"></div>
-<div id="start"><div class="e">🤖</div><h1>A Real Engine</h1><p>click anywhere to go fullscreen and start</p></div>
+<div id="start"><div class="e">🤖</div><h1>A Real Engine</h1><p>tap or click to go full screen and start</p></div>
 </div>
 
 <script>(function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var PFX='l3w7_';
+var PFX='l3w7v2_';
 var store={get:function(k,d){try{var v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
 var KIDS=[
  {n:'Victor',e:'⚔️',c:'#A78BFA',g:'Pokémon battle game'},
@@ -800,7 +882,7 @@ function zero(v){var o={};K.forEach(function(k){o[k]=typeof v==='object'?JSON.pa
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 
-var DEF={here:zero(false),score:zero(0),log:[],plan:{},ck:{},fallFirst:null,pushFirst:null,done:zero([0,0,0,0,0,0]),quiz:{},slide:0};
+var DEF={here:zero(false),score:zero(0),log:[],plan:{},ck:{},fallFirst:null,pushFirst:null,done:zero([0,0,0,0,0,0]),quiz:{},slide:0,bonus:{},squad:0,hot:{},votes:{},best:[],shots:zero(0),sharp:[],bets:{i:0,pick:{},rev:{}}};
 var S={};Object.keys(DEF).forEach(function(k){S[k]=store.get(k,clone(DEF[k]))});
 function save(){Object.keys(DEF).forEach(function(k){store.set(k,S[k])})}
 
@@ -838,7 +920,7 @@ function burstAt(el,n,em){if(!el)return;var p=rel(el);burst(p.x,p.y,n||30,em)}
 function rain(){for(var i=0;i<6;i++)setTimeout(function(){burst(100+Math.random()*1080,120,30,['👑','🏆','⭐','🎉','🤖'])},i*250)}
 
 /* points */
-var WHY={brains:'🧠 Four brains',sling:'🎯 SLINGBOTS',install:'⬇️ Godot installed',proj:'📁 Project made',prd:'📄 PRD signed off',fall:'🍎 It falls',bonus:'🥇 First to fall',floor:'⭐ Floor',push:'🐙 On GitHub',quiz:'⚡ Quiz',man:''};
+var WHY={brains:'🧠 Four brains',sling:'🎯 SLINGBOTS',install:'⬇️ Godot installed',proj:'📁 Project made',prd:'📄 PRD signed off',fall:'🍎 It falls',bonus:'🥇 First to fall',floor:'⭐ Floor',push:'🐙 On GitHub',quiz:'⚡ Quiz',teach:'🎤 Taught it',sharp:'🎯 Fewest shots',hot:'⚡ Hot seat',buddy:'🤝 Buddy check',crew:'🚀 Crew goal',pitch:'🎤 Pitched',ask:'❓ Question',best:'🎤 Best pitch',bet:'🔮 Good bet',repo:'🔎 Buddy repo',man:''};
 function plusAt(x,y,p){var d=document.createElement('div');d.className='plus'+(p<0?' neg':'');d.textContent=(p>0?'+':'')+p;d.style.left=(x-20)+'px';d.style.top=(y-30)+'px';stage.appendChild(d);setTimeout(function(){d.remove()},1000)}
 function award(k,p,why,el,quiet){
   S.score[k]=(S.score[k]||0)+p;S.log.push({k:k,p:p,w:why,t:Date.now()});save();
@@ -856,7 +938,7 @@ var MED=['🥇','🥈','🥉'];
 var AW=[['brains',2,'🧠'],['sling',1,'🎯'],['install',2,'⬇️'],['proj',2,'📁'],['prd',3,'📄'],['fall',3,'🍎'],['floor',2,'⭐'],['push',2,'🐙'],['quiz',1,'⚡']];
 function buildLB(el){
   var full=el.dataset.lb==='full',noctl=el.dataset.noctl,rh=full?54:48;el._rh=rh;
-  el.innerHTML='<h3>🏆 Leaderboard'+(full?'<span class="u small">S to close · click chips to award</span>':'')+'</h3><div class="lbrows" style="height:'+(rh*3)+'px"></div>';
+  el.innerHTML='<h3>🏆 Leaderboard'+(full?'<span class="u small">tap chips to award</span>':'')+'</h3><div class="lbrows" style="height:'+(rh*3)+'px"></div>';
   var box=$('.lbrows',el);
   KIDS.forEach(function(kd){var r=document.createElement('div');r.className='lbr';r.dataset.k=kd.n;r.style.height=rh+'px';
     var h='<span class="rk"></span><span class="av">'+kd.e+'</span><span class="nm">'+kd.n+'</span><span class="bar"><i style="background:'+kd.c+'"></i></span><span class="sc">0</span>';
@@ -919,7 +1001,7 @@ $('#rocket').onclick=function(){var r=this;if(r.classList.contains('drop'))retur
 function renderAtt(){$('#att').innerHTML=KIDS.map(function(k){return '<div class="kid'+(S.here[k.n]?' here':'')+'" data-k="'+k.n+'"><span class="av">'+k.e+'</span><div><div class="nm">'+k.n+'</div><div class="gm">'+k.g+'</div></div></div>'}).join('')}
 renderAtt();
 $('#att').onclick=function(e){var c=e.target.closest('.kid');if(!c)return;var k=c.dataset.k;S.here[k]=!S.here[k];save();renderAtt();renderAll();if(S.here[k]){sfx.up();burstAt($('.kid[data-k="'+k+'"]'),20)}else sfx.down()};
-var PLAN=[['11:00','🧪','Demos: four brains + SLINGBOTS',20],['11:20','⬇️','Install Godot + project',25],['11:45','☕','Break',5],['11:50','📄','PRD #6 + mockup',20],['12:10','🍎','First fall',25],['12:35','🐙','Push + quiz + crown',25]];
+var PLAN=[['11:00','🧪','Demos: brains + SLINGBOTS',21],['11:21','⚙️','Hot seat, quiz, why Godot',11],['11:32','⬇️','Install Godot + project',23],['11:55','☕','Break',5],['12:00','📄','PRD #6 + pitch',25],['12:25','🍎','Bets + first fall',25],['12:50','🐙','Push + quiz + crown',10]];
 function renderPlan(){$('#plan').innerHTML=PLAN.map(function(p,i){return '<div class="pl '+(S.plan[i]||'')+'" data-i="'+i+'"><span class="t">'+p[0]+'</span>'+p[1]+' '+p[2]+'<span class="m">'+p[3]+'m</span></div>'}).join('')}
 renderPlan();
 $('#plan').onclick=function(e){var r=e.target.closest('.pl');if(!r)return;var i=r.dataset.i,c=S.plan[i]||'';S.plan[i]=c===''?'now':c==='now'?'done':'';save();renderPlan();sfx.blip()};
@@ -941,7 +1023,7 @@ function grid(id,rows,key,pts,why,cls){
 $$('[data-ck]').forEach(function(box){var id=box.dataset.ck,pts=+(box.dataset.pts||1),why=box.dataset.why||'rung';S.ck[id]=S.ck[id]||{};
   KIDS.forEach(function(k){var d=document.createElement('div');d.className='ck';d.dataset.k=k.n;box.appendChild(d)});
   function draw(){$$('.ck',box).forEach(function(d){var on=S.ck[id][d.dataset.k];d.className='ck'+(on?' on':'')+(away(d.dataset.k)?' away':'');d.innerHTML='<span class="bx">'+(on?'✓':'')+'</span>'+kid(d.dataset.k).e+' '+d.dataset.k})}
-  box.addEventListener('click',function(e){var d=e.target.closest('.ck');if(!d)return;var k=d.dataset.k;S.ck[id][k]=!S.ck[id][k];var on=S.ck[id][k];save();award(k,on?pts:-pts,why,d,!on);if(id==='fall'||id==='push'){var fk=id==='fall'?'fallFirst':'pushFirst';if(on&&!S[fk]){S[fk]=k;save();if(id==='fall')setTimeout(function(){award(k,2,'bonus');sfx.fan();burst();toast('🥇 '+kid(k).e+' '+k+' is FIRST to fall! +2')},600);else toast('🐙 '+kid(k).e+' '+k+' pushed first!')}else if(!on&&S[fk]===k){S[fk]=null;save();if(id==='fall')award(k,-2,'bonus',null,true)}}draw()});
+  box.addEventListener('click',function(e){var d=e.target.closest('.ck');if(!d)return;var k=d.dataset.k;S.ck[id][k]=!S.ck[id][k];var on=S.ck[id][k];save();award(k,on?pts:-pts,why,d,!on);if(id==='fall'||id==='push'){var fk=id==='fall'?'fallFirst':'pushFirst';if(on&&!S[fk]){S[fk]=k;save();if(id==='fall')setTimeout(function(){award(k,2,'bonus');sfx.fan();burst();toast('🥇 '+kid(k).e+' '+k+' is FIRST to fall! +2')},600);else toast('🐙 '+kid(k).e+' '+k+' pushed first!')}else if(!on&&S[fk]===k){S[fk]=null;save();if(id==='fall')award(k,-2,'bonus',null,true)}}teamCheck(id);draw()});
   draw();box._draw=draw});
 
 
@@ -980,8 +1062,6 @@ function Sort(scope,poolSel,items,order,checkBtn,resetBtn){
     if(ok===items.length){sfx.fan();burst()}else{ok===placed?sfx.up():sfx.buzz();toast(ok+' / '+placed+' right'+(placed<items.length?' · '+(items.length-placed)+' still in the pile':''))}};
   $(resetBtn).onclick=function(){reset();sfx.blip()};
 }
-Sort('#s5','#pool',[['The tower tumbles when the bot hits it','e'],['The bug is squished','g'],['You get one star','g'],['Gravity pulls the tower down','e'],['Planks bounce a little','e'],['Friction slows a sliding block','e'],['Level clear screen','g'],['The score counter goes up','g']],[3,1,6,4,0,7,2,5],'#srtCheck','#srtReset');
-Sort('#s12','#pool2',[['A downhill soapbox race with drifting','y'],['Launch supplies to stranded campers','y'],['Balance a tower of crates','y'],['A realistic shooter','n'],['A fighting game with combos','n'],['A quiz with no physics','n'],['A rescue helicopter with a swinging rope','y'],['A zombie shooter','n']],[3,0,5,2,7,1,4,6],'#srt2Check','#srt2Reset');
 
 /* pickers */
 function Pick(sel,msg,okTxt,defNo){$(sel).onclick=function(e){var b=e.target.closest('.rb');if(!b)return;var m=$(msg);
@@ -992,7 +1072,8 @@ Pick('#rend','#rmsg','Compatibility. Your game can run in a browser later.','Not
 
 /* 10 editor map */
 var HS={run:'Run buttons (top right): play the game with F5, or just this scene with F6.',scene:'Scene dock: lists every node in your scene.',file:'FileSystem dock: all of your project\'s files.',view:'Viewport: where you build the scene.',insp:'Inspector: the settings of whichever node you selected.'},hsSeen={};
-$('#hsmap').onclick=function(e){var h=e.target.closest('.hs');if(!h)return;var id=h.dataset.h;$$('#hsmap .hs').forEach(function(x){x.classList.remove('sel')});h.classList.add('sel','seen');hsSeen[id]=1;$('#hsmsg').innerHTML='<p style="font:600 16px var(--fh)">'+HS[id]+'</p>';var n=Object.keys(hsSeen).length;$('#hsprog').innerHTML='<p style="font:600 15px var(--fh)">Found '+n+' / 5'+(n===5?' 🎉':'')+'</p>';sfx.blip();if(n===5&&!hsSeen._d){hsSeen._d=1;sfx.fan();burst()}};
+$('#hsmap').onclick=function(e){var h=e.target.closest('.hs');if(!h)return;var id=h.dataset.h;$$('#hsmap .hs').forEach(function(x){x.classList.remove('sel')});h.classList.add('sel','seen');hsSeen[id]=1;$('#hsmsg').innerHTML='<p style="font:600 16px var(--fh)">'+HS[id]+'</p>';var n=Object.keys(hsSeen).length;$('#hsprog').innerHTML='<p style="font:600 15px var(--fh)">Found '+n+' / 5'+(n===5?' 🎉':'')+'</p>';sfx.blip();if(n===5&&!hsSeen._d){hsSeen._d=1;sfx.fan();burst()}hsTurn()};
+function hsTurn(){var n=Object.keys(hsSeen).filter(function(x){return x!=='_d'}).length,p=K.filter(function(k){return !away(k)});if(!p.length)p=K;var k=p[n%p.length];$('#hsturn').innerHTML=n>=5?'🎉 Editor mapped!':kid(k).e+' '+k+': pick one, <b>guess</b> what it does, then tap'}
 
 /* 15 node builder */
 var NB={body:0,col:0,shape:0,spr:0,saved:0};
@@ -1036,8 +1117,8 @@ function Quiz(el){
     var q=qs[st.i],got=S.quiz[id][st.i]||{};
     el.innerHTML='<div class="qtop"><span class="qn">Q'+(st.i+1)+'/'+qs.length+'</span><div class="qq">'+esc(q.q)+'</div><div class="qt"><svg width="68" height="68"><circle cx="34" cy="34" r="27" fill="none" stroke="#E2E8F0" stroke-width="8"/><circle class="arc" cx="34" cy="34" r="27" fill="none" stroke="var(--acc)" stroke-width="8" stroke-dasharray="'+C+'"/></svg><span></span></div></div>'+
       '<div class="opts">'+q.o.map(function(o,i){var cl='';if(st.ph==='rev')cl=i===q.a?' right':' wrong';else if(st.pick===i)cl=' pick';return '<button class="op'+cl+'" data-i="'+i+'"><span class="L">'+'ABCD'[i]+'</span>'+esc(o)+'</button>'}).join('')+'</div>'+
-      '<div class="qbot">'+(st.ph==='ask'?'<button class="btn sun rv">👀 Reveal (Enter)</button><span class="small">Show 1-4 fingers</span>':
-        '<span class="lbl">Who got it? +1 →</span>'+KIDS.map(function(k){return '<button class="qk'+(got[k.n]?' on':'')+(away(k.n)?' away':'')+'" data-k="'+k.n+'">'+k.e+' '+k.n+'</button>'}).join('')+'<button class="btn nx" style="margin-left:auto">'+(st.i===qs.length-1?'🏁 Results':'Next ➜')+'</button>')+'</div>';
+      '<div class="qbot">'+(st.ph==='ask'?'<button class="btn sun rv">👀 Reveal</button><span class="small">Show 1-4 fingers</span>':
+        '<span class="chip">🎙️ Why? '+explainer(id,st.i)+'</span><span class="lbl">Got it? +1 →</span>'+KIDS.map(function(k){return '<button class="qk'+(got[k.n]?' on':'')+(away(k.n)?' away':'')+'" data-k="'+k.n+'">'+k.e+' '+k.n+'</button>'}).join('')+'<button class="btn nx" style="margin-left:auto">'+(st.i===qs.length-1?'🏁 Results':'Next ➜')+'</button>')+'</div>';
     tdraw()}
   function tdraw(){var a=$('.qt .arc',el);if(!a)return;a.style.strokeDashoffset=C*(1-st.left/20);a.style.stroke=st.left<=5?'var(--red)':'var(--acc)';$('.qt span',el).textContent=st.ph==='rev'?'✓':Math.ceil(st.left)}
   function run(){clearInterval(st.iv);if(st.ph!=='ask'||st.i>=qs.length)return;var last=Date.now();st.iv=setInterval(function(){var n=Date.now();st.left-=(n-last)/1000;last=n;if(st.left<=5&&Math.ceil(st.left)!==st._l){st._l=Math.ceil(st.left);if(st.left>0)sfx.tick()}if(st.left<=0){st.left=0;reveal()}tdraw()},150)}
@@ -1061,14 +1142,93 @@ var revN=0;
 function best(ws,el,none,unit){var o=catPts(ws),b=K.slice().sort(function(x,y){return o[y]-o[x]})[0];$(el).innerHTML=o[b]>0?kid(b).e+' '+b+' · '+o[b]+' '+unit:none}
 function buildPod(){revN=0;var rk=ranked(),H=[190,150,118],POS=[1,0,2],COL=['#FDE047','#E2E8F0','#FED7AA'];
   $('#pod').innerHTML=POS.map(function(p){var k=rk[p];return '<div class="pc" data-p="'+p+'"><div class="av">'+kid(k).e+'<span class="crown">👑</span></div><div class="nm">'+k+'</div><div class="blk" style="height:'+H[p]+'px;background:'+COL[p]+'"><span>'+MED[p]+' '+S.score[k]+'</span><small>points</small></div></div>'}).join('');
-  $('#bd').innerHTML=S.fallFirst?kid(S.fallFirst).e+' '+S.fallFirst:'Nobody yet';$('#bh').innerHTML=S.pushFirst?kid(S.pushFirst).e+' '+S.pushFirst:'Nobody yet';$('#reveal').textContent='🥁 Reveal 3rd place'}
+  $('#bd').innerHTML=S.fallFirst?kid(S.fallFirst).e+' '+S.fallFirst:'Nobody yet';$('#bh').innerHTML=S.pushFirst?kid(S.pushFirst).e+' '+S.pushFirst:'Nobody yet';bestPitch();$('#reveal').textContent='🥁 Reveal 3rd place'}
 $('#reveal').onclick=function(){if(revN>=3){buildPod();return}var p=2-revN,c=$('.pc[data-p="'+p+'"]');
   if(p===0){sfx.drum();$('#reveal').textContent='🥁🥁🥁…';setTimeout(function(){c.classList.add('on');setTimeout(function(){$('.crown',c).classList.add('on');var rk=ranked();if(S.score[rk[1]]===S.score[rk[0]]){$('.crown',$('.pc[data-p="1"]')).classList.add('on');toast('🤝 TIE at the top!')}sfx.fan();rain()},500);$('#reveal').textContent='↺ Again'},1200)}
   else{c.classList.add('on');sfx.up();burstAt(c,15);$('#reveal').textContent='🥁 Reveal '+(p===2?'2nd':'1st')+' place'}revN++};
 $('#lbOpen').onclick=function(){toggleOv(true)};
 hook('s19',function(){if($('#winp').classList.contains('on'))buildPod()});
 
-function renderAll(){renderLB();$$('[data-ck]').forEach(function(b){b._draw&&b._draw()});$('#done')._draw();['q1','q2','q3'].forEach(function(q){Q[q]&&Q[q].draw()})}
+
+/* ---------- crew features ---------- */
+function present(){var p=K.filter(function(k){return !away(k)});return p.length?p:K.slice()}
+function explainer(q,i){var off={q1:0,q2:1,q3:2}[q]||0,p=present(),k=p[(off+i)%p.length];return kid(k).e+' '+k}
+var bag=[],spin=0;
+function whoUp(){var p=present();bag=bag.filter(function(k){return p.indexOf(k)>-1});if(!bag.length)bag=p.slice();
+  var win=bag.splice(Math.floor(Math.random()*bag.length),1)[0],el=$('#pick'),n=0;clearInterval(spin);el.className='on';
+  function show(k,end){el.innerHTML='<div class="e">'+kid(k).e+'</div><div class="n">'+k+(end?', you\'re up!':'')+'</div><div class="s">'+(end?'tap to close':'picking…')+'</div>'}
+  spin=setInterval(function(){n++;if(n>=12){clearInterval(spin);show(win,true);el.className='on done';sfx.fan();burstAt(el,24)}else{show(p[n%p.length]);sfx.tick()}},90)}
+$('#who').onclick=whoUp;
+$('#pick').onclick=function(){clearInterval(spin);this.className=''};
+/* buddies */
+function renderSquads(){var p=present();$$('.squads').forEach(function(el){el.innerHTML=p.length<2?'<span class="sq">Check with Coach</span>':p.map(function(k,i){var o=p[(i+1+S.squad%(p.length-1))%p.length];return '<span class="sq">'+kid(k).e+' '+k+' → '+o+'</span>'}).join('')})}
+$$('.swap').forEach(function(b){b.onclick=function(){S.squad++;save();renderSquads();sfx.blip()}});
+function teamCheck(id){if(['install','proj','fall','push'].indexOf(id)<0)return;
+  var c=S.ck[id]||{},key='crew:'+id,b=S.bonus[key];
+  if(b&&!b.every(function(k){return c[k]})){delete S.bonus[key];save();b.forEach(function(k){award(k,-2,'crew',null,true)})}
+  else if(!b&&present().every(function(k){return c[k]})){var ks=present();S.bonus[key]=ks;save();ks.forEach(function(k){award(k,2,'crew',null,true)});setTimeout(function(){sfx.fan();rain();toast('🚀 CREW GOAL! +2 for everyone')},1300)}}
+/* shot battle */
+function renderShots(){$('#shots').innerHTML=KIDS.map(function(k){return '<div class="shot" data-k="'+k.n+'"><span>'+k.e+' '+k.n+(S.sharp.indexOf(k.n)>-1?' 👑':'')+'</span><span><button data-d="-1">−</button><b>'+S.shots[k.n]+'</b><button data-d="1">+</button></span></div>'}).join('')}
+$('#shots').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.closest('.shot').dataset.k;S.shots[k]=Math.max(0,S.shots[k]+(+b.dataset.d));save();renderShots();sfx.blip()};
+$('#sharp').onclick=function(){var p=K.filter(function(k){return S.shots[k]>0});if(!p.length){toast('Enter shot numbers first');sfx.deny();return}
+  var mn=Math.min.apply(null,p.map(function(k){return S.shots[k]}));S.sharp.forEach(function(k){award(k,-2,'sharp',null,true)});S.sharp=p.filter(function(k){return S.shots[k]===mn});save();S.sharp.forEach(function(k){award(k,2,'sharp',null,true)});renderShots();sfx.fan();burst();toast('🎯 Fewest shots: '+S.sharp.join(' + ')+' +2')};
+/* hot seats */
+var HOTS={
+ hot5:{opts:[['e','⚙️ ENGINE'],['g','🎮 GAME']],name:{e:'ENGINE',g:'GAME'},hint:'Others first: 👍 engine, 👎 game. Then the hot seat answers and says why.',end:'Engine: Godot does it free. Game: you write it.',items:[
+  ['The tower tumbles when the bot hits it','e','Godot works out the pushing and falling.'],['The bug is squished','g','You decide what a hit means.'],['Gravity pulls the tower down','e','Built into the engine.'],['You get one star','g','Stars are your rule.'],['Planks bounce a little','e','The engine handles bouncing.'],['Level clear screen','g','You write that screen.'],['Friction slows a sliding block','e','The engine handles friction.'],['The score counter goes up','g','Scoring is your code.'],['Two crates bump and push apart','e','Collisions are the engine.']]},
+ hot12:{opts:[['y','✅ FITS'],['n','🚫 WRONG COURSE']],name:{y:'A FIT',n:'THE WRONG COURSE'},hint:'Others first: 👍 fits, 👎 wrong course. Then the hot seat says why.',end:'Racing, ballistics or simulation.',items:[
+  ['A downhill soapbox race with drifting','y','Racing.'],['A fighting game with combos','n','Cool idea, wrong course.'],['Launch supplies to stranded campers','y','Ballistics with a fresh story.'],['A realistic shooter','n','Cool idea, wrong course.'],['Balance a tower of crates','y','Simulation.'],['A quiz with no physics','n','No physics to build.'],['A rescue helicopter with a swinging rope','y','Simulation.'],['A zombie shooter','n','Cool idea, wrong course.'],['Launch balls to knock down a tower','y','Ballistics.']]}};
+function renderHot(id){var H=HOTS[id],el=$('#'+id),st=S.hot[id]||(S.hot[id]={i:0,res:{}}),i=st.i;
+  if(i>=H.items.length){var o=zero(0);Object.keys(st.res).forEach(function(x){var r=st.res[x];if(r.ok)o[r.k]++});
+    el.innerHTML='<div style="font-size:60px">⚡</div><div class="q">Hot seat complete!</div><div class="row">'+KIDS.map(function(k){return '<span class="sq">'+k.e+' '+k.n+' '+o[k.n]+' ✅</span>'}).join('')+'</div><div class="turn">'+H.end+'</div><button class="btn w again">↺ Play again</button>';return}
+  var h=H.items[i],r=st.res[i],p=present(),k=r?r.k:p[i%p.length];
+  el.innerHTML='<div class="turn">'+kid(k).e+' '+k+', your call! <span class="small">'+(i+1)+' / '+H.items.length+'</span></div><div class="q">'+esc(h[0])+'</div>'+
+    (r?'<div class="res'+(r.ok?'':' no')+'">'+(r.ok?'✅ Yes! ':'❌ Not quite. ')+'It\'s <b>'+H.name[h[1]]+'</b>. '+esc(h[2])+'</div><button class="btn nxt">Next ➜</button>'
+      :'<div class="small">'+H.hint+'</div><div class="hb">'+H.opts.map(function(o,j){return '<button'+(j?' class="al"':'')+' data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>')}
+Object.keys(HOTS).forEach(function(id){$('#'+id).onclick=function(e){var b=e.target.closest('button');if(!b)return;var H=HOTS[id],st=S.hot[id],i=st.i;
+  if(b.dataset.v){if(st.res[i])return;var p=present(),k=p[i%p.length],ok=b.dataset.v===H.items[i][1];st.res[i]={k:k,ok:ok};save();renderHot(id);if(ok){award(k,1,'hot',$('#'+id+' .res'));burstAt($('#'+id+' .res'),20)}else sfx.buzz()}
+  else if(b.classList.contains('nxt')){st.i++;save();renderHot(id);if(st.i>=H.items.length){sfx.fan();burst()}else sfx.blip()}
+  else if(b.classList.contains('again')){Object.keys(st.res).forEach(function(x){var r=st.res[x];if(r.ok)award(r.k,-1,'hot',null,true)});S.hot[id]={i:0,res:{}};save();renderHot(id);sfx.blip()}}});
+/* physics bets */
+var BETS=[
+ ['A body with NO collision shape drops onto a floor.',['Lands','Falls through'],1,'No shape means nothing to hit.'],
+ ['A body with a shape, but there is NO floor.',['Falls forever','Stops at the screen edge'],0,'The screen edge is not a wall.'],
+ ['A body with NO Sprite2D. You press F6.',['Nothing falls','It falls, but invisible'],1,'The picture is only how it looks.'],
+ ['A heavy box and a light box drop together. Default settings.',['Heavy lands first','Same time'],1,'Gravity speeds both up the same.']];
+function renderBets(){var el=$('#betbox'),B=S.bets,i=B.i;
+  if(i>=BETS.length){el.innerHTML='<div style="font-size:60px">🔮</div><div class="q">All bets in!</div><div class="turn">Now prove it in your own project.</div><button class="btn w again">↺ Play again</button>';return}
+  var q=BETS[i],pk=B.pick[i]||{},rv=B.rev[i];
+  el.innerHTML='<div class="turn small">Bet '+(i+1)+' / '+BETS.length+'</div><div class="q" style="font-size:32px">'+esc(q[0])+'</div><div class="bet">'+KIDS.map(function(k){var v=pk[k.n];return '<div class="bk3'+(rv&&v!=null?(v===q[2]?' ok':' no'):'')+'" data-k="'+k.n+'" style="'+(away(k.n)?'opacity:.35':'')+'"><span class="nm">'+k.e+' '+k.n+'</span>'+q[1].map(function(o,j){return '<button data-v="'+j+'" class="'+(v===j?'on':'')+'">'+o+'</button>'}).join('')+'</div>'}).join('')+'</div>'+
+   (rv?'<div class="res">✅ <b>'+q[1][q[2]]+'.</b> '+q[3]+'</div><button class="btn nxt">Next ➜</button>':'<button class="btn sun rev">👀 Reveal</button>')}
+$('#betbox').onclick=function(e){var b=e.target.closest('button');if(!b)return;var B=S.bets,i=B.i;
+  if(b.dataset.v!=null){if(B.rev[i])return;(B.pick[i]=B.pick[i]||{})[b.closest('.bk3').dataset.k]=+b.dataset.v;save();renderBets();sfx.blip()}
+  else if(b.classList.contains('rev')){var pk=B.pick[i]||{},w=K.filter(function(k){return pk[k]===BETS[i][2]});B.rev[i]=w;save();w.forEach(function(k){award(k,1,'bet',null,true)});renderBets();w.length?(sfx.fan(),burst()):sfx.buzz();if(w.length)toast('🔮 +1: '+w.join(', '))}
+  else if(b.classList.contains('nxt')){B.i++;save();renderBets();sfx.blip()}
+  else if(b.classList.contains('again')){Object.keys(B.rev).forEach(function(x){B.rev[x].forEach(function(k){award(k,-1,'bet',null,true)})});S.bets={i:0,pick:{},rev:{}};save();renderBets()}};
+/* pitch circle */
+var pIv={};
+function renderPits(){$('#pits').innerHTML=KIDS.map(function(k){var n=K.filter(function(v){return S.votes[v]===k.n}).length;
+  return '<div class="pit'+(S.best.indexOf(k.n)>-1?' win':'')+'" data-k="'+k.n+'" style="border-top:6px solid '+k.c+'"><span class="av">'+k.e+'</span><span class="nm">'+k.n+'</span><span class="clk">0:20</span><button class="btn sm go">▶ Pitch</button><span class="small">🗳️ '+n+' vote'+(n===1?'':'s')+'</span><div class="vt">'+KIDS.filter(function(v){return v.n!==k.n}).map(function(v){return '<button data-voter="'+v.n+'" class="'+(S.votes[v.n]===k.n?'on':'')+'">'+v.e+' '+v.n+'</button>'}).join('')+'</div></div>'}).join('')}
+function stopPits(){Object.keys(pIv).forEach(function(k){clearInterval(pIv[k])});pIv={}}
+$('#pits').onclick=function(e){var b=e.target.closest('button');if(!b)return;var card=b.closest('.pit'),k=card.dataset.k;
+  if(b.dataset.voter){var v=b.dataset.voter;S.votes[v]===k?delete S.votes[v]:S.votes[v]=k;save();stopPits();renderPits();sfx.blip();return}
+  stopPits();$$('#pits .clk').forEach(function(c){c.textContent='0:20';c.classList.remove('end')});
+  var clk=$('.clk',card),end=Date.now()+20000;sfx.blip();
+  pIv[k]=setInterval(function(){var left=Math.max(0,Math.ceil((end-Date.now())/1000));clk.textContent='0:'+('0'+left).slice(-2);if(left<=5)clk.classList.add('end');if(!left){clearInterval(pIv[k]);sfx.alarm();toast('⏰ Players, ask your questions!')}},200)};
+function bestPitch(){$('#bp').innerHTML=S.best.length?S.best.map(function(k){return kid(k).e+' '+k}).join(' · '):'Nobody yet'}
+$('#count').onclick=function(){var o=zero(0);Object.keys(S.votes).forEach(function(v){o[S.votes[v]]++});var mx=Math.max.apply(null,K.map(function(k){return o[k]}));
+  if(!mx){toast('No votes yet');sfx.deny();return}
+  S.best.forEach(function(k){award(k,-2,'best',null,true)});S.best=K.filter(function(k){return o[k]===mx});save();S.best.forEach(function(k){award(k,2,'best',null,true)});
+  stopPits();renderPits();bestPitch();sfx.fan();burst();toast('🎤 Best pitch: '+S.best.join(' + ')+' +2')};
+hook('s5',function(){renderHot('hot5')});
+hook('s12',function(){renderHot('hot12')});
+hook('s10',hsTurn);
+hook('bets',renderBets);
+hook('pitch',renderPits,stopPits);
+function crewDraw(){renderSquads();renderShots();renderHot('hot5');renderHot('hot12');renderBets();renderPits();bestPitch();hsTurn()}
+crewDraw();
+
+function renderAll(){renderLB();$$('[data-ck]').forEach(function(b){b._draw&&b._draw()});$('#done')._draw();['q1','q2','q3'].forEach(function(q){Q[q]&&Q[q].draw()});crewDraw()}
 
 /* nav */
 var slides=$$('.slide'),cur=-1;
@@ -1087,7 +1247,8 @@ document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1,-1)}
   else if(k==='s'||k==='S'){toggleOv()}
   else if(k==='b'||k==='B'){blk(!$('#blk').classList.contains('on'))}
-  else if(k==='Escape'){toggleOv(false);$('#help').classList.remove('on')}
+  else if(k==='w'||k==='W'){whoUp()}
+  else if(k==='Escape'){$('#pick').className='';toggleOv(false);$('#help').classList.remove('on')}
   else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
   else if(k==='?'){$('#help').classList.toggle('on')}
   else if(k==='R'&&e.shiftKey){if(Date.now()-rArm<2500){Object.keys(DEF).forEach(function(x){S[x]=clone(DEF[x])});save();location.reload()}else{rArm=Date.now();toast('Press Shift+R again to reset ALL scores')}}
@@ -1096,6 +1257,33 @@ document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(
 $('#start').onclick=function(){$('#start').classList.add('gone');ac();try{document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
 var idl;document.addEventListener('mousemove',function(){document.body.classList.remove('idle');clearTimeout(idl);idl=setTimeout(function(){document.body.classList.add('idle')},2500)});
 go(Math.min(S.slide||0,slides.length-1),1);
+/* touch controls */
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsOn(){var d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f){toast('Full screen is not available in this browser');return}try{var p=f.call(d);p&&p.catch&&p.catch(function(){})}catch(e){}}
+function fsToggle(){if(fsEl()){var x=document.exitFullscreen||document.webkitExitFullscreen;x&&x.call(document)}else fsOn()}
+$('#start').onclick=function(){$('#start').classList.add('gone');ac();fsOn()};
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+addEventListener('orientationchange',function(){setTimeout(fit,300)});
+var rTap=0;
+function menu(on){var m=$('#menu');m.classList.toggle('on',on);rTap=0;var r=$('[data-m="reset"]',m);r.className='';r.textContent='↺ Reset scores';
+  if(on)$('#mg').innerHTML=slides.map(function(s,i){return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+(i+1)+' · '+s.dataset.name+'</button>'}).join('')}
+$('#tprev').onclick=function(){sfx.blip();go(cur-1,-1)};
+$('#tnext').onclick=function(){next()};
+$('#tmenu').onclick=function(){sfx.blip();menu(true)};
+$('#lbx').onclick=function(){toggleOv(false)};
+$('#menu').onclick=function(e){if(e.target.id==='menu'){menu(false);return}var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!=null){menu(false);go(+b.dataset.i,1);return}
+  var m=b.dataset.m;
+  if(m==='reset'){if(Date.now()-rTap<4000){Object.keys(DEF).forEach(function(x){S[x]=clone(DEF[x])});save();location.reload()}else{rTap=Date.now();b.className='arm';b.textContent='Tap again to reset ALL'}return}
+  menu(false);
+  if(m==='score')toggleOv(true);else if(m==='who')whoUp();else if(m==='full')fsToggle();else if(m==='blank')blk(true)};
+var sw=null;
+stage.addEventListener('touchstart',function(e){sw=e.touches.length===1&&!e.target.closest('button,#lbov,#menu,#blk,#start,#pick')?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
+stage.addEventListener('touchmove',function(e){if(sw&&e.cancelable)e.preventDefault()},{passive:false});
+stage.addEventListener('touchend',function(e){if(!sw)return;var c=e.changedTouches[0],dx=c.clientX-sw.x,dy=c.clientY-sw.y;
+  if(Math.abs(dx)>90&&Math.abs(dx)>2*Math.abs(dy)&&Date.now()-sw.t<700){if(dx<0)next();else go(cur-1,-1)}sw=null},{passive:true});
+stage.addEventListener('touchcancel',function(){sw=null},{passive:true});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
 window.__deck={go:go,S:S,award:award,Q:Q};
 })();
 </script>
