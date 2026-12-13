@@ -1,4 +1,4 @@
-# Coach Hub
+ # Coach Hub
 
 Aasees Sethi's class hub for AI Project Lab 1 and Lab 3 at Caution Tape (Newmarket, Sundays).
 
