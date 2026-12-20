@@ -417,13 +417,13 @@ button,.rb,.sc2,.sw,.o,.ck,.flip,.kid,.pl,.op,.qk,.tab,.lockbtn,.tmr{touch-actio
 .cform{display:flex;gap:10px}
 .cform label{flex:1;font:600 12px var(--fm);color:#475569;display:flex;flex-direction:column;gap:2px}
 .cform input{font:600 15px var(--fb);border:2px solid var(--ink);border-radius:6px;padding:4px 8px}
-.cgrid{display:flex;gap:10px}
-.cgrid .pc2{flex:1;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--acc-l);transition:border-radius .35s}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.cgrid .pc2{min-width:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--acc-l);transition:border-radius .35s}
 .cgrid.round .pc2{border-radius:28px}
 .cgrid .pic{height:70px;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font:500 12px var(--fm);color:#64748B}
-.cgrid .tx{padding:6px 10px}
-.cgrid h4{font:700 16px var(--fh)}
-.cgrid p{font:500 12.5px/1.3 var(--fb);color:#334155;margin-top:2px}
+.cgrid .tx{padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+.cgrid h4{font:700 16px/1.2 var(--fh);overflow-wrap:anywhere}
+.cgrid p{font:500 14px/1.35 var(--fb);color:#334155;margin-top:4px;overflow-wrap:anywhere}
 .race{display:grid;grid-template-columns:230px 1fr;gap:6px 10px;align-items:center}
 .race .rl{font:600 15px var(--fh)}.race .rl small{display:block;font:500 12px var(--fm);color:#64748B}
 .race .rb{position:relative;height:34px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
